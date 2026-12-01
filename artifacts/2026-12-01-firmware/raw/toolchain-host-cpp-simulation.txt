@@ -1,0 +1,24 @@
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  g++-14 g++-14-x86-64-linux-gnu g++-x86-64-linux-gnu libstdc++-14-dev
+Suggested packages:
+  g++-multilib g++-14-multilib gcc-14-doc libstdc++-14-doc
+The following NEW packages will be installed:
+  g++ g++-14 g++-14-x86-64-linux-gnu g++-x86-64-linux-gnu libstdc++-14-dev
+0 upgraded, 5 newly installed, 0 to remove and 48 not upgraded.
+Inst libstdc++-14-dev (14.2.0-19 Debian:13.8/stable [amd64])
+Inst g++-14-x86-64-linux-gnu (14.2.0-19 Debian:13.8/stable [amd64])
+Inst g++-14 (14.2.0-19 Debian:13.8/stable [amd64])
+Inst g++-x86-64-linux-gnu (4:14.2.0-1 Debian:13.8/stable [amd64])
+Inst g++ (4:14.2.0-1 Debian:13.8/stable [amd64])
+Conf libstdc++-14-dev (14.2.0-19 Debian:13.8/stable [amd64])
+Conf g++-14-x86-64-linux-gnu (14.2.0-19 Debian:13.8/stable [amd64])
+Conf g++-14 (14.2.0-19 Debian:13.8/stable [amd64])
+Conf g++-x86-64-linux-gnu (4:14.2.0-1 Debian:13.8/stable [amd64])
+Conf g++ (4:14.2.0-1 Debian:13.8/stable [amd64])

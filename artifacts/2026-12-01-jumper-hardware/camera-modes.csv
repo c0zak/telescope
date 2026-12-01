@@ -1,0 +1,15 @@
+source,device,fourcc,width,height,advertised_fps,interval_s,notes
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,MJPG,1920,1080,30.000,0.033,descriptor occurrences=4; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,MJPG,1280,1024,30.000,0.033,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,MJPG,1280,960,30.000,0.033,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,MJPG,1280,720,30.000,0.033,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,MJPG,800,600,30.000,0.033,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,MJPG,640,480,30.000,0.033,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,MJPG,480,640,30.000,0.033,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,YUYV,1920,1080,5.000,0.200,descriptor occurrences=4; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,YUYV,1280,1024,5.000,0.200,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,YUYV,1280,960,5.000,0.200,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,YUYV,1280,720,10.000,0.100,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,YUYV,800,600,25.000,0.040,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,YUYV,640,480,30.000,0.033,descriptor occurrences=1; interval rounded in v4l2-ctl output
+VIDIOC_ENUM_FMT,/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0,YUYV,480,640,30.000,0.033,descriptor occurrences=1; interval rounded in v4l2-ctl output

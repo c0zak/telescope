@@ -1,0 +1,19 @@
+{
+  "elf": "/home/codex/telescope/artifacts/2026-12-01-firmware/raw/validation-uno-release.elf",
+  "sha256": "300485f350f643270fb61ff584a1006e05605d96aac492846a815da714d0e754",
+  "frequency_hz": 16000000,
+  "tick_us": 128,
+  "tick_budget_cycles": 2048,
+  "bootstrap": "one simulator-only UDRE0 empty flag before first UDR access per first boot; not physical UART",
+  "sources": {
+    "firmware/EQ3Controller/BoardConfig.h": "0a36720ccd634ea60235a793726214a960993000dd738046391caa2b24f92826",
+    "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c",
+    "firmware/EQ3Controller/EQ3Controller.ino": "76320236f0d509b899a1ca5c005a0afe2d8f124e653c7519588bb45ad07ce739",
+    "firmware/EQ3Controller/Motion.cpp": "5322737e430959930f13edb1a2f0be9805c0479e207038bd6bbde4646464c002",
+    "firmware/EQ3Controller/Motion.h": "949158dcf8667d1f8f1a03653a711cf865640a0250540e107414473306954c14",
+    "firmware/EQ3Controller/SerialProtocol.cpp": "e634fc8a058544ab68c8af92c402bdd374e75856b9805badf6afe1f25829ac47",
+    "firmware/EQ3Controller/SerialProtocol.h": "b66ab386400a021bd0fd76f1fd9b1bc25c4160e707459755b50d259cc4445f20",
+    "firmware/tests/avr/acceptance.cpp": "7f786ee1547f38e36969eb617e6762e8f6fa41072375553b958920ec559964d6",
+    "firmware/tests/avr/run.sh": "cce66949e25968c44fecdbc8b709e01e90bf084deb0ca2dec741fcdacdf06139"
+  }
+}

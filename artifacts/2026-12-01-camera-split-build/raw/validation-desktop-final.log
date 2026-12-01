@@ -1,0 +1,14 @@
+COMMAND: go test -race -tags x11 -count=1 -timeout=45s -v ./internal/desktop
+=== RUN   TestPreviewOnlyLifecycleAndResponsiveImage
+--- PASS: TestPreviewOnlyLifecycleAndResponsiveImage (0.30s)
+=== RUN   TestControlsRequireExplicitApplyAndRespectFlags
+--- PASS: TestControlsRequireExplicitApplyAndRespectFlags (0.10s)
+=== RUN   TestStartupFailureIsVisibleAndRestoresSelection
+--- PASS: TestStartupFailureIsVisibleAndRestoresSelection (0.06s)
+=== RUN   TestOutputCountAndDemoScreenshot
+--- PASS: TestOutputCountAndDemoScreenshot (0.15s)
+PASS
+ok  	camera-split/internal/desktop	1.633s
+
+EXIT: 0
+WALL_SECONDS: 2.326

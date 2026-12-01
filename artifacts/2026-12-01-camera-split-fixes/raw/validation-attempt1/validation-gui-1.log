@@ -1,0 +1,6 @@
+2026/12/01 23:24:34 Fyne error:  Failed to create fyne cache space
+2026/12/01 23:24:34   Cause: mkdir /tmp/cs-rufix-3chmacai/cache/fyne/: no such file or directory
+2026/12/01 23:24:34   At: /home/codex/go/pkg/mod/fyne.io/fyne/v2@v2.8.3/app/cache.go:28
+2026/12/01 23:24:34 Fyne error:  Failed to create app cache space
+2026/12/01 23:24:34   Cause: mkdir /tmp/cs-rufix-3chmacai/cache/fyne/org.telescope.camera-split: no such file or directory
+2026/12/01 23:24:34   At: /home/codex/go/pkg/mod/fyne.io/fyne/v2@v2.8.3/app/cache.go:34

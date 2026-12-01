@@ -1,0 +1,6 @@
+{
+  "/home/codex/telescope/apps/camera-split/internal/linux/provision_test.go": "160557017eb28af1f0ee07a54115a5210a6d9aa350a40f53761ec120b38b4c81",
+  "/home/codex/telescope/apps/camera-split/internal/linux/provision_ioctl_unsupported.go": "823b2efd14898c34678d5e0a46c428083a18c72963331dc4200633e3a4cfa82a",
+  "/home/codex/telescope/apps/camera-split/internal/linux/provision.go": "9949394c25c508eca56c329b2f158706893ce9cf61b1f9364ef3a709dff68666",
+  "/home/codex/telescope/apps/camera-split/internal/linux/provision_ioctl_linux.go": "0449ccc922883d1aa32b448bc7c1a889288790b395cf9eed70f0197bac815cfb"
+}

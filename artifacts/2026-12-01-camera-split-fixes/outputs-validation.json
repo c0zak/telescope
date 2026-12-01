@@ -1,0 +1,23 @@
+[
+  {
+    "command": [
+      "go",
+      "test",
+      "./internal/linux"
+    ],
+    "rc": 0,
+    "stdout": "ok  \tcamera-split/internal/linux\t0.271s\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "./internal/linux"
+    ],
+    "rc": 0,
+    "stdout": "ok  \tcamera-split/internal/linux\t32.439s\n",
+    "stderr": ""
+  }
+]

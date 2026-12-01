@@ -1,0 +1,24 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UpdateHostKeys=no",
+    "-o",
+    "ForwardAgent=no",
+    "-o",
+    "ControlMaster=no",
+    "-o",
+    "ControlPath=none",
+    "-o",
+    "ConnectTimeout=10",
+    "gate",
+    "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ForwardAgent=no -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=10 jumper 'python3 -u -'"
+  ],
+  "remote_script": "\nimport subprocess,json,os,glob,pathlib,socket,struct\nfor a in [['date','-Ins'],['fuser','-v','/dev/video6','/dev/video7']+[f'/dev/video{i}' for i in range(40,50)],['ls','-l','/dev/v4l2loopback'],['modinfo','-F','version','v4l2loopback']]:\n p=subprocess.run(a,capture_output=True,text=True,timeout=8);print(json.dumps(dict(command=a,rc=p.returncode,stdout=p.stdout,stderr=p.stderr)),flush=True)\nfor p in pathlib.Path('/proc').iterdir():\n if not p.name.isdigit():continue\n try:\n  args=(p/'cmdline').read_bytes().split(b'\\0');command=[x.decode(errors='replace') for x in args if x]\n  if command and ('camera-split' in os.path.basename(command[0]) or (os.path.basename(command[0])=='ffmpeg' and any('/dev/video' in x or '/dev/v4l/' in x for x in command))):print(json.dumps({'process':int(p.name),'cmdline':command}),flush=True)\n except (OSError,ValueError):pass\npaths=set(['/run/user/'+str(os.getuid())+'/camera-split/worker.sock',os.path.expanduser('~/.cache/camera-split/runtime/worker.sock')])\nfor path in sorted(paths):\n if not os.path.exists(path):print(json.dumps({'production_socket':path,'exists':False}));continue\n try:\n  s=socket.socket(socket.AF_UNIX);s.settimeout(2);s.connect(path);data=json.dumps({'Method':'status'}).encode();s.sendall(struct.pack('>I',len(data))+data)\n  def readn(n):\n   b=b''\n   while len(b)<n:\n    x=s.recv(n-len(b))\n    if not x:raise RuntimeError('EOF')\n    b+=x\n   return b\n  n=struct.unpack('>I',readn(4))[0];assert n<=32<<20;response=json.loads(readn(n));s.close();print(json.dumps({'production_socket':path,'response':response}),flush=True)\n except Exception as e:print(json.dumps({'production_socket':path,'error':str(e)}),flush=True)\nprint(json.dumps({'module_loaded':os.path.exists('/sys/module/v4l2loopback'),'current_nodes':[p for p in glob.glob('/dev/video*') if p[10:].isdigit()],'XDG_RUNTIME_DIR':os.getenv('XDG_RUNTIME_DIR')}),flush=True)\n",
+  "rc": 0,
+  "stderr": ""
+}

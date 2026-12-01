@@ -1,0 +1,5 @@
+COMMAND: go vet -tags x11 ./...
+ENV: GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOFLAGS=-mod=readonly
+
+EXIT: 0
+WALL_SECONDS: 3.237

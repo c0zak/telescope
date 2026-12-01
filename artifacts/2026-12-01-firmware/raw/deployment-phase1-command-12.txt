@@ -1,0 +1,6 @@
+journalctl -k --since=2026-12-02T00:31:44.261802+03:00 --no-pager -o short-iso
+EXIT=0
+STDOUT:
+-- No entries --
+
+STDERR:

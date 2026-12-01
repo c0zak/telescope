@@ -1,0 +1,7 @@
+{"command": ["date", "-Ins"], "rc": 0, "stdout": "2026-12-01T23:24:59,991296679+03:00\n", "stderr": ""}
+{"command": ["fuser", "-v", "/dev/video6", "/dev/video7", "/dev/video40", "/dev/video41", "/dev/video42", "/dev/video43", "/dev/video44", "/dev/video45", "/dev/video46", "/dev/video47", "/dev/video48", "/dev/video49"], "rc": 1, "stdout": "", "stderr": "Specified filename /dev/video42 does not exist.\nSpecified filename /dev/video43 does not exist.\nSpecified filename /dev/video44 does not exist.\nSpecified filename /dev/video45 does not exist.\nSpecified filename /dev/video46 does not exist.\nSpecified filename /dev/video47 does not exist.\nSpecified filename /dev/video48 does not exist.\nSpecified filename /dev/video49 does not exist.\n"}
+{"command": ["ls", "-l", "/dev/v4l2loopback"], "rc": 0, "stdout": "crw------- 1 root root 10, 266 Dec  1 22:49 /dev/v4l2loopback\n", "stderr": ""}
+{"command": ["modinfo", "-F", "version", "v4l2loopback"], "rc": 0, "stdout": "0.15.3\n", "stderr": ""}
+{"production_socket": "/home/vmotchenko/.cache/camera-split/runtime/worker.sock", "exists": false}
+{"production_socket": "/run/user/1000/camera-split/worker.sock", "exists": false}
+{"module_loaded": true, "current_nodes": ["/dev/video41", "/dev/video40", "/dev/video7", "/dev/video6", "/dev/video5", "/dev/video4", "/dev/video3", "/dev/video2", "/dev/video1", "/dev/video0"], "XDG_RUNTIME_DIR": "/run/user/1000"}

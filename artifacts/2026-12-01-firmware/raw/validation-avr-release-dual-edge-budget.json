@@ -1,0 +1,40 @@
+{
+  "validation-avr-release-finite-stress": {
+    "dual_rise": {
+      "count": 2,
+      "max_ISR_cycles": 798,
+      "samples": [
+        {
+          "GPIO_cycle": 8320316,
+          "ISR_start_cycle": 8319594,
+          "ISR_duration_cycles": 798,
+          "pending_to_entry_cycles": 0
+        },
+        {
+          "GPIO_cycle": 8643899,
+          "ISR_start_cycle": 8643177,
+          "ISR_duration_cycles": 798,
+          "pending_to_entry_cycles": 0
+        }
+      ]
+    },
+    "dual_fall": {
+      "count": 2,
+      "max_ISR_cycles": 684,
+      "samples": [
+        {
+          "GPIO_cycle": 8324297,
+          "ISR_start_cycle": 8323689,
+          "ISR_duration_cycles": 684,
+          "pending_to_entry_cycles": 0
+        },
+        {
+          "GPIO_cycle": 8647882,
+          "ISR_start_cycle": 8647274,
+          "ISR_duration_cycles": 684,
+          "pending_to_entry_cycles": 0
+        }
+      ]
+    }
+  }
+}

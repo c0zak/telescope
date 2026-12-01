@@ -1,0 +1,24 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UpdateHostKeys=no",
+    "-o",
+    "ForwardAgent=no",
+    "-o",
+    "ControlMaster=no",
+    "-o",
+    "ControlPath=none",
+    "-o",
+    "ConnectTimeout=10",
+    "gate",
+    "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ForwardAgent=no -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=10 jumper 'python3 -u -'"
+  ],
+  "remote_script": "\nimport subprocess,json,os,pathlib,fcntl,struct,time,datetime\nEXE='/tmp/camera-split-smoke-s_0wehjr/camera-split'\ndef run(a):\n p=subprocess.run(a,capture_output=True,text=True,timeout=22);r=dict(command=a,rc=p.returncode,stdout=p.stdout,stderr=p.stderr);print(json.dumps(r),flush=True);return r\nprint(json.dumps({'start':datetime.datetime.now().astimezone().isoformat()}),flush=True)\nassert os.path.exists('/sys/module/v4l2loopback'),'module unexpectedly absent; do not reload during focused validation'\nrun([EXE,'--version'])\nfor attempt in [1,2]:\n r=run(['sudo','-n','--',EXE,'--prepare-outputs=10']);assert r['rc']==0,'root helper failed'\n pool=json.loads(r['stdout']);assert len(pool)==10 and len(set(d['Name'] for d in pool))==10\n print(json.dumps({'prepare_attempt':attempt,'pool':pool}),flush=True)\nfor i in range(40,50):\n p='/dev/video'+str(i)\n for _ in range(20):\n  if os.access(p,os.R_OK|os.W_OK):break\n  time.sleep(.1)\n print(json.dumps({'node':p,'rw':os.access(p,os.R_OK|os.W_OK),'label':pathlib.Path('/sys/class/video4linux/video'+str(i)+'/name').read_text().strip()}),flush=True)\n assert os.access(p,os.R_OK|os.W_OK),'no device permission; will not change ACL/udev'\n r=run(['v4l2-ctl','-d',p,'--info']);assert r['rc']==0 and 'Video Output' in r['stdout']\nrun(['fuser','-v','/dev/video6','/dev/video7']+[f'/dev/video{i}' for i in range(40,50)])\nprint(json.dumps({'end':datetime.datetime.now().astimezone().isoformat(),'pool_created_and_idempotent':True}),flush=True)\n",
+  "rc": 0,
+  "stderr": ""
+}

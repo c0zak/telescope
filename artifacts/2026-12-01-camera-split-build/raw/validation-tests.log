@@ -1,0 +1,19 @@
+COMMAND: go test -count=1 -timeout=90s ./...
+ENV: GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOFLAGS=-mod=readonly
+# github.com/go-gl/glfw/v3.4/glfw
+In file included from ./glfw/src/platform.h:71,
+                 from ./glfw/src/internal.h:325,
+                 from ../../../go/pkg/mod/github.com/go-gl/glfw/v3.4/glfw@v0.1.0-pre.2/vulkan.go:4:
+./glfw/src/wl_platform.h:27:10: fatal error: wayland-client-core.h: No such file or directory
+   27 | #include <wayland-client-core.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+FAIL	camera-split/cmd/camera-split [build failed]
+ok  	camera-split/internal/core	0.008s
+?   	camera-split/internal/demo	[no test files]
+ok  	camera-split/internal/desktop	0.267s
+ok  	camera-split/internal/linux	0.264s
+FAIL
+
+EXIT: 1
+WALL_SECONDS: 152.145

@@ -1,0 +1,5 @@
+{
+  "elf_sha256": "6e487f9e0635ff82d0f008d056689d897e7febeaa4d761ad733f1eeb28765ae9",
+  "harness_sha256": "8c35a0c9181664d263d07435ab1d3b6d72cbdabb6cbb4e5461801364a3ad4dbc",
+  "change": "100ms test response deadline expired with GPIO/TX progress; focused measurement window500ms, measured elapsed and complete response required, all motion/edge/safety assertions unchanged"
+}

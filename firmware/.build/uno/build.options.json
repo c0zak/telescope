@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "../..,../..,../..,../..,../..,../..",
+  "compiler.optimization_flags": "",
+  "customBuildProperties": "",
+  "fqbn": "arduino:avr:uno",
+  "hardwareFolders": "/home/codex/telescope/.local-tools/arduino/data/packages/arduino/hardware/avr/1.8.8,/home/codex/telescope/.local-tools/arduino/data/packages/arduino/hardware/avr/1.8.8",
+  "otherLibrariesFolders": "/home/codex/telescope/.local-tools/arduino/user/libraries",
+  "sketchLocation": "/home/codex/telescope/firmware/EQ3Controller"
+}

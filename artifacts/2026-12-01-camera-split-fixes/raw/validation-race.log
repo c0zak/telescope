@@ -1,0 +1,11 @@
+COMMAND: go test -race -tags x11 -count=1 -timeout=120s ./...
+ENV: GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOFLAGS=-mod=readonly
+?   	camera-split/cmd/camera-split	[no test files]
+ok  	camera-split/internal/core	1.031s
+?   	camera-split/internal/demo	[no test files]
+ok  	camera-split/internal/desktop	5.969s
+ok  	camera-split/internal/linux	31.866s
+ok  	camera-split/internal/service	5.731s
+
+EXIT: 0
+WALL_SECONDS: 33.376

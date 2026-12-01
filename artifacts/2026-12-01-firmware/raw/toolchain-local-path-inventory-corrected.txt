@@ -1,0 +1,13 @@
+arduino-cli: None
+avr-gcc: None
+avr-g++: None
+avrdude: None
+curl: /usr/bin/curl
+tar: /usr/bin/tar
+gcc: /usr/bin/gcc
+g++: None
+c++: None
+go: /usr/bin/go
+make: None
+cmake: None
+python3: /usr/bin/python3

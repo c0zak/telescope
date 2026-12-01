@@ -1,0 +1,7 @@
+{
+  "elf": "/home/codex/telescope/artifacts/2026-12-01-firmware/raw/validation-uno-candidate.elf",
+  "sha256": "46e9b8a6a8da41241621047dc26e4c15f56c745ceface708304f67d82a7667d8",
+  "frequency_hz": 16000000,
+  "tick_us": 128,
+  "bootstrap": "one simulator-only UDRE0 empty flag before first UDR access per first boot; not physical UART"
+}

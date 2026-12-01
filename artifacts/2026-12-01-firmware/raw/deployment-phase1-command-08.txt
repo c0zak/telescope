@@ -1,0 +1,34 @@
+/home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin/avrdude -N -C /home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc/avrdude.conf -p m328p -c arduino -b 115200 -P /dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_557353232353515050C1-if00 -n -D -A -v -U flash:r:/tmp/eq3-firmware-phase1-1ldxg8qe/flash-before-a.bin:r -U flash:r:/tmp/eq3-firmware-phase1-1ldxg8qe/flash-before-b.bin:r
+EXIT=0
+STDOUT:
+
+STDERR:
+Avrdude version 8.0-arduino.1
+Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
+
+System wide configuration file is /home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc/avrdude.conf
+
+Using port            : /dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_557353232353515050C1-if00
+Using programmer      : arduino
+Setting baud rate     : 115200
+AVR part              : ATmega328P
+Programming modes     : SPM, ISP, HVPP, debugWIRE
+Programmer type       : Arduino
+Description           : Arduino bootloader using STK500 v1 protocol
+HW Version            : 3
+FW Version            : 4.4
+
+AVR device initialized and ready to accept instructions
+Device signature = 1E 95 0F (ATmega328P, ATA6614Q, LGT8F328P)
+
+Processing -U flash:r:/tmp/eq3-firmware-phase1-1ldxg8qe/flash-before-a.bin:r
+Reading flash memory ...
+Reading | ################################################## | 100% 4.19s
+Writing 32768 bytes to output file flash-before-a.bin
+
+Processing -U flash:r:/tmp/eq3-firmware-phase1-1ldxg8qe/flash-before-b.bin:r
+Reading flash memory ...
+Reading | ################################################## | 100% 4.19s
+Writing 32768 bytes to output file flash-before-b.bin
+
+Avrdude done.  Thank you.

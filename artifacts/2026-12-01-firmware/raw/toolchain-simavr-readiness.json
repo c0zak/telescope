@@ -1,0 +1,27 @@
+[
+  {
+    "cmd": "dpkg-query -W '-f=${Package}\t${Version}\n' simavr libsimavr-dev libsimavr2 libelf-dev",
+    "exit": 0,
+    "output": "libelf-dev\t0.192-4\nlibsimavr-dev\t1.6+dfsg-3+b3\nlibsimavr2\t1.6+dfsg-3+b3\nsimavr\t1.6+dfsg-3+b3\n"
+  },
+  {
+    "cmd": "pkg-config --cflags --libs simavr libelf",
+    "exit": 0,
+    "output": "-I/usr/include/simavr -lsimavr -lelf \n"
+  },
+  {
+    "cmd": "simavr --list-cores",
+    "exit": 1,
+    "output": "Supported AVR cores:\n       atmega128 atmega128L \n       atmega1280 \n       atmega1281 \n       atmega1284p atmega1284 \n       atmega128rfa1 \n       atmega128rfr2 \n       atmega16 \n       atmega164 atmega164p atmega164pa \n       atmega168 atmega168p atmega168pa \n       atmega16m1 \n       atmega2560 \n       atmega32 \n       atmega324 atmega324p \n       atmega324a atmega324pa \n       atmega328 atmega328p \n       atmega32u4 \n       atmega48 atmega48p atmega48pa \n       atmega644 atmega644p \n       atmega8 atmega8l \n       atmega88 atmega88p atmega88pa \n       attiny13 attiny13a \n       attiny2313 attiny2313v \n       attiny2313a \n       attiny24 \n       attiny25 \n       attiny4313 \n       attiny44 \n       attiny45 \n       attiny84 \n       attiny85 \n       at90usb162 \n"
+  },
+  {
+    "cmd": "gcc -Wall -Wextra -Werror -I/usr/include/simavr artifacts/2026-12-01-firmware/raw/toolchain-simavr-api-smoke.c -o /tmp/eq3-simavr-api-85ceibmo/api-smoke -lsimavr -lelf",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "cmd": "<temporary api-smoke>",
+    "exit": 0,
+    "output": "model=atmega328 frequency=16000000 PB0_IRQ==avr.portb.pin0 UART0_RX_IRQ=8<avr.uart0.in flash_end=32767 ram_end=2303\n"
+  }
+]

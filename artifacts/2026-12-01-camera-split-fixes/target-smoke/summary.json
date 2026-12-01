@@ -1,0 +1,1055 @@
+{
+  "test_start": "2026-12-01T23:28:05.252308+03:00",
+  "test_end": "2026-12-01T23:28:12.060184+03:00",
+  "test_rc": 0,
+  "aborted": null,
+  "worker_pid": 3816212,
+  "clients": [
+    {
+      "index": 1,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef",
+        "1973f0cc1c66a8301e3f73d9e0e8eb7b"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 2,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "a925bfe045f1a4d578c107dff345bdf3",
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 3,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef",
+        "1973f0cc1c66a8301e3f73d9e0e8eb7b"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 4,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "a925bfe045f1a4d578c107dff345bdf3",
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 5,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "a925bfe045f1a4d578c107dff345bdf3",
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 6,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef",
+        "1973f0cc1c66a8301e3f73d9e0e8eb7b"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 7,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef",
+        "1973f0cc1c66a8301e3f73d9e0e8eb7b"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 8,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "a925bfe045f1a4d578c107dff345bdf3",
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 9,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "a925bfe045f1a4d578c107dff345bdf3",
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    },
+    {
+      "index": 10,
+      "frames": 30,
+      "unique_hashes": 30,
+      "hashes": [
+        "ff8878f90c681b42ab6b834531c55ec1",
+        "2880a854c97125b01df31ea0f2f25187",
+        "027fc5f5a87859dfc0835b2cb6fc7b60",
+        "9e77631d519c7af5db04bf58afe82729",
+        "b87439ac3b8a27b3cd0c7b0be1a3d814",
+        "7bafe4641bdab2e3914fa8557e121c1d",
+        "1ebc83791097d39ddff5cb9f25103a43",
+        "8c8852c72964c913c40217315c4c4cfe",
+        "df4c9ea4a18e3d8d55e1437838e4bf5a",
+        "72e9be171a4d8d3445fa1ea3132813eb",
+        "379f35f3ed43e88ff8f8cc31a47e845e",
+        "4815113c96cb7d77cd5abe916d6f1508",
+        "56e84fc778fc13fdb09d24d3b0693e04",
+        "4fdeaa40e6f9f73d441e3104ca0e94ea",
+        "808690b50c9fc1400f40c8201861f648",
+        "6bace1653e6816032af1518a763ef570",
+        "02a53b29f2abc4c9c1119c46bd037b12",
+        "0b665643989c938b4afcc8469be0d0d4",
+        "388bd8f7ba5791d3468ac1435f8a96e2",
+        "911403000f1415b5f52573e8ce444766",
+        "a22603fe7a6c5ad051dcc3c5489a0fac",
+        "33ffb072b928577b54baab8b637aa910",
+        "4d43062f45a0413b65c18c9a2d521d3f",
+        "53e413a685ab81c5e9979a3c490b7d5c",
+        "daf33a994f89c395872e6401d375aa2d",
+        "60663932f11ecc725a76aa021ca7d661",
+        "65ab8d3b337d3d965295cb3931890502",
+        "fd133047a191bed5e947ff79a019754a",
+        "a66a1fc99e4c25d0899828fd422c9bef",
+        "1973f0cc1c66a8301e3f73d9e0e8eb7b"
+      ],
+      "decoded_dimensions": [
+        640,
+        480
+      ],
+      "payload_bytes": 614400
+    }
+  ],
+  "all_ten_shared_unique_hashes": 29,
+  "attached": {
+    "raw": "{State:running Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640\u00d7480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:5 InputFPS:10.111863705667593 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:5 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:true PreviewFrames:5 PreviewEncodes:5}",
+    "InputFrames": 5,
+    "InputFPS": 10.111863705667593,
+    "WorkerPID": 3816212,
+    "CaptureStarts": 1,
+    "PreviewEnabled": true,
+    "PreviewFrames": 5,
+    "PreviewEncodes": 5,
+    "outputs": [
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      },
+      {
+        "frames": 5,
+        "dropped": 0
+      }
+    ]
+  },
+  "detached_baseline": {
+    "raw": "{State:running Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640\u00d7480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:9 InputFPS:10.005214330006744 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:9 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:false PreviewFrames:6 PreviewEncodes:5}",
+    "InputFrames": 9,
+    "InputFPS": 10.005214330006744,
+    "WorkerPID": 3816212,
+    "CaptureStarts": 1,
+    "PreviewEnabled": false,
+    "PreviewFrames": 6,
+    "PreviewEncodes": 5,
+    "outputs": [
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      },
+      {
+        "frames": 9,
+        "dropped": 0
+      }
+    ]
+  },
+  "detached_after": {
+    "raw": "{State:running Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640\u00d7480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:42 InputFPS:9.774347173062822 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:42 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:false PreviewFrames:6 PreviewEncodes:5}",
+    "InputFrames": 42,
+    "InputFPS": 9.774347173062822,
+    "WorkerPID": 3816212,
+    "CaptureStarts": 1,
+    "PreviewEnabled": false,
+    "PreviewFrames": 6,
+    "PreviewEncodes": 5,
+    "outputs": [
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      }
+    ]
+  },
+  "reconnected": {
+    "raw": "{State:running Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640\u00d7480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:42 InputFPS:9.774347173062822 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:42 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:false PreviewFrames:6 PreviewEncodes:5}",
+    "InputFrames": 42,
+    "InputFPS": 9.774347173062822,
+    "WorkerPID": 3816212,
+    "CaptureStarts": 1,
+    "PreviewEnabled": false,
+    "PreviewFrames": 6,
+    "PreviewEncodes": 5,
+    "outputs": [
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      },
+      {
+        "frames": 42,
+        "dropped": 0
+      }
+    ]
+  },
+  "stop_wall": "65.427777ms",
+  "observed_children": [
+    {
+      "pid": 3816261,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "v4l2",
+        "-input_format",
+        "mjpeg",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0",
+        "-map",
+        "0:v:0",
+        "-an",
+        "-sn",
+        "-dn",
+        "-fps_mode",
+        "passthrough",
+        "-pix_fmt",
+        "yuyv422",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-f",
+        "rawvideo",
+        "pipe:1"
+      ]
+    },
+    {
+      "pid": 3816263,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video40"
+      ]
+    },
+    {
+      "pid": 3816265,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video41"
+      ]
+    },
+    {
+      "pid": 3816267,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video42"
+      ]
+    },
+    {
+      "pid": 3816269,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video43"
+      ]
+    },
+    {
+      "pid": 3816275,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video44"
+      ]
+    },
+    {
+      "pid": 3816277,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video45"
+      ]
+    },
+    {
+      "pid": 3816279,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video46"
+      ]
+    },
+    {
+      "pid": 3816281,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video47"
+      ]
+    },
+    {
+      "pid": 3816283,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video48"
+      ]
+    },
+    {
+      "pid": 3816285,
+      "cmdline": [
+        "ffmpeg",
+        "-nostdin",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "yuyv422",
+        "-video_size",
+        "640x480",
+        "-framerate",
+        "30",
+        "-i",
+        "pipe:0",
+        "-an",
+        "-c:v",
+        "rawvideo",
+        "-threads",
+        "1",
+        "-pix_fmt",
+        "yuyv422",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "v4l2",
+        "/dev/video49"
+      ]
+    }
+  ],
+  "controls_equal": true,
+  "full_snapshot_equal": true,
+  "kernel": "2026-12-01T23:28:05+03:00 motchenko-nix kernel: usb 3-3.4.3: reset high-speed USB device number 10 using xhci_hcd\n",
+  "cleanup": {
+    "worker_log": "",
+    "socket_exists_after_shutdown": false,
+    "worker_proc_exists_after_shutdown": false
+  },
+  "deployment": [
+    {
+      "path": "/tmp/camera-split-smoke-s_0wehjr/camera-split",
+      "bytes": 32662632,
+      "sha256": "afe38295a68dc18fe28758a0ad46144d65a14ff2adec97d77b05181b42afbdb5",
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UpdateHostKeys=no",
+        "-o",
+        "ForwardAgent=no",
+        "-o",
+        "ControlMaster=no",
+        "-o",
+        "ControlPath=none",
+        "-o",
+        "ConnectTimeout=10",
+        "gate",
+        "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ForwardAgent=no -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=10 jumper 'python3 -c '\"'\"'import sys,os,hashlib,json,tempfile;d='\"'\"'\"'\"'\"'\"'\"'\"'/tmp/camera-split-smoke-s_0wehjr'\"'\"'\"'\"'\"'\"'\"'\"';data=sys.stdin.buffer.read();fd,tmp=tempfile.mkstemp(prefix='\"'\"'\"'\"'\"'\"'\"'\"'.deploy-'\"'\"'\"'\"'\"'\"'\"'\"',dir=d);os.write(fd,data);os.fchmod(fd,0o700);os.close(fd);p=d+'\"'\"'\"'\"'\"'\"'\"'\"'/camera-split'\"'\"'\"'\"'\"'\"'\"'\"';os.replace(tmp,p);print(json.dumps({'\"'\"'\"'\"'\"'\"'\"'\"'path'\"'\"'\"'\"'\"'\"'\"'\"':p,'\"'\"'\"'\"'\"'\"'\"'\"'bytes'\"'\"'\"'\"'\"'\"'\"'\"':len(data),'\"'\"'\"'\"'\"'\"'\"'\"'sha256'\"'\"'\"'\"'\"'\"'\"'\"':hashlib.sha256(open(p,'\"'\"'\"'\"'\"'\"'\"'\"'rb'\"'\"'\"'\"'\"'\"'\"'\"').read()).hexdigest()}))'\"'\"''"
+      ]
+    },
+    {
+      "path": "/tmp/camera-split-smoke-s_0wehjr/camera-split-service-integration.test",
+      "bytes": 6127834,
+      "sha256": "5efc97560e38b9dc1ebb0cf24eea75352663e34e63cc636b0f560ee64313dbaf",
+      "command": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UpdateHostKeys=no",
+        "-o",
+        "ForwardAgent=no",
+        "-o",
+        "ControlMaster=no",
+        "-o",
+        "ControlPath=none",
+        "-o",
+        "ConnectTimeout=10",
+        "gate",
+        "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ForwardAgent=no -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=10 jumper 'python3 -c '\"'\"'import sys,os,hashlib,json,tempfile;d='\"'\"'\"'\"'\"'\"'\"'\"'/tmp/camera-split-smoke-s_0wehjr'\"'\"'\"'\"'\"'\"'\"'\"';data=sys.stdin.buffer.read();fd,tmp=tempfile.mkstemp(prefix='\"'\"'\"'\"'\"'\"'\"'\"'.deploy-'\"'\"'\"'\"'\"'\"'\"'\"',dir=d);os.write(fd,data);os.fchmod(fd,0o700);os.close(fd);p=d+'\"'\"'\"'\"'\"'\"'\"'\"'/camera-split-service-integration.test'\"'\"'\"'\"'\"'\"'\"'\"';os.replace(tmp,p);print(json.dumps({'\"'\"'\"'\"'\"'\"'\"'\"'path'\"'\"'\"'\"'\"'\"'\"'\"':p,'\"'\"'\"'\"'\"'\"'\"'\"'bytes'\"'\"'\"'\"'\"'\"'\"'\"':len(data),'\"'\"'\"'\"'\"'\"'\"'\"'sha256'\"'\"'\"'\"'\"'\"'\"'\"':hashlib.sha256(open(p,'\"'\"'\"'\"'\"'\"'\"'\"'rb'\"'\"'\"'\"'\"'\"'\"'\"').read()).hexdigest()}))'\"'\"''"
+      ]
+    }
+  ]
+}

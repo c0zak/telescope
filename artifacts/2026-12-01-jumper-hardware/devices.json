@@ -1,0 +1,46 @@
+{
+  "host": "jumper",
+  "ssh_via": "gate",
+  "hostname": "motchenko-nix",
+  "observed_at": "2026-12-01T22:17:52+03:00",
+  "arduino": {
+    "by_id": "/dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_557353232353515050C1-if00",
+    "resolved_at_observation": "/dev/ttyACM0",
+    "vid": "2341",
+    "pid": "0043",
+    "serial": "557353232353515050C1",
+    "driver": "cdc_acm",
+    "usb_speed_mbps": 12,
+    "by_path": [
+      "/dev/serial/by-path/pci-0000:00:14.0-usb-0:5.1.1.3:1.0",
+      "/dev/serial/by-path/pci-0000:00:14.0-usbv2-0:5.1.1.3:1.0"
+    ],
+    "serial_busy": true,
+    "owner_at_observation": {
+      "process": "serial-monitor",
+      "pid": 3790645,
+      "user": "vmotchenko"
+    },
+    "port_opened_by_this_task": false
+  },
+  "camera": {
+    "status": "confirmed by Galileo V4L2 inspection and capture; see raw/camera-tests.jsonl",
+    "capture_by_id": "/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0",
+    "capture_resolved_at_observation": "/dev/video6",
+    "metadata_by_id": "/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index1",
+    "metadata_resolved_at_observation": "/dev/video7",
+    "serial": "SN0001",
+    "serial_uniqueness_across_units": "not verified",
+    "capture_device_caps": "0x04200001",
+    "metadata_device_caps": "0x04a00000",
+    "driver": "uvcvideo",
+    "usb_speed_mbps": 480,
+    "by_path_capture": "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:5.1.1.4:1.0-video-index0",
+    "by_path_metadata": "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:5.1.1.4:1.0-video-index1"
+  },
+  "notes": [
+    "by-id is a persistent identity-based alias, not an unconditional static address; verify identity/capabilities at startup",
+    "by-path depends on physical USB topology",
+    "No udev rules or new device symlinks created"
+  ]
+}

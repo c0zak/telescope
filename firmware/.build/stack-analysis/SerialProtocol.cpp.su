@@ -1,0 +1,28 @@
+SerialProtocol.cpp:369:6:bool eq3::{anonymous}::word(const char*&, const char*)	8	static
+SerialProtocol.cpp:12:13:static const char* eq3::SerialProtocol::errorText(eq3::Error)	2	static
+SerialProtocol.cpp:46:6:void eq3::SerialProtocol::startFrame()	2	static
+SerialProtocol.cpp:50:6:void eq3::SerialProtocol::put(char)	2	static
+SerialProtocol.cpp:54:6:void eq3::SerialProtocol::text(const char*)	6	static
+SerialProtocol.cpp:39:1:eq3::SerialProtocol::SerialProtocol(eq3::Motion&)	2	static
+SerialProtocol.cpp:58:6:void eq3::SerialProtocol::number(uint64_t)	45	static
+SerialProtocol.cpp:64:6:void eq3::SerialProtocol::signedNumber(int64_t)	12	static
+SerialProtocol.cpp:68:6:void eq3::SerialProtocol::prefix(const char*, uint32_t)	14	static
+SerialProtocol.cpp:71:6:void eq3::SerialProtocol::finishFrame()	4	static
+SerialProtocol.cpp:78:6:void eq3::SerialProtocol::error(uint32_t, uint32_t, eq3::Error)	15	static
+SerialProtocol.cpp:82:6:void eq3::SerialProtocol::ack(uint32_t, bool)	5	static
+SerialProtocol.cpp:87:6:void eq3::SerialProtocol::done(uint32_t)	4	static
+SerialProtocol.cpp:88:6:void eq3::SerialProtocol::terminal(eq3::SerialProtocol::Record&)	9	static
+SerialProtocol.cpp:96:6:static bool eq3::SerialProtocol::unsignedValue(const char*, uint32_t&)	18	static
+SerialProtocol.cpp:107:6:static bool eq3::SerialProtocol::signedValue(const char*, int64_t&)	34	static
+SerialProtocol.cpp:123:9:static uint8_t eq3::SerialProtocol::axis(const char*)	4	static
+SerialProtocol.cpp:126:25:eq3::SerialProtocol::Record* eq3::SerialProtocol::find(uint32_t)	6	static
+SerialProtocol.cpp:131:25:eq3::SerialProtocol::Record* eq3::SerialProtocol::reserve(uint32_t)	11	static
+SerialProtocol.cpp:143:6:void eq3::SerialProtocol::globalStatus(uint32_t)	14	static
+SerialProtocol.cpp:153:6:void eq3::SerialProtocol::axisStatus(uint32_t, uint8_t)	99	static
+SerialProtocol.cpp:173:7:eq3::Error eq3::SerialProtocol::execute(char**, uint8_t, eq3::SerialProtocol::Record&)	123	dynamic,bounded
+SerialProtocol.cpp:378:6:bool eq3::SerialProtocol::applySafety(const char*)	11	static
+SerialProtocol.cpp:423:6:void eq3::SerialProtocol::rxOverflow()	4	static
+SerialProtocol.cpp:427:6:void eq3::SerialProtocol::sync()	84	static
+SerialProtocol.cpp:273:6:void eq3::SerialProtocol::line()	55	static
+SerialProtocol.cpp:395:6:void eq3::SerialProtocol::feed(char)	11	static
+SerialProtocol.cpp:439:6:void eq3::SerialProtocol::poll()	14	static

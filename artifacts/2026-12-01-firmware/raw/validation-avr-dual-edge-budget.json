@@ -1,0 +1,98 @@
+{
+  "dual_rise": {
+    "count": 7,
+    "max_ISR_cycles": 748,
+    "samples": [
+      {
+        "GPIO_cycle": 4961613,
+        "ISR_start_cycle": 4960941,
+        "ISR_duration_cycles": 748,
+        "pending_to_entry_cycles": 86
+      },
+      {
+        "GPIO_cycle": 5563639,
+        "ISR_start_cycle": 5562967,
+        "ISR_duration_cycles": 748,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 6458615,
+        "ISR_start_cycle": 6457943,
+        "ISR_duration_cycles": 748,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 6778104,
+        "ISR_start_cycle": 6777432,
+        "ISR_duration_cycles": 748,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 7419127,
+        "ISR_start_cycle": 7418455,
+        "ISR_duration_cycles": 748,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 7738615,
+        "ISR_start_cycle": 7737943,
+        "ISR_duration_cycles": 748,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 8314104,
+        "ISR_start_cycle": 8313432,
+        "ISR_duration_cycles": 748,
+        "pending_to_entry_cycles": 0
+      }
+    ]
+  },
+  "dual_fall": {
+    "count": 7,
+    "max_ISR_cycles": 650,
+    "samples": [
+      {
+        "GPIO_cycle": 4965525,
+        "ISR_start_cycle": 4964951,
+        "ISR_duration_cycles": 650,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 5567637,
+        "ISR_start_cycle": 5567063,
+        "ISR_duration_cycles": 650,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 6462644,
+        "ISR_start_cycle": 6462070,
+        "ISR_duration_cycles": 650,
+        "pending_to_entry_cycles": 30
+      },
+      {
+        "GPIO_cycle": 6782101,
+        "ISR_start_cycle": 6781527,
+        "ISR_duration_cycles": 650,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 7423125,
+        "ISR_start_cycle": 7422551,
+        "ISR_duration_cycles": 650,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 7742613,
+        "ISR_start_cycle": 7742039,
+        "ISR_duration_cycles": 650,
+        "pending_to_entry_cycles": 0
+      },
+      {
+        "GPIO_cycle": 8318101,
+        "ISR_start_cycle": 8317527,
+        "ISR_duration_cycles": 650,
+        "pending_to_entry_cycles": 0
+      }
+    ]
+  }
+}

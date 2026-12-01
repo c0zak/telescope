@@ -1,0 +1,59 @@
+Source: Kepler, SSH read-only, 2026-12-01T22:17:52+03:00.
+Reported raw output; duplicate ID_USB_* vs ID_* entries omitted by investigator.
+
+P: /devices/pci0000:00/0000:00:14.0/usb3/3-5/3-5.1/3-5.1.1/3-5.1.1.3/3-5.1.1.3:1.0/tty/ttyACM0
+M: ttyACM0
+R: 0
+U: tty
+D: c 166:0
+N: ttyACM0
+L: 0
+E: DEVNAME=/dev/ttyACM0
+E: MAJOR=166
+E: MINOR=0
+E: SUBSYSTEM=tty
+E: USEC_INITIALIZED=1727610796447
+E: ID_BUS=usb
+E: ID_MODEL=0043
+E: ID_MODEL_ENC=0043
+E: ID_MODEL_ID=0043
+E: ID_SERIAL=Arduino__www.arduino.cc__0043_557353232353515050C1
+E: ID_SERIAL_SHORT=557353232353515050C1
+E: ID_VENDOR=Arduino__www.arduino.cc_
+E: ID_VENDOR_ENC=Arduino\x20\x28www.arduino.cc\x29
+E: ID_VENDOR_ID=2341
+E: ID_REVISION=0001
+E: ID_TYPE=generic
+E: ID_USB_INTERFACES=:020201:0a0000:
+E: ID_USB_INTERFACE_NUM=00
+E: ID_USB_DRIVER=cdc_acm
+E: ID_USB_CLASS_FROM_DATABASE=Communications
+E: ID_VENDOR_FROM_DATABASE=Arduino SA
+E: ID_MODEL_FROM_DATABASE=Uno R3 (CDC ACM)
+E: ID_PATH_WITH_USB_REVISION=pci-0000:00:14.0-usbv2-0:5.1.1.3:1.0
+E: ID_PATH=pci-0000:00:14.0-usb-0:5.1.1.3:1.0
+E: ID_PATH_TAG=pci-0000_00_14_0-usb-0_5_1_1_3_1_0
+E: ID_MM_CANDIDATE=1
+E: TAGS=:systemd:
+E: CURRENT_TAGS=:systemd:
+Bus 003 Device 076: ID 2341:0043 Arduino SA Uno R3 (CDC ACM)
+/sys/bus/usb/drivers/cdc_acm
+/sys/devices/pci0000:00/0000:00:14.0/usb3/3-5/3-5.1/3-5.1.1/3-5.1.1.3/3-5.1.1.3:1.0
+/dev/ttyACM0 character special file permissions=660 owner=root group=dialout major=a6 minor=0
+                     USER        PID ACCESS COMMAND
+/dev/ttyACM0:        vmotchenko  3790645 F.... serial-monitor
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/rootfs/overlayfs/6e32d44884b000a9154282b7508dfb5444688af5cae1fb2f82900abd7f42d505
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/32d2907e7f74
+      Output information may be incomplete.
+lsof: WARNING: can't stat() tracefs file system /sys/kernel/debug/tracing
+      Output information may be incomplete.
+COMMAND       PID       USER   FD   TYPE DEVICE SIZE/OFF  NODE NAME
+serial-mo 3790645 vmotchenko    3u   CHR  166,0      0t0 29526 /dev/ttyACM0
+/sys/class/tty/ttyACM0/device/../idVendor: 2341
+/sys/class/tty/ttyACM0/device/../idProduct: 0043
+/sys/class/tty/ttyACM0/device/../serial: 557353232353515050C1
+/sys/class/tty/ttyACM0/device/../manufacturer: Arduino (www.arduino.cc)
+/sys/class/tty/ttyACM0/device/../speed: 12
+/sys/class/tty/ttyACM0/device/../busnum: 3
+/sys/class/tty/ttyACM0/device/../devnum: 76

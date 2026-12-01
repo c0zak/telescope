@@ -1,0 +1,19 @@
+SIM frequency=16000000 app_reset_vector=0 bootloader=not_included
+cycles=3520195 timer1_isr_count=1702 min_cycles=270 max_cycles=654 mean_cycles=323.542 tick_budget_cycles=2048
+ra_rising_edges=19 dec_rising_edges=7 final_portb=36
+DEC_max_HIGH_us=250.562
+DEC_min_DIR_setup_us=169084
+DEC_min_ENABLE_setup_us=22314.9
+DEC_min_HIGH_us=225.938
+DEC_min_LOW_us=2949.94
+MCU_reset_at_cycle=3.0402e+06
+RA_max_HIGH_us=251.312
+RA_min_DIR_setup_us=1928.81
+RA_min_ENABLE_setup_us=19087
+RA_min_HIGH_us=224.938
+RA_min_LOW_us=1284.69
+UART_bootstraps_per_first_boot_only=1
+max_pending_to_Timer1_entry_cycles=419
+min_observed_SP=1847 observed_stack_bytes=456 static_SRAM=1298 observed_stack_to_static_margin=293
+bootstrap_count=1 udr_accesses=989
+UCSR0A=2 UCSR0B=152 UBRR0L=16 PC=6050

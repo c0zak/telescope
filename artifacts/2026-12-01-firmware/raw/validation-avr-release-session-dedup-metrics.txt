@@ -1,0 +1,15 @@
+SIM frequency=16000000 app_reset_vector=0 bootloader=not_included
+cycles=5902650 timer1_isr_count=2874 min_cycles=327 max_cycles=603 mean_cycles=398.815 tick_budget_cycles=2048
+ra_rising_edges=0 dec_rising_edges=31 final_portb=54
+DEC_max_HIGH_us=253.438
+DEC_min_DIR_setup_us=3464.06
+DEC_min_ENABLE_setup_us=13325.1
+DEC_min_HIGH_us=225.562
+DEC_min_LOW_us=2946.12
+max_STATUS_terminal_from_LF_injection_us=23098.9
+max_command_terminal_from_LF_injection_us=23098.9
+max_pending_to_Timer1_entry_cycles=425
+new_session_pulse_until_done_us=99386.7
+min_observed_SP=1793 observed_stack_bytes=510 static_SRAM=1302 observed_stack_to_static_margin=235
+bootstrap_count=1 udr_accesses=1308 natural_UDRE_observed_set=965 natural_UDRE_observed_clear=965
+UCSR0A=98 UCSR0B=152 UBRR0L=16 PC=18310

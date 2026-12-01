@@ -1,0 +1,24 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UpdateHostKeys=no",
+    "-o",
+    "ForwardAgent=no",
+    "-o",
+    "ControlMaster=no",
+    "-o",
+    "ControlPath=none",
+    "-o",
+    "ConnectTimeout=10",
+    "gate",
+    "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ForwardAgent=no -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=10 jumper 'python3 -u -'"
+  ],
+  "remote_script": "\nimport subprocess,json,os,pathlib,glob\ncommands=[['date','-Ins'],['modinfo','v4l2loopback'],['ls','-l','/dev/v4l2loopback','/dev/video40','/dev/video41'],['fuser','-v','/dev/video40','/dev/video41'],['modinfo','-F','filename','v4l2loopback']]\nfor a in commands:\n p=subprocess.run(a,capture_output=True,text=True,timeout=8);print(json.dumps(dict(command=a,rc=p.returncode,stdout=p.stdout,stderr=p.stderr)),flush=True)\nprint(json.dumps({'module_version':pathlib.Path('/sys/module/v4l2loopback/version').read_text() if pathlib.Path('/sys/module/v4l2loopback/version').exists() else None,'video_nr':pathlib.Path('/sys/module/v4l2loopback/parameters/video_nr').read_text() if pathlib.Path('/sys/module/v4l2loopback/parameters/video_nr').exists() else None,'control_access_rw':os.access('/dev/v4l2loopback',os.R_OK|os.W_OK),'source_dirs':glob.glob('/usr/src/v4l2loopback*')}),flush=True)\nfor p in glob.glob('/usr/src/v4l2loopback*/v4l2loopback.c')+glob.glob('/usr/src/v4l2loopback*/v4l2loopback.h'):\n lines=pathlib.Path(p).read_text().splitlines();hits=[i for i,l in enumerate(lines) if any(s in l for s in ['MAX_DEVICES','idr_alloc','CAP_SYS_ADMIN','V4L2LOOPBACK_CTL_IOCTLMAGIC'])];print(json.dumps({'source':p,'selected_lines':[(i+1,lines[i]) for i in hits]}),flush=True)\n",
+  "rc": 0,
+  "stderr": ""
+}

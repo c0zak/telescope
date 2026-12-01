@@ -1,0 +1,5 @@
+2026-12-01T23:47:28+03:00
+x86_64
+gcc (Debian 14.2.0-19) 14.2.0
+go version go1.24.4 linux/amd64
+ldd (Debian GLIBC 2.41-12+deb13u5) 2.41

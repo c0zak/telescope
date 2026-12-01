@@ -1,0 +1,7 @@
+SIM frequency=16000000 app_reset_vector=0 bootloader=not_included
+cycles=5669541 timer1_isr_count=2760 min_cycles=270 max_cycles=355 mean_cycles=321.119 tick_budget_cycles=2048
+ra_rising_edges=0 dec_rising_edges=0 final_portb=36
+max_pending_to_Timer1_entry_cycles=414
+min_observed_SP=1792 observed_stack_bytes=511 static_SRAM=1300 observed_stack_to_static_margin=236
+bootstrap_count=1 udr_accesses=1344 natural_UDRE_observed_set=1076 natural_UDRE_observed_clear=1076
+UCSR0A=98 UCSR0B=152 UBRR0L=16 PC=14882

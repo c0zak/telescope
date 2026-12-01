@@ -1,0 +1,13 @@
+# Local toolchains and caches.
+/.local-tools/
+/.cache/
+
+# Per-application build output.
+/apps/*/bin/
+/apps/*/build/
+/apps/*/dist/
+
+# Go test binaries and coverage reports.
+*.test
+coverage.out
+coverage.html

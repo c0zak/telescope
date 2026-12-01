@@ -1,0 +1,5 @@
+EQ3Controller.ino:15:1:void __vector_11()	17	static
+EQ3Controller.ino:26:1:void __vector_18()	17	static
+EQ3Controller.ino:37:6:void setup()	2	static
+EQ3Controller.ino:59:6:void loop()	3	static
+EQ3Controller.ino:73:1:ino)	2	static

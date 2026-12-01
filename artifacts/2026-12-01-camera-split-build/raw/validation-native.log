@@ -1,0 +1,9 @@
+COMMAND: ['xvfb-run', '-a', '-s', '-screen 0 1200x800x24 -nolisten tcp', 'python3', '/home/codex/telescope/artifacts/2026-12-01-camera-split-build/raw/validation-native-smoke.py']
+binary /home/codex/telescope/apps/camera-split/bin/camera-split display :99
+root_children 2
+windows [{"id": 2097166, "title": "Camera Split — демонстрация"}]
+capture ['ffmpeg', '-hide_banner', '-v', 'error', '-f', 'x11grab', '-video_size', '1200x800', '-i', ':99', '-frames:v', '1', '-threads', '1', '-y', '/home/codex/telescope/artifacts/2026-12-01-camera-split-build/validation-native-window.png']
+SIGTERM_EXIT 0
+
+EXIT: 0
+WALL_SECONDS: 8.346

@@ -1,0 +1,38 @@
+{
+  "status": "current frozen candidate; NOT GO; not flashed",
+  "checked_at_utc": "2026-12-01T21:28:47.460743+00:00",
+  "identities": {
+    "hex": {
+      "path": "/home/codex/telescope/firmware/.build/uno/EQ3Controller.ino.hex",
+      "size": 64065,
+      "sha256": "9cf5db01b695a947bfb0d0e3a545fe6462b8d8047455f8f86e1d58995a271506"
+    },
+    "elf": {
+      "path": "/home/codex/telescope/firmware/.build/uno/EQ3Controller.ino.elf",
+      "size": 112356,
+      "sha256": "300485f350f643270fb61ff584a1006e05605d96aac492846a815da714d0e754"
+    },
+    "probe": {
+      "path": "/home/codex/telescope/artifacts/2026-12-01-firmware/firmware-probe",
+      "size": 3234715,
+      "sha256": "2217239a13715b0dfb0c708a1fc0de72a900b880f07122f692d3a70e9c1d5b4c"
+    }
+  },
+  "hex_records": {
+    "0": 1424,
+    "1": 1
+  },
+  "record_lines": 1425,
+  "data_bytes": 22770,
+  "min_address": 0,
+  "max_address": 22769,
+  "max_address_hex": "0x58f1",
+  "uno_application_limit_exclusive": 32256,
+  "all_checksums_valid": true,
+  "eof_valid": true,
+  "overlaps": false,
+  "with_bootloader_image": false,
+  "prior_candidate": "73366db8d1416cf834beab710b5c3284f0db5d0764eb6fbab2c3f9d9f67ffe64 superseded; never flashed",
+  "serial_opened": false,
+  "new_remote_actions": false
+}

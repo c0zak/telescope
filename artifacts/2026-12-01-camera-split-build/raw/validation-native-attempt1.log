@@ -1,0 +1,11 @@
+COMMAND: ['xvfb-run', '-a', '-s', '-screen 0 1200x800x24 -nolisten tcp', 'python3', '/home/codex/telescope/artifacts/2026-12-01-camera-split-build/raw/validation-native-smoke.py']
+binary /home/codex/telescope/apps/camera-split/bin/camera-split display :99
+windows []
+Traceback (most recent call last):
+  File "/home/codex/telescope/artifacts/2026-12-01-camera-split-build/raw/validation-native-smoke.py", line 31, in <module>
+    if not any(w['title'].startswith('Camera Split') for w in windows):raise RuntimeError('native Camera Split window not found')
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: native Camera Split window not found
+
+EXIT: 1
+WALL_SECONDS: 4.134

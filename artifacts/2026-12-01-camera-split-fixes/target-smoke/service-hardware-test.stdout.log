@@ -1,0 +1,440 @@
+=== RUN   TestJumperServiceTenPersistentOutputs
+    jumper_service_integration_test.go:76: attached status={State:running Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640×480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:5 InputFPS:10.111863705667593 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:5 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:5 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:true PreviewFrames:5 PreviewEncodes:5}
+    jumper_service_integration_test.go:91: consumer 2 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video41" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 8 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video47" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 10 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video49" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 6 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video45" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 9 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video48" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 7 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video46" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 4 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video43" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 1 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video40" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 3 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video42" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:91: consumer 5 args=["-nostdin" "-hide_banner" "-loglevel" "warning" "-f" "v4l2" "-input_format" "yuyv422" "-video_size" "640x480" "-framerate" "30" "-i" "/dev/video44" "-frames:v" "30" "-fps_mode" "passthrough" "-c:v" "rawvideo" "-threads" "1" "-pix_fmt" "yuyv422" "-f" "framemd5" "pipe:1"]
+    jumper_service_integration_test.go:154: detached baseline={State:running Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640×480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:9 InputFPS:10.005214330006744 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:9 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:9 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:false PreviewFrames:6 PreviewEncodes:5}
+    jumper_service_integration_test.go:127: consumer 2 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, a925bfe045f1a4d578c107dff345bdf3
+        0,          3,          3,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          6,          6,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          9,          9,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,         12,         12,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         15,         15,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         18,         18,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         21,         21,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         24,         24,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         27,         27,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         30,         30,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         33,         33,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         36,         36,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         39,         39,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         42,         42,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         45,         45,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         48,         48,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         51,         51,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         54,         54,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         57,         57,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         60,         60,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         63,         63,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         66,         66,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         69,         69,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         72,         72,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         78,         78,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         81,         81,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         84,         84,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         87,         87,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         90,         90,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+    jumper_service_integration_test.go:127: consumer 4 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, a925bfe045f1a4d578c107dff345bdf3
+        0,          3,          3,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          6,          6,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          9,          9,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,         12,         12,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         15,         15,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         18,         18,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         21,         21,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         24,         24,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         27,         27,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         30,         30,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         33,         33,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         36,         36,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         39,         39,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         42,         42,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         45,         45,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         48,         48,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         51,         51,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         54,         54,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         57,         57,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         60,         60,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         63,         63,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         66,         66,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         69,         69,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         72,         72,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         78,         78,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         81,         81,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         84,         84,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         87,         87,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         90,         90,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+    jumper_service_integration_test.go:127: consumer 5 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, a925bfe045f1a4d578c107dff345bdf3
+        0,          3,          3,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          6,          6,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          9,          9,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,         12,         12,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         15,         15,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         18,         18,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         21,         21,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         24,         24,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         27,         27,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         30,         30,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         33,         33,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         36,         36,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         39,         39,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         42,         42,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         45,         45,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         48,         48,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         51,         51,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         54,         54,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         57,         57,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         60,         60,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         63,         63,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         66,         66,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         69,         69,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         72,         72,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         78,         78,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         81,         81,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         84,         84,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         87,         87,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         90,         90,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+    jumper_service_integration_test.go:127: consumer 9 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, a925bfe045f1a4d578c107dff345bdf3
+        0,          3,          3,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          6,          6,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          9,          9,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,         12,         12,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         15,         15,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         18,         18,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         21,         21,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         24,         24,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         27,         27,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         30,         30,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         33,         33,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         36,         36,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         39,         39,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         42,         42,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         45,         45,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         48,         48,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         51,         51,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         54,         54,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         57,         57,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         60,         60,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         63,         63,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         66,         66,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         69,         69,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         72,         72,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         78,         78,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         81,         81,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         84,         84,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         87,         87,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         90,         90,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+    jumper_service_integration_test.go:127: consumer 8 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, a925bfe045f1a4d578c107dff345bdf3
+        0,          3,          3,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          6,          6,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          9,          9,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,         12,         12,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         15,         15,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         18,         18,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         21,         21,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         24,         24,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         27,         27,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         30,         30,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         33,         33,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         36,         36,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         39,         39,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         42,         42,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         45,         45,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         48,         48,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         51,         51,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         54,         54,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         57,         57,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         60,         60,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         63,         63,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         66,         66,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         69,         69,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         72,         72,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         78,         78,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         81,         81,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         84,         84,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         87,         87,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         90,         90,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+    jumper_service_integration_test.go:127: consumer 1 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          3,          3,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          6,          6,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,          9,          9,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         12,         12,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         15,         15,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         18,         18,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         21,         21,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         24,         24,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         27,         27,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         30,         30,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         33,         33,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         36,         36,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         39,         39,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         42,         42,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         45,         45,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         48,         48,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         51,         51,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         54,         54,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         57,         57,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         60,         60,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         63,         63,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         66,         66,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         69,         69,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         75,         75,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         78,         78,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         81,         81,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         84,         84,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         87,         87,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+        0,         90,         90,        1,   614400, 1973f0cc1c66a8301e3f73d9e0e8eb7b
+    jumper_service_integration_test.go:127: consumer 3 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          3,          3,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          6,          6,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,          9,          9,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         12,         12,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         15,         15,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         18,         18,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         21,         21,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         24,         24,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         27,         27,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         30,         30,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         33,         33,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         36,         36,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         39,         39,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         42,         42,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         45,         45,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         48,         48,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         51,         51,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         54,         54,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         57,         57,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         60,         60,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         63,         63,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         66,         66,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         69,         69,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         75,         75,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         78,         78,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         81,         81,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         84,         84,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         87,         87,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+        0,         90,         90,        1,   614400, 1973f0cc1c66a8301e3f73d9e0e8eb7b
+    jumper_service_integration_test.go:127: consumer 7 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          3,          3,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          6,          6,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,          9,          9,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         12,         12,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         15,         15,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         18,         18,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         21,         21,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         24,         24,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         27,         27,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         30,         30,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         33,         33,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         36,         36,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         39,         39,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         42,         42,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         45,         45,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         48,         48,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         51,         51,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         54,         54,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         57,         57,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         60,         60,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         63,         63,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         66,         66,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         69,         69,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         75,         75,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         78,         78,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         81,         81,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         84,         84,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         87,         87,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+        0,         90,         90,        1,   614400, 1973f0cc1c66a8301e3f73d9e0e8eb7b
+    jumper_service_integration_test.go:127: consumer 10 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          3,          3,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          6,          6,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,          9,          9,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         12,         12,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         15,         15,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         18,         18,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         21,         21,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         24,         24,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         27,         27,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         30,         30,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         33,         33,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         36,         36,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         39,         39,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         42,         42,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         45,         45,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         48,         48,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         51,         51,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         54,         54,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         57,         57,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         60,         60,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         63,         63,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         66,         66,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         69,         69,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         75,         75,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         78,         78,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         81,         81,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         84,         84,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         87,         87,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+        0,         90,         90,        1,   614400, 1973f0cc1c66a8301e3f73d9e0e8eb7b
+    jumper_service_integration_test.go:127: consumer 6 framemd5:
+        #format: frame checksums
+        #version: 2
+        #hash: MD5
+        #software: Lavf60.16.100
+        #tb 0: 1/30
+        #media_type 0: video
+        #codec_id 0: rawvideo
+        #dimensions 0: 640x480
+        #sar 0: 0/1
+        #stream#, dts,        pts, duration,     size, hash
+        0,          0,          0,        1,   614400, ff8878f90c681b42ab6b834531c55ec1
+        0,          3,          3,        1,   614400, 2880a854c97125b01df31ea0f2f25187
+        0,          6,          6,        1,   614400, 027fc5f5a87859dfc0835b2cb6fc7b60
+        0,          9,          9,        1,   614400, 9e77631d519c7af5db04bf58afe82729
+        0,         12,         12,        1,   614400, b87439ac3b8a27b3cd0c7b0be1a3d814
+        0,         15,         15,        1,   614400, 7bafe4641bdab2e3914fa8557e121c1d
+        0,         18,         18,        1,   614400, 1ebc83791097d39ddff5cb9f25103a43
+        0,         21,         21,        1,   614400, 8c8852c72964c913c40217315c4c4cfe
+        0,         24,         24,        1,   614400, df4c9ea4a18e3d8d55e1437838e4bf5a
+        0,         27,         27,        1,   614400, 72e9be171a4d8d3445fa1ea3132813eb
+        0,         30,         30,        1,   614400, 379f35f3ed43e88ff8f8cc31a47e845e
+        0,         33,         33,        1,   614400, 4815113c96cb7d77cd5abe916d6f1508
+        0,         36,         36,        1,   614400, 56e84fc778fc13fdb09d24d3b0693e04
+        0,         39,         39,        1,   614400, 4fdeaa40e6f9f73d441e3104ca0e94ea
+        0,         42,         42,        1,   614400, 808690b50c9fc1400f40c8201861f648
+        0,         45,         45,        1,   614400, 6bace1653e6816032af1518a763ef570
+        0,         48,         48,        1,   614400, 02a53b29f2abc4c9c1119c46bd037b12
+        0,         51,         51,        1,   614400, 0b665643989c938b4afcc8469be0d0d4
+        0,         54,         54,        1,   614400, 388bd8f7ba5791d3468ac1435f8a96e2
+        0,         57,         57,        1,   614400, 911403000f1415b5f52573e8ce444766
+        0,         60,         60,        1,   614400, a22603fe7a6c5ad051dcc3c5489a0fac
+        0,         63,         63,        1,   614400, 33ffb072b928577b54baab8b637aa910
+        0,         66,         66,        1,   614400, 4d43062f45a0413b65c18c9a2d521d3f
+        0,         69,         69,        1,   614400, 53e413a685ab81c5e9979a3c490b7d5c
+        0,         75,         75,        1,   614400, daf33a994f89c395872e6401d375aa2d
+        0,         78,         78,        1,   614400, 60663932f11ecc725a76aa021ca7d661
+        0,         81,         81,        1,   614400, 65ab8d3b337d3d965295cb3931890502
+        0,         84,         84,        1,   614400, fd133047a191bed5e947ff79a019754a
+        0,         87,         87,        1,   614400, a66a1fc99e4c25d0899828fd422c9bef
+        0,         90,         90,        1,   614400, 1973f0cc1c66a8301e3f73d9e0e8eb7b
+    jumper_service_integration_test.go:160: detached after3.4s={State:running Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640×480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:42 InputFPS:9.774347173062822 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:42 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:false PreviewFrames:6 PreviewEncodes:5}
+    jumper_service_integration_test.go:177: consumer 2 frames=30 wall=3.072983034s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 4 frames=30 wall=3.07248426s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 5 frames=30 wall=3.072430315s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 9 frames=30 wall=3.075235122s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 8 frames=30 wall=3.078082977s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 1 frames=30 wall=3.170956902s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 3 frames=30 wall=3.176021307s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 7 frames=30 wall=3.176864314s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 10 frames=30 wall=3.177187s err=<nil> stderr=
+    jumper_service_integration_test.go:177: consumer 6 frames=30 wall=3.180115366s err=<nil> stderr=
+    jumper_service_integration_test.go:195: hashes common to all ten consumers=29
+    jumper_service_integration_test.go:205: reconnected status={State:running Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640×480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:42 InputFPS:9.774347173062822 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:42 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:false PreviewFrames:6 PreviewEncodes:5}
+    jumper_service_integration_test.go:216: explicit Stop wall=65.427777ms status={State:stopped Config:{Device:{ID:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Path:/dev/v4l/by-id/usb-Sonix_Technology_Co.__Ltd._SVBONY_SV105_SN0001-video-index0 Name:SVBONY SV105 Virtual:false} Mode:MJPG 640×480 @ 30 FPS Outputs:[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]} InputFrames:42 InputFPS:9.774347173062822 Outputs:[{Device:{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} Frames:42 Dropped:0} {Device:{ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true} Frames:42 Dropped:0}] LastError: StartedAt:2026-12-01 23:28:06.208051903 +0300 MSK WorkerPID:3816212 CaptureStarts:1 PreviewEnabled:false PreviewFrames:6 PreviewEncodes:5}
+    jumper_service_integration_test.go:226: persistent kernel pool after explicit Stop=[{ID:/dev/video40 Path:/dev/video40 Name:camera-split-1 Virtual:true} {ID:/dev/video41 Path:/dev/video41 Name:camera-split-2 Virtual:true} {ID:/dev/video42 Path:/dev/video42 Name:camera-split-3 Virtual:true} {ID:/dev/video43 Path:/dev/video43 Name:camera-split-4 Virtual:true} {ID:/dev/video44 Path:/dev/video44 Name:camera-split-5 Virtual:true} {ID:/dev/video45 Path:/dev/video45 Name:camera-split-6 Virtual:true} {ID:/dev/video46 Path:/dev/video46 Name:camera-split-7 Virtual:true} {ID:/dev/video47 Path:/dev/video47 Name:camera-split-8 Virtual:true} {ID:/dev/video48 Path:/dev/video48 Name:camera-split-9 Virtual:true} {ID:/dev/video49 Path:/dev/video49 Name:camera-split-10 Virtual:true}]
+--- PASS: TestJumperServiceTenPersistentOutputs (5.71s)
+PASS

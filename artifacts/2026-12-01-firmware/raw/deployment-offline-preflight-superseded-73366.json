@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-12-01T21:21:23.854084+00:00",
+  "identities": {
+    "hex": {
+      "path": "/home/codex/telescope/firmware/.build/uno/EQ3Controller.ino.hex",
+      "size": 62862,
+      "sha256": "73366db8d1416cf834beab710b5c3284f0db5d0764eb6fbab2c3f9d9f67ffe64"
+    },
+    "elf": {
+      "path": "/home/codex/telescope/firmware/.build/uno/EQ3Controller.ino.elf",
+      "size": 110584,
+      "sha256": "6e487f9e0635ff82d0f008d056689d897e7febeaa4d761ad733f1eeb28765ae9"
+    },
+    "probe": {
+      "path": "/home/codex/telescope/artifacts/2026-12-01-firmware/firmware-probe",
+      "size": 3234715,
+      "sha256": "2217239a13715b0dfb0c708a1fc0de72a900b880f07122f692d3a70e9c1d5b4c"
+    }
+  },
+  "hex_records": {
+    "0": 1397,
+    "1": 1
+  },
+  "record_lines": 1398,
+  "data_bytes": 22344,
+  "min_address": 0,
+  "max_address": 22343,
+  "max_address_hex": "0x5747",
+  "uno_application_limit_exclusive": 32256,
+  "all_checksums_valid": true,
+  "eof_valid": true,
+  "overlaps": false,
+  "with_bootloader_image": false,
+  "official_bootloader_reference": {
+    "source": "/home/codex/telescope/.local-tools/arduino/data/packages/arduino/hardware/avr/1.8.8/bootloaders/optiboot/optiboot_atmega328.hex",
+    "sha256": "3fe5f1e25110ba20ca8ec7b520c1146417bcf864c80ebd960edeb16efa5b9a61",
+    "bytes": 502,
+    "min_address": 32256,
+    "max_address": 32767
+  },
+  "serial_opened": false,
+  "remote_actions_in_this_check": false,
+  "status": "superseded by PULSE/HB fix; never flashed"
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "UpdateHostKeys=no",
+    "-o",
+    "ForwardAgent=no",
+    "-o",
+    "ControlMaster=no",
+    "-o",
+    "ControlPath=none",
+    "-o",
+    "ConnectTimeout=10",
+    "gate",
+    "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ForwardAgent=no -o ControlMaster=no -o ControlPath=none -o ConnectTimeout=10 jumper 'sudo -n python3 -'"
+  ],
+  "remote_script": "\nimport os,fcntl,struct,json\nfd=os.open('/dev/v4l2loopback',os.O_RDONLY|os.O_CLOEXEC)\ntry:\n version=bytearray(4);fcntl.ioctl(fd,0x80047e00,version,True);v=struct.unpack('<I',version)[0];print(json.dumps({'readonly_ioctl':'VERSION','request':'0x80047e00','version_code':v,'version':[v>>16,(v>>8)&255,v&255]}))\n for nr in [40,41]:\n  config=bytearray(struct.pack('<ii32sIIIIiiii',nr,0,b'',0,0,0,0,0,0,0,0));assert len(config)==72\n  fcntl.ioctl(fd,0xc0487e03,config,True);values=struct.unpack('<ii32sIIIIiiii',config)\n  print(json.dumps({'readonly_ioctl':'QUERY','request':'0xc0487e03','output_nr':values[0],'label':values[2].split(b'\\0')[0].decode(),'min_width':values[3],'max_width':values[4],'min_height':values[5],'max_height':values[6],'max_buffers':values[7],'max_openers':values[8],'debug':values[9],'announce_all_caps':values[10]}))\nfinally:os.close(fd)\n",
+  "rc": 0,
+  "stderr": ""
+}

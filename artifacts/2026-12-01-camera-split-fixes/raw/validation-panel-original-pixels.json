@@ -1,0 +1,63 @@
+{
+  "conclusion": "Original PNG files contain identical valid settings ROI; previous black-panel interpretation of inline full-image presentation is withdrawn. No demonstrated application defect.",
+  "all_roi_sha256_equal": true,
+  "samples": [
+    {
+      "image": "validation-native-running10.png",
+      "png_sha256": "b19dfc1f47d512029c3ee80b04a665ac9e6d71f1bc31adda42844e75f32554c9",
+      "image_dimensions": [
+        1200,
+        800
+      ],
+      "pixel_format": "rgb24",
+      "roi": [
+        780,
+        15,
+        310,
+        300
+      ],
+      "roi_rgb_bytes": 279000,
+      "roi_rgb_sha256": "26ab8bfefe0efd190dd5f813482265b4a901dfa91aee9dc7f95c92ed2785e225",
+      "pixels_above64_fraction": 0.028795698924731182,
+      "mean_rgb": 39.0544982078853
+    },
+    {
+      "image": "validation-native-reattached10.png",
+      "png_sha256": "f62c7688914665671b045ad516f85ee19a72de1e388fda9934c4a71403b952d1",
+      "image_dimensions": [
+        1200,
+        800
+      ],
+      "pixel_format": "rgb24",
+      "roi": [
+        780,
+        15,
+        310,
+        300
+      ],
+      "roi_rgb_bytes": 279000,
+      "roi_rgb_sha256": "26ab8bfefe0efd190dd5f813482265b4a901dfa91aee9dc7f95c92ed2785e225",
+      "pixels_above64_fraction": 0.028795698924731182,
+      "mean_rgb": 39.0544982078853
+    },
+    {
+      "image": "validation-resize-native-reattach-after-resize.png",
+      "png_sha256": "f14d1311042e44de7523220f06989a8b1e1ac2e19236381d77221ecf95aa0b5f",
+      "image_dimensions": [
+        1200,
+        800
+      ],
+      "pixel_format": "rgb24",
+      "roi": [
+        780,
+        15,
+        310,
+        300
+      ],
+      "roi_rgb_bytes": 279000,
+      "roi_rgb_sha256": "26ab8bfefe0efd190dd5f813482265b4a901dfa91aee9dc7f95c92ed2785e225",
+      "pixels_above64_fraction": 0.028795698924731182,
+      "mean_rgb": 39.0544982078853
+    }
+  ]
+}

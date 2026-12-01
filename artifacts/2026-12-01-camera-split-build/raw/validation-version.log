@@ -1,0 +1,3 @@
+COMMAND: apps/camera-split/bin/camera-split --version
+camera-split dev
+EXIT: 0
