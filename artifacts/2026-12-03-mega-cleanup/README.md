@@ -1,9 +1,7 @@
-# Mega: consolidation перед первым commit и очисткой
+# Mega: текущий контекст и SECOND cleanup
 
-Начинать с [STATE.md](STATE.md): текущая плата/FTDI readiness, новый ещё не реализованный pin/PWM/NTC plan, схема двух nFAULT pull-ups и незакрытая WASD validation.
+[STATE.md](STATE.md) — текущая плата/FTDI readiness, proposed STEP/PWM/NTC plan, два nFAULT pull-ups и неклассифицированный WASD test failure. [candidate](candidate/candidate.json) с ELF/HEX/SHA — WIP/NOT VALIDATED, не upload-ready release.
 
-Пользовательский workflow: артефакты → первый baseline commit → удаление ненужного Mega → второй commit. **На этом документальном этапе не выполнялись git mutations, удаление, SSH или hardware действия.** Camera Split/Mount Service/WASD и правила AGENTS сохраняются; historical source/artifacts должны попасть в первый commit до удаления, toolchains/deps/binary caches/secrets исключаются по отдельному inventory.
+FIRST сохранён: `d4396d2393add0c80ca8fbec93664a14697a6580`. [История и восстановление](history.md), [точный SECOND scope](cleanup-plan.md). Новые ignored caches/deps/secrets не добавлялись; legacy tracked .build из Init попали в FIRST и удаляются SECOND.
 
-[Pinout](../2026-12-03-mega-pinplan/pinout.md) уже содержит два отдельных 4.7кОм от D42 к nFAULT; менять его не требовалось. Git inventory/staging evidence ведёт отдельный владелец, без пересечения с STATE/README.
-
-Сохранён [candidate1.2.1 descriptor/SHA](candidate/candidate.json) и [ELF](candidate/EQ3Controller-1.2.1-MEGA2560-wip.elf)/[HEX](candidate/EQ3Controller-1.2.1-MEGA2560-wip.hex): **WORK IN PROGRESS / NOT VALIDATED**, не release1.2.0 и не разрешение flash.
+Camera Split/Mount Service/WASD, нормативные требования, AGENTS и ownership сохраняются. Этот docs этап не выполняет удаление, commit, SSH/reset/device/flash. [Pinout](../2026-12-03-mega-pinplan/pinout.md) актуален и уже содержит два отдельных 4.7 кОм; не менялся.

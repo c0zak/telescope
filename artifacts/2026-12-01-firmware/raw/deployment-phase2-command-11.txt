@@ -1,5 +1,0 @@
-fuser -v /dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_557353232353515050C1-if00
-EXIT=1
-STDOUT:
-
-STDERR:

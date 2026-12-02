@@ -1,5 +1,7 @@
 # EQ3 — реализация независимого канала FOCUS и ручной фокусировки в WASD
 
+Актуальная платформа/проверки: [STATE](artifacts/2026-12-03-mega-cleanup/STATE.md). Требования ниже сохранены; исторические implementation-status/PASS относятся к [FIRST snapshot](artifacts/2026-12-03-mega-cleanup/history.md), не закрывают current1.2.1 и не означают реализации нового STEP/PWM/NTC plan.
+
 ## 1. Задача
 
 Добавить поддержку моторизированного фокусёра в существующий программно-аппаратный комплекс EQ3.
@@ -377,14 +379,14 @@ ESTOP должен воздействовать на все исполнител
 7. **Мышь Q/E.** Press/hold/up должен учитывать отпускание вне widget и не ломать keyboard WASD. Если toolkit не обеспечивает безопасное непрерывное управление мышью, нельзя добавлять unsafe/global-hook workaround. Приоритет — keyboard и finite buttons.
 8. **Ресурсы и границы.** FOCUS реализуется компактным специализированным каналом без копирования ненужной RA/DEC PULSE-логики. Измерить Flash/SRAM/stack/ISR и Serial stability с тремя моторами; RA/DEC не деградируют. При критической нехватке ресурсов — измерить, сообщить и остановиться до flash. Никаких дополнительных features. Периферия отключена; все проверки SYNTHETIC. SSH, device opens, upload/reset/motion и любые аппаратные действия запрещены до нового явного GO пользователя.
 
-Каноническая копия и история решений: [artifacts/2026-12-02-focus/decisions.md](artifacts/2026-12-02-focus/decisions.md).
+Каноническая копия и история решений: [artifacts/2026-12-02-focus/decisions.md (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md).
 
 
 ## Последующий Mega2560Rev3 port — текущий target
 
-После реализации Uno FOCUS пользователь отдельно подтвердил перенос «пока на синтетике» на Arduino Mega2560Rev3/ATmega2560. Исходная Uno конфигурация выше — legacy; внешний pin label contract сохранён, физическое подключение Mega не проверялось. Firmware1.2.0/protocol1 INFO boardMEGA2560, Mount/mountctl1.2.0, WASD0.2.1; UI/API/motion semantics прежние. [Mega decisions](artifacts/2026-12-02-mega/decisions.md), [mapping](artifacts/2026-12-02-mega/wiring.md). Все операции LOCAL/SYNTHETIC, новый аппаратный этап/flash требует отдельного GO.
+После реализации Uno FOCUS пользователь отдельно подтвердил перенос «пока на синтетике» на Arduino Mega2560Rev3/ATmega2560. Исходная Uno конфигурация выше — legacy; внешний pin label contract сохранён, физическое подключение Mega не проверялось. Firmware1.2.0/protocol1 INFO boardMEGA2560, Mount/mountctl1.2.0, WASD0.2.1; UI/API/motion semantics прежние. [Mega decisions (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md), [mapping (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md). Все операции LOCAL/SYNTHETIC, новый аппаратный этап/flash требует отдельного GO.
 
-Текущий Mega local preparation result: [tests/build/resource/review PASS](artifacts/2026-12-02-mega/README.md), только SYNTHETIC/NOT uploaded. Firmware source/ELF и host binaries готовы локально; hardware/wiring/Mega USB identity ещё не проверялись.
+Текущий Mega local preparation result: [tests/build/resource/review PASS (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md), только SYNTHETIC/NOT uploaded. Firmware source/ELF и host binaries готовы локально; hardware/wiring/Mega USB identity ещё не проверялись.
 
 
 ## Новая authoritative pinmap1.2.1 — текущий electrical profile

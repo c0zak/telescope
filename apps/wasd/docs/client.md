@@ -2,9 +2,9 @@
 
 **WASD metadata 0.2.2: noUI/client API change. Host1.2.1 defaultMegaSIM uses newelectricalprofile, rejects old1.2.0; D42 has no client/UI control field. Current final gates pending.** [Canonical mapping](../../../artifacts/2026-12-02-mega-pinmap/README.md). Только LOCAL/SYNTHETIC. Ранние Mega 1.2.0 profile/version statements ниже — история, не accepted current profile.
 
-**Mega metadata 0.2.1:** UI/client API/config logic прежние; существующие five identity lanes и FOCUS semantics не меняются. Сервис1.2.0 поддерживает closed Mega 1.2 и legacy Uno 1.0/1.1; default --simulate выбирает Mega, не hardware. [Текущий board contract](../../../artifacts/2026-12-02-mega/API.md). Новый local release gate PASS; старые validation ссылки ниже — история их версий.
+**Mega metadata 0.2.1:** UI/client API/config logic прежние; существующие five identity lanes и FOCUS semantics не меняются. Сервис1.2.0 поддерживает closed Mega 1.2 и legacy Uno 1.0/1.1; default --simulate выбирает Mega, не hardware. [Текущий board contract (FIRST)](../../../artifacts/2026-12-03-mega-cleanup/history.md). Новый local release gate PASS; старые validation ссылки ниже — история их версий.
 
-Текущий source: [Config](../internal/config/config.go), [gRPC client](../internal/client/client.go), [identity](../internal/client/identity.go). Контракт сверён с frozen source; [final tests/race/vet и synthetic acceptance](../../../artifacts/2026-12-02-wasd/validation.md) PASS. Это не аппаратная проверка движения.
+Текущий source: [Config](../internal/config/config.go), [gRPC client](../internal/client/client.go), [identity](../internal/client/identity.go). Контракт сверён с frozen source; [final tests/race/vet и synthetic acceptance (FIRST)](../../../artifacts/2026-12-03-mega-cleanup/history.md) PASS. Это не аппаратная проверка движения.
 
 ## Только существующий API
 

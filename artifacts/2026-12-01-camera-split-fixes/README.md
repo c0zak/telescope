@@ -17,7 +17,7 @@
 
 Инструкции: [приложение](../../apps/camera-split/README.md), [runtime на jumper](../../apps/camera-split/docs/jumper-runtime.md), [разработка](../../apps/camera-split/docs/development.md).
 
-[Первоначальный build/двухклиентский аппаратный PASS](../2026-12-01-camera-split-build/README.md) и [hardware-инвентаризация](../2026-12-01-jumper-hardware/README.md) сохранены без переписывания истории. Они не подтверждают десять физических clients или новый worker.
+[Первоначальный build/двухклиентский аппаратный PASS (FIRST)](../2026-12-03-mega-cleanup/history.md) и [hardware-инвентаризация](../2026-12-01-jumper-hardware/README.md) сохранены без переписывания истории. Они не подтверждают десять физических clients или новый worker.
 
 TargetPASS:10kernel nodes40…49 созданы/переиспользованы;10 клиентов×30 valid YUYV640×480,29 common unique MD5. Detach3.4s: input/alloutputs9→42, previewFrames 6/Encodes 5frozen; reconnectsame PID/source open 1. Observed9.7743 host FPS приrequested 30 не является гарантией 30 FPS. Stop 65.43ms+Shutdown очистилиtestPID/socket/fuser, nodesостались, camera snapshot byte-exact restored. KernelotherLogitechreset preserved/no targetreset; причина reset не объявляется исправленной.
 

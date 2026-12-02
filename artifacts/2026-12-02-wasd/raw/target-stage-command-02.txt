@@ -1,6 +1,0 @@
-/tmp/eq3-wasd-cli-stage-0ay1ut4i/wasd --version
-EXIT=0
-STDOUT:
-eq3-wasd 0.1.0-dev
-
-STDERR:

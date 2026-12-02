@@ -1,4 +1,0 @@
-STDOUT:
-mountctl 1.2.0
-
-STDERR:

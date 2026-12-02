@@ -1,8 +1,0 @@
-COMMAND: ['go', 'test', '-mod=readonly', '-count=1', '-timeout=20s', '-v', './internal/acceptance', '-run', '^TestFullOperationCacheStillForcesValidEmergencyStop$']
-=== RUN   TestFullOperationCacheStillForcesValidEmergencyStop
---- PASS: TestFullOperationCacheStillForcesValidEmergencyStop (0.15s)
-PASS
-ok  	mount-service/internal/acceptance	0.154s
-
-EXIT: 0
-WALL_SECONDS: 0.879

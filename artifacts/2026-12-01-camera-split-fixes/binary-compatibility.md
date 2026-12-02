@@ -17,7 +17,7 @@ This is a static ABI preflight, not proof of target GUI/camera behavior or succe
 
 ## Evidence and reproduction
 
-Previous audit, retained unchanged as history: [build audit](../2026-12-01-camera-split-build/binary-compatibility.md).
+Previous audit, retained unchanged as history: [build audit (FIRST)](../2026-12-03-mega-cleanup/history.md).
 
 Current exact comparison: [abi-summary.json](raw/abi-summary.json).
 

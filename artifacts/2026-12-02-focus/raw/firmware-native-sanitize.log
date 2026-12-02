@@ -1,7 +1,0 @@
-session generation aliases and preserved conditional positions PASS
-1000 one-ms pulses: 102 emitted edges with retained phase; readiness/HB limits PASS
-randomized 200000 FSM/tick steps: no idle/disarmed/fault rising edge PASS
-historical loaded counters: RA=2995200 DEC=1497600 ticks=37458944 PASS
-historical loaded reverse: 8985600 real emitted edges, return to zero PASS
-historical independent fractional RA+four DEC segments/reversals PASS
-native: motion, timing, phase, ramp, faults, wrap, protocol, dedup, overflow, history PASS

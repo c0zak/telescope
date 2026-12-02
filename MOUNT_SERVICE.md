@@ -1,5 +1,7 @@
 # Разработка EQ3 Mount Service
 
+Актуальная платформа/проверки: [STATE](artifacts/2026-12-03-mega-cleanup/STATE.md). Требования ниже сохранены; исторические implementation-status/PASS относятся к [FIRST snapshot](artifacts/2026-12-03-mega-cleanup/history.md), не закрывают current1.2.1 и не означают реализации нового STEP/PWM/NTC plan.
+
 ## 1. Цель
 
 Разработать самостоятельный системный сервис управления моторизированной монтировкой EQ3 на языке Go под Ubuntu Linux.
@@ -458,7 +460,7 @@ Client RPC timeout/cancellation сам по себе не переводит о�
 
 ## 12. Публичный gRPC API
 
-Разработать компактную версионируемую спецификацию Protocol Buffers. Реализованный surface:[mount.proto](apps/mount-service/api/mount/v1/mount.proto); согласованная логическая семантика:[API.md](apps/mount-service/docs/API.md), [решения](artifacts/2026-12-02-mount-service/decisions.md).
+Разработать компактную версионируемую спецификацию Protocol Buffers. Реализованный surface:[mount.proto](apps/mount-service/api/mount/v1/mount.proto); согласованная логическая семантика:[API.md](apps/mount-service/docs/API.md), [решения (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md).
 
 Публичный API должен быть пригоден для реализации клиентов на Go и будущего INDI-драйвера.
 
@@ -974,14 +976,14 @@ Watchdog Arduino остаётся дополнительным механизм�
 
 ## Уточнение текущего этапа FOCUS1.1
 
-Исходный release поддерживал только RA/DEC. Последующая отдельно утверждённая [WASD_FOCUS.md](WASD_FOCUS.md) добавляет Axis.FOCUS=3 и CLEAR_FOCUS_REFERENCE=24 без перенумерации старых protobuf IDs. Новое ПО поддерживает profiles firmware1.0.0/focus0 и1.1.0/focus1 при protocol1; старые выпущенные binaries с новой firmware не поддерживаются. FOCUS lease/finite/stops/reference/units: [actual API mapping](artifacts/2026-12-02-focus/API.md), [канон](artifacts/2026-12-02-focus/decisions.md). Предыдущие hardware результаты не подтверждают FOCUS. Сейчас периферия отключена, только SYNTHETIC, никаких target/Serial/flash действий до нового явного GO.
+Исходный release поддерживал только RA/DEC. Последующая отдельно утверждённая [WASD_FOCUS.md](WASD_FOCUS.md) добавляет Axis.FOCUS=3 и CLEAR_FOCUS_REFERENCE=24 без перенумерации старых protobuf IDs. Новое ПО поддерживает profiles firmware1.0.0/focus0 и1.1.0/focus1 при protocol1; старые выпущенные binaries с новой firmware не поддерживаются. FOCUS lease/finite/stops/reference/units: [actual API mapping (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md), [канон (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md). Предыдущие hardware результаты не подтверждают FOCUS. Сейчас периферия отключена, только SYNTHETIC, никаких target/Serial/flash действий до нового явного GO.
 
 
 ## Последующий Mega2560Rev3 port — текущий target
 
-Последующий утверждённый Mega release: Mount/mountctl1.2.0 распознают только exact profiles1.0.0/UNO/focus0,1.1.0/UNO/focus1,1.2.0/MEGA2560/focus1 при protocol1. BOOT/HELLO без board field; exactINFO/board доPING, CAPSдоReady. Default synthetic simulator теперь Mega1.2; API/FOCUS/RADEC semantics не меняются. WASD0.2.1 — metadata only. [Actual mapping](artifacts/2026-12-02-mega/API.md), [канон](artifacts/2026-12-02-mega/decisions.md). Mega device path неизвестен; target/Serial/upload/hardware не разрешены.
+Последующий утверждённый Mega release: Mount/mountctl1.2.0 распознают только exact profiles1.0.0/UNO/focus0,1.1.0/UNO/focus1,1.2.0/MEGA2560/focus1 при protocol1. BOOT/HELLO без board field; exactINFO/board доPING, CAPSдоReady. Default synthetic simulator теперь Mega1.2; API/FOCUS/RADEC semantics не меняются. WASD0.2.1 — metadata only. [Actual mapping (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md), [канон (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md). Mega device path неизвестен; target/Serial/upload/hardware не разрешены.
 
-Текущий Mega local preparation result: [tests/build/resource/review PASS](artifacts/2026-12-02-mega/README.md), только SYNTHETIC/NOT uploaded. Firmware source/ELF и host binaries готовы локально; hardware/wiring/Mega USB identity ещё не проверялись.
+Текущий Mega local preparation result: [tests/build/resource/review PASS (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md), только SYNTHETIC/NOT uploaded. Firmware source/ELF и host binaries готовы локально; hardware/wiring/Mega USB identity ещё не проверялись.
 
 
 ## Новая authoritative pinmap1.2.1 — текущий electrical profile

@@ -1,8 +1,0 @@
-/home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin/avrdude: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 4.4.94, with debug_info, not stripped
-	linux-vdso.so.1 (0x0000786254492000)
-	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000786254380000)
-	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000078625437b000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000786254000000)
-	/lib64/ld-linux-x86-64.so.2 (0x0000786254494000)
--rw-r--r-- 1 vmotchenko vmotchenko 846522 Jan 25  2026 /home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc/avrdude.conf
-zsh:3: no matches found: -?

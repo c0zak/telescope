@@ -1,6 +1,0 @@
-firmware/EQ3Controller/BoardConfig.h:1:9: warning: #pragma once in main file
-    1 | #pragma once
-      |         ^~~~
-firmware/EQ3Controller/BoardConfig.h:14:2: error: #error "Unsupported board: only ATmega2560 and the preserved ATmega328P profile"
-   14 | #error "Unsupported board: only ATmega2560 and the preserved ATmega328P profile"
-      |  ^~~~~

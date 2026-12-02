@@ -1,1 +1,0 @@
-{"status": "PASS", "checks": ["stopmount", "finite", "stopfocus", "down:SPACE", "up:SHIFT_LEFT", "text"], "environment": "LOCAL isolated Xvfb/XSendEvent, recording controller; no Mount RPC/hardware/Ubuntu proof", "display": ":0"}

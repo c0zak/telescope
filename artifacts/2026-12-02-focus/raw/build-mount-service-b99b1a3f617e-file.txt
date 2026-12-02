@@ -1,1 +1,0 @@
-/home/codex/telescope/apps/mount-service/bin/mount-service: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=5fec9003b8051f592626345b08e9929d971189fb, with debug_info, not stripped

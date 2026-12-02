@@ -1,6 +1,0 @@
-firmware/EQ3Controller/BoardConfig.h:1:9: warning: #pragma once in main file
-    1 | #pragma once
-      |         ^~~~
-firmware/EQ3Controller/BoardConfig.h:20:2: error: #error "Reviewed EQ3 timing requires F_CPU=16000000"
-   20 | #error "Reviewed EQ3 timing requires F_CPU=16000000"
-      |  ^~~~~

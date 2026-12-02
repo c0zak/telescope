@@ -1,24 +1,15 @@
-# Телескоп
+# Телескоп: текущая Mega
 
-Рабочее пространство системы управления телескопом. Приложения размещаются отдельными Go-модулями в `apps/`; документы испытаний и воспроизводимые результаты — в `artifacts/`.
+Начинать с [STATE.md](artifacts/2026-12-03-mega-cleanup/STATE.md). Платформа — Mega 2560R3 через FTDI; UART signature 1e9801 подтверждена, application MCU неизвестно, нашу firmware туда не загружали. Source 1.2.1/WASD0.2.2 — незавершённый candidate с неклассифицированным test failure. Новый STEP D45/D2 + PWM/6NTC plan ещё НЕ РЕАЛИЗОВАН.
 
-- [Camera Split](apps/camera-split/README.md): нативный Go/Fyne GUI и отдельный worker, один V4L2-источник и до 10 outputs, поток сохраняется после закрытия окна.
-- [Текущие исправления Camera Split](artifacts/2026-12-01-camera-split-fixes/README.md): RU placeholder, startup pool 10, daemon/preview-off и новые проверки.
-- [Первоначальный Camera Split build](artifacts/2026-12-01-camera-split-build/README.md): исторический двухклиентский аппаратный PASS и окружение первой версии.
-- [Mount Service](apps/mount-service/README.md): headless Go/gRPC daemon для единственного Serial-владения; локальные проверки и реальный stationary smoke PASS, без испытаний движения.
-- [Артефакты Mount Service](artifacts/2026-12-02-mount-service/README.md): API/lease/tracking/recovery решения, synthetic evidence и отдельный stationary hardware отчёт.
-- [Firmware EQ3Controller](firmware/README.md): RA/DEC Uno v1 реально прошита; verify и stationary readback PASS, движения не проводились.
-- [Артефакты firmware](artifacts/2026-12-01-firmware/README.md): решения, traceability, toolchain, проверки и действительный статус загрузки.
-- [Протокол EQ3 v1.5](EQ3_drive_test_protocol_v1.5.md): оборудование, испытания и рабочие ограничения.
-- [Инвентаризация jumper](artifacts/2026-12-01-jumper-hardware/README.md): устойчивые адреса, режимы, измерения и журналы.
-- [AGENTS.md](AGENTS.md): правила машины, владелец команды и специализации.
+- [Новый pin/timer plan](artifacts/2026-12-03-mega-pinplan/pinout.md): RA/DEC/FOCUS, два heater PWM, шесть NTC и два отдельных 4.7 кОм nFAULT pull-ups.
+- [Firmware](firmware/README.md), [wire protocol](firmware/docs/PROTOCOL.md).
+- [Mount Service](apps/mount-service/README.md): единственный Serial owner, private Unix gRPC.
+- [WASD](apps/wasd/README.md): ручное управление через сервис.
+- [Camera Split](apps/camera-split/README.md): отдельный worker, до 10 виртуальных outputs, поток остаётся при закрытии GUI.
+- [Текущий candidate/evidence](artifacts/2026-12-02-mega-pinmap/README.md), [preserved WIP ELF/HEX](artifacts/2026-12-03-mega-cleanup/candidate/candidate.json).
+- [Camera evidence](artifacts/2026-12-01-camera-split-fixes/README.md), [USB/devices](artifacts/2026-12-01-jumper-hardware/README.md).
+- [История FIRST commit](artifacts/2026-12-03-mega-cleanup/history.md), [план SECOND](artifacts/2026-12-03-mega-cleanup/cleanup-plan.md).
+- [AGENTS.md](AGENTS.md): правила и владение командой.
 
-Локальная сборка после подготовки окружения:
-
-```sh
-cd apps/camera-split
-go build -tags x11 -mod=readonly -o bin/camera-split ./cmd/camera-split
-bin/camera-split --demo
-```
-
-Готовый runtime на jumper не требует Go/GCC/headers. Новый отдельный worker/10 outputs прошёл реальный target-тест в fixes-пакете; native RU GUI/close/reattach также прошли проверку. Исторический двухклиентский PASS сохранён отдельно. Demo использует явно синтетический источник и simulated sinks.
+На этапе очистки аппаратные операции, upload и сбросы не выполнялись. Текущий этап — локальная очистка после snapshot; нормативные требования и приложение не меняются. Зависимости и команды локальной сборки/подготовленного runtime — в docs каждого приложения.

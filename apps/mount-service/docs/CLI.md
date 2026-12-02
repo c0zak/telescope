@@ -2,7 +2,7 @@
 
 **Pinmap metadata 1.2.1: verbs/API remain unchanged, oldMega 1.2.0 is retired. No command/config field controls independent logical D42. Current exact profile/gates live in pinmap bundle.** [Canonical mapping](../../../artifacts/2026-12-02-mega-pinmap/README.md). Только LOCAL/SYNTHETIC. Ранние Mega 1.2.0 profile/version statements ниже — история, не accepted current profile.
 
-Текущий source: [cmd/mountctl/main.go](../cmd/mountctl/main.go). CLI source frozen;13 scoped tests с race и vet прошли у владельца CLI. Полные tests/race/vet и native daemon/CLI synthetic workflow также PASS: [validation.md](../../../artifacts/2026-12-02-mount-service/validation.md). Это software evidence, не аппаратный результат. mountctl открывает только private Unix gRPC API, не Arduino Serial. Во время ночного этапа любой daemon-профиль/проверка должны быть **SYNTHETIC**, не target hardware.
+Текущий source: [cmd/mountctl/main.go](../cmd/mountctl/main.go). CLI source frozen;13 scoped tests с race и vet прошли у владельца CLI. Полные tests/race/vet и native daemon/CLI synthetic workflow также PASS: [validation.md (FIRST)](../../../artifacts/2026-12-03-mega-cleanup/history.md). Это software evidence, не аппаратный результат. mountctl открывает только private Unix gRPC API, не Arduino Serial. Во время ночного этапа любой daemon-профиль/проверка должны быть **SYNTHETIC**, не target hardware.
 
 ## Порядок flags
 

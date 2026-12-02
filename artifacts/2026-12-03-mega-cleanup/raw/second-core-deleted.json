@@ -1,0 +1,300 @@
+{
+  "status": "CORE DELETION COMPLETED; historic artifact directories pending links gate; SECOND NOT COMMITTED",
+  "first_snapshot": "d4396d2393add0c80ca8fbec93664a14697a6580",
+  "completed_at": "2026-12-02T21:35:52.057079+00:00",
+  "deleted_entries": [
+    {
+      "path": "firmware/.build",
+      "type": "directory",
+      "apparent_bytes": 16518952,
+      "reason": "reproducible firmware compilation outputs",
+      "tracked_paths": [
+        "firmware/.build/native-sanitized",
+        "firmware/.build/native-tests",
+        "firmware/.build/native/sanitized",
+        "firmware/.build/native/tests",
+        "firmware/.build/stack-analysis/EQ3Controller.ino.o",
+        "firmware/.build/stack-analysis/EQ3Controller.ino.su",
+        "firmware/.build/stack-analysis/Motion.cpp.o",
+        "firmware/.build/stack-analysis/Motion.cpp.su",
+        "firmware/.build/stack-analysis/SerialProtocol.cpp.o",
+        "firmware/.build/stack-analysis/SerialProtocol.cpp.su",
+        "firmware/.build/uno/EQ3Controller.ino.disassembly.txt",
+        "firmware/.build/uno/EQ3Controller.ino.eep",
+        "firmware/.build/uno/EQ3Controller.ino.elf",
+        "firmware/.build/uno/EQ3Controller.ino.hex",
+        "firmware/.build/uno/EQ3Controller.ino.with_bootloader.bin",
+        "firmware/.build/uno/EQ3Controller.ino.with_bootloader.hex",
+        "firmware/.build/uno/build.options.json",
+        "firmware/.build/uno/compile_commands.json",
+        "firmware/.build/uno/core/CDC.cpp.d",
+        "firmware/.build/uno/core/CDC.cpp.o",
+        "firmware/.build/uno/core/HardwareSerial.cpp.d",
+        "firmware/.build/uno/core/HardwareSerial.cpp.o",
+        "firmware/.build/uno/core/HardwareSerial0.cpp.d",
+        "firmware/.build/uno/core/HardwareSerial0.cpp.o",
+        "firmware/.build/uno/core/HardwareSerial1.cpp.d",
+        "firmware/.build/uno/core/HardwareSerial1.cpp.o",
+        "firmware/.build/uno/core/HardwareSerial2.cpp.d",
+        "firmware/.build/uno/core/HardwareSerial2.cpp.o",
+        "firmware/.build/uno/core/HardwareSerial3.cpp.d",
+        "firmware/.build/uno/core/HardwareSerial3.cpp.o",
+        "firmware/.build/uno/core/IPAddress.cpp.d",
+        "firmware/.build/uno/core/IPAddress.cpp.o",
+        "firmware/.build/uno/core/PluggableUSB.cpp.d",
+        "firmware/.build/uno/core/PluggableUSB.cpp.o",
+        "firmware/.build/uno/core/Print.cpp.d",
+        "firmware/.build/uno/core/Print.cpp.o",
+        "firmware/.build/uno/core/Stream.cpp.d",
+        "firmware/.build/uno/core/Stream.cpp.o",
+        "firmware/.build/uno/core/Tone.cpp.d",
+        "firmware/.build/uno/core/Tone.cpp.o",
+        "firmware/.build/uno/core/USBCore.cpp.d",
+        "firmware/.build/uno/core/USBCore.cpp.o",
+        "firmware/.build/uno/core/WInterrupts.c.d",
+        "firmware/.build/uno/core/WInterrupts.c.o",
+        "firmware/.build/uno/core/WMath.cpp.d",
+        "firmware/.build/uno/core/WMath.cpp.o",
+        "firmware/.build/uno/core/WString.cpp.d",
+        "firmware/.build/uno/core/WString.cpp.o",
+        "firmware/.build/uno/core/abi.cpp.d",
+        "firmware/.build/uno/core/abi.cpp.o",
+        "firmware/.build/uno/core/core.a",
+        "firmware/.build/uno/core/hooks.c.d",
+        "firmware/.build/uno/core/hooks.c.o",
+        "firmware/.build/uno/core/main.cpp.d",
+        "firmware/.build/uno/core/main.cpp.o",
+        "firmware/.build/uno/core/new.cpp.d",
+        "firmware/.build/uno/core/new.cpp.o",
+        "firmware/.build/uno/core/wiring.c.d",
+        "firmware/.build/uno/core/wiring.c.o",
+        "firmware/.build/uno/core/wiring_analog.c.d",
+        "firmware/.build/uno/core/wiring_analog.c.o",
+        "firmware/.build/uno/core/wiring_digital.c.d",
+        "firmware/.build/uno/core/wiring_digital.c.o",
+        "firmware/.build/uno/core/wiring_pulse.S.d",
+        "firmware/.build/uno/core/wiring_pulse.S.o",
+        "firmware/.build/uno/core/wiring_pulse.c.d",
+        "firmware/.build/uno/core/wiring_pulse.c.o",
+        "firmware/.build/uno/core/wiring_shift.c.d",
+        "firmware/.build/uno/core/wiring_shift.c.o",
+        "firmware/.build/uno/includes.cache",
+        "firmware/.build/uno/libraries.cache",
+        "firmware/.build/uno/sketch/BoardConfig.h",
+        "firmware/.build/uno/sketch/Config.h",
+        "firmware/.build/uno/sketch/EQ3Controller.ino.cpp",
+        "firmware/.build/uno/sketch/EQ3Controller.ino.cpp.d",
+        "firmware/.build/uno/sketch/EQ3Controller.ino.cpp.merged",
+        "firmware/.build/uno/sketch/EQ3Controller.ino.cpp.merged.libsdetect.d",
+        "firmware/.build/uno/sketch/EQ3Controller.ino.cpp.o",
+        "firmware/.build/uno/sketch/Motion.cpp",
+        "firmware/.build/uno/sketch/Motion.cpp.d",
+        "firmware/.build/uno/sketch/Motion.cpp.libsdetect.d",
+        "firmware/.build/uno/sketch/Motion.cpp.o",
+        "firmware/.build/uno/sketch/Motion.h",
+        "firmware/.build/uno/sketch/SerialProtocol.cpp",
+        "firmware/.build/uno/sketch/SerialProtocol.cpp.d",
+        "firmware/.build/uno/sketch/SerialProtocol.cpp.libsdetect.d",
+        "firmware/.build/uno/sketch/SerialProtocol.cpp.o",
+        "firmware/.build/uno/sketch/SerialProtocol.h"
+      ]
+    },
+    {
+      "path": ".local-tools/esp32-c6",
+      "type": "directory",
+      "apparent_bytes": 1383860473,
+      "reason": "stopped ESP-only SDK/compiler cache",
+      "tracked_paths": []
+    },
+    {
+      "path": ".local-tools/pinout-docs-venv",
+      "type": "directory",
+      "apparent_bytes": 72461194,
+      "reason": "ESP pin-plan document-only renderer virtualenv",
+      "tracked_paths": []
+    },
+    {
+      "path": ".local-tools/pinout-docs-wheels",
+      "type": "directory",
+      "apparent_bytes": 24115727,
+      "reason": "ESP renderer wheel cache",
+      "tracked_paths": []
+    },
+    {
+      "path": "apps/camera-split/bin",
+      "type": "directory",
+      "apparent_bytes": 32662632,
+      "reason": "reproducible camera application output",
+      "tracked_paths": []
+    },
+    {
+      "path": "apps/mount-service/bin",
+      "type": "directory",
+      "apparent_bytes": 31492762,
+      "reason": "reproducible Mount/CLI outputs",
+      "tracked_paths": []
+    },
+    {
+      "path": "apps/wasd/bin",
+      "type": "directory",
+      "apparent_bytes": 38201752,
+      "reason": "reproducible WASD application output",
+      "tracked_paths": []
+    },
+    {
+      "path": "artifacts/2026-12-02-focus/toolkit-probe",
+      "type": "file",
+      "apparent_bytes": 37856568,
+      "reason": "generated toolkit probe",
+      "sha256": "d02f8f3aedaabce98cf4342c58ec5951f31eee1fd733a93ac2c4127a41e00a2a",
+      "tracked_paths": []
+    },
+    {
+      "path": "artifacts/2026-12-02-wasd/toolkit-probe",
+      "type": "file",
+      "apparent_bytes": 32152528,
+      "reason": "generated toolkit probe",
+      "sha256": "45f3340570f5385b1234c6931fd135597b0eada925936fa7650172dd2e8e30b1",
+      "tracked_paths": []
+    },
+    {
+      "path": "artifacts/2026-12-01-camera-split-build/target-smoke/camera-split-integration-v2.test",
+      "type": "file",
+      "apparent_bytes": 4676243,
+      "reason": "generated test executable",
+      "sha256": "da0d7d276358c8cbf7bee69e1d3a4a36b8d25a5d3db295299b08ea58e7ba8f53",
+      "tracked_paths": []
+    },
+    {
+      "path": "artifacts/2026-12-01-camera-split-build/target-smoke/camera-split-integration.test",
+      "type": "file",
+      "apparent_bytes": 4675651,
+      "reason": "generated test executable",
+      "sha256": "27b6e58fc6f67f75bf6513bbc4f95d2af3dcf14116b401ec2fe50917a4638ff5",
+      "tracked_paths": []
+    },
+    {
+      "path": "artifacts/2026-12-01-camera-split-fixes/target-smoke/camera-split-service-integration.test",
+      "type": "file",
+      "apparent_bytes": 6127834,
+      "reason": "generated test executable",
+      "sha256": "5efc97560e38b9dc1ebb0cf24eea75352663e34e63cc636b0f560ee64313dbaf",
+      "tracked_paths": []
+    },
+    {
+      "path": "artifacts/2026-12-01-firmware/firmware-probe",
+      "type": "file",
+      "apparent_bytes": 3234715,
+      "reason": "rebuildable query-only probe executable",
+      "sha256": "2217239a13715b0dfb0c708a1fc0de72a900b880f07122f692d3a70e9c1d5b4c",
+      "tracked_paths": [
+        "artifacts/2026-12-01-firmware/firmware-probe"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/acceptance.cpp",
+      "type": "file",
+      "apparent_bytes": 28152,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "7f786ee1547f38e36969eb617e6762e8f6fa41072375553b958920ec559964d6",
+      "tracked_paths": [
+        "firmware/tests/avr/acceptance.cpp"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/focus_acceptance.cpp",
+      "type": "file",
+      "apparent_bytes": 34629,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "c0ba1270c1322f0c5531d19c7dce702168f91b61626fbb3d731fe22496c9fa3b",
+      "tracked_paths": [
+        "firmware/tests/avr/focus_acceptance.cpp"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/mega_acceptance.cpp",
+      "type": "file",
+      "apparent_bytes": 39445,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "d719c2122e1b975e0e5aaa535d31c75b1478374c0485a4c8e0e4811bccf0d5a9",
+      "tracked_paths": [
+        "firmware/tests/avr/mega_acceptance.cpp"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/run.sh",
+      "type": "file",
+      "apparent_bytes": 592,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "cce66949e25968c44fecdbc8b709e01e90bf084deb0ca2dec741fcdacdf06139",
+      "tracked_paths": [
+        "firmware/tests/avr/run.sh"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/summarize.py",
+      "type": "file",
+      "apparent_bytes": 3725,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "91194e37800724ed88cee3ba16b22f16c30e32d640541eeed51230116aa5bdbb",
+      "tracked_paths": [
+        "firmware/tests/avr/summarize.py"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/uart_model_calibration.c",
+      "type": "file",
+      "apparent_bytes": 511,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "2f5b9e61c881401755d398102991d2f8b9a3180431f1da6cc9be1b5d032329c8",
+      "tracked_paths": [
+        "firmware/tests/avr/uart_model_calibration.c"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/avr-acceptance",
+      "type": "file",
+      "apparent_bytes": 125496,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "36f0cc94169772d01d2f80bcc9ae760952623156435270cd0b70e83cda636364",
+      "tracked_paths": [
+        "firmware/tests/avr/avr-acceptance"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/uart-model-direct.elf",
+      "type": "file",
+      "apparent_bytes": 7352,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "701b18d5026ad0882c448aecd7b08957fda64cd0504322d64c48c34d31c779de",
+      "tracked_paths": [
+        "firmware/tests/avr/uart-model-direct.elf"
+      ]
+    },
+    {
+      "path": "firmware/tests/avr/uart-model-disable-first.elf",
+      "type": "file",
+      "apparent_bytes": 7360,
+      "reason": "root-reviewed obsolete AVR test/harness source or output",
+      "sha256": "43edd20cb64d04c753370236604d7028133ab474ee98477c534dd9b72be8bde5",
+      "tracked_paths": [
+        "firmware/tests/avr/uart-model-disable-first.elf"
+      ]
+    }
+  ],
+  "apparent_bytes_before": 1688284293,
+  "apparent_bytes_after": 0,
+  "filesystem_free_before": 19724779520,
+  "filesystem_free_after": 21536129024,
+  "baseline_blobs_verified": 98,
+  "fresh_lsof": {
+    "rc": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "proc_root_references": [],
+  "fuser_available": false,
+  "processes_killed": false,
+  "system_packages_changed": false,
+  "remote_or_hardware_access": false
+}

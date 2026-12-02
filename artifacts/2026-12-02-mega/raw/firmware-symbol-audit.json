@@ -1,9 +1,0 @@
-{
-  "command": [
-    "/home/codex/telescope/.local-tools/arduino/data/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-nm",
-    "--demangle",
-    "/home/codex/telescope/firmware/.build/mega-uno-labels/EQ3Controller.ino.elf"
-  ],
-  "exit": 0,
-  "forbidden_matches": []
-}

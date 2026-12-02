@@ -1,5 +1,7 @@
 # Разработка универсальной прошивки контроллера телескопа EQ3
 
+Актуальная платформа/проверки: [STATE](artifacts/2026-12-03-mega-cleanup/STATE.md). Требования ниже сохранены; исторические implementation-status/PASS относятся к [FIRST snapshot](artifacts/2026-12-03-mega-cleanup/history.md), не закрывают current1.2.1 и не означают реализации нового STEP/PWM/NTC plan.
+
 ## 1. Цель проекта
 
 Разработать полноценную модульную прошивку на C++ для Arduino Uno (ATmega328P), управляющую оборудованием моторизированного телескопа.
@@ -930,14 +932,14 @@ STOP и аварийные команды должны иметь приорит
 
 ## Уточнение текущего этапа FOCUS1.1
 
-Первоначальные разделы о резерве FOCUS описывают предыдущий RA/DEC этап. Новая отдельно утверждённая задача [WASD_FOCUS.md](WASD_FOCUS.md) добавляет специализированный ULN2003 halfstep-канал D2/D3/D4/D7 с protocol1/CAPS focus1 и независимыми stops/lease/reference/holding. Старые RA/DEC интерфейсы сохраняются; heaters/Autofocus algorithm/INDI driver вне scope. Версии/решения: [focus/decisions.md](artifacts/2026-12-02-focus/decisions.md), точный wire — [PROTOCOL.md](firmware/docs/PROTOCOL.md). Периферия отключена, только SYNTHETIC; новая firmware не загружена, никаких аппаратных действий до нового явного GO.
+Первоначальные разделы о резерве FOCUS описывают предыдущий RA/DEC этап. Новая отдельно утверждённая задача [WASD_FOCUS.md](WASD_FOCUS.md) добавляет специализированный ULN2003 halfstep-канал D2/D3/D4/D7 с protocol1/CAPS focus1 и независимыми stops/lease/reference/holding. Старые RA/DEC интерфейсы сохраняются; heaters/Autofocus algorithm/INDI driver вне scope. Версии/решения: [focus/decisions.md (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md), точный wire — [PROTOCOL.md](firmware/docs/PROTOCOL.md). Периферия отключена, только SYNTHETIC; новая firmware не загружена, никаких аппаратных действий до нового явного GO.
 
 
 ## Последующий Mega2560Rev3 port — текущий target
 
-Последующий утверждённый перенос: основной target — Arduino Mega2560Rev3/ATmega2560,16MHz, firmware1.2.0/protocol1. Сохранённая Uno branch остаётся1.1.0; старые Uno profiles поддерживает новый host. External labels RA8/9/10, DEC11/12/13, FOCUS2/3/4/7 сохраняются, но внутренний H/B/E/G mapping иной: [wiring contract](artifacts/2026-12-02-mega/wiring.md). BOOT/HELLO содержат только proto/fw, boardMEGA2560 — только INFO доPING. Новый actual Mega ELF/resource proof обязателен, Uno timing/stack gap не переносятся. Только LOCAL/SYNTHETIC, никакого hardware/flash до нового GO. [Канон](artifacts/2026-12-02-mega/decisions.md).
+Последующий утверждённый перенос: основной target — Arduino Mega2560Rev3/ATmega2560,16MHz, firmware1.2.0/protocol1. Сохранённая Uno branch остаётся1.1.0; старые Uno profiles поддерживает новый host. External labels RA8/9/10, DEC11/12/13, FOCUS2/3/4/7 сохраняются, но внутренний H/B/E/G mapping иной: [wiring contract (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md). BOOT/HELLO содержат только proto/fw, boardMEGA2560 — только INFO доPING. Новый actual Mega ELF/resource proof обязателен, Uno timing/stack gap не переносятся. Только LOCAL/SYNTHETIC, никакого hardware/flash до нового GO. [Канон (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md).
 
-Текущий Mega local preparation result: [tests/build/resource/review PASS](artifacts/2026-12-02-mega/README.md), только SYNTHETIC/NOT uploaded. Firmware source/ELF и host binaries готовы локально; hardware/wiring/Mega USB identity ещё не проверялись.
+Текущий Mega local preparation result: [tests/build/resource/review PASS (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md), только SYNTHETIC/NOT uploaded. Firmware source/ELF и host binaries готовы локально; hardware/wiring/Mega USB identity ещё не проверялись.
 
 
 ## Новая authoritative pinmap1.2.1 — текущий electrical profile

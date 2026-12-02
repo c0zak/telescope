@@ -1,5 +1,7 @@
 # EQ3 WASD — приложение ручного управления телескопом
 
+Актуальная платформа/проверки: [STATE](artifacts/2026-12-03-mega-cleanup/STATE.md). Требования ниже сохранены; исторические implementation-status/PASS относятся к [FIRST snapshot](artifacts/2026-12-03-mega-cleanup/history.md), не закрывают current1.2.1 и не означают реализации нового STEP/PWM/NTC plan.
+
 ## 1. Цель
 
 Разработать отдельное графическое приложение на Go под Ubuntu Linux для ручного управления моторизированной монтировкой EQ3 через существующий Mount Service.
@@ -332,4 +334,4 @@ ESTOP должен выполняться без дополнительного 
 
 ## Состояние toolkit gate
 
-02.12.2026 выбран Fyne2.8.3/Linux X11 по [реальному Ubuntu/KWin X11 gate](artifacts/2026-12-02-wasd/toolkit-gate.md): восемь обязательных native cases PASS. Полный harness завершился rc1 на дополнительном modal-close fixture; native modal close/WM_DELETE этим проходом не проверены. Перед каждым собственным dialog требуется explicit Suspend до Show. Это разрешение реализации на выбранном toolkit, не общий PASS приложения и не испытание движения.
+02.12.2026 выбран Fyne2.8.3/Linux X11 по [реальному Ubuntu/KWin X11 gate (FIRST)](artifacts/2026-12-03-mega-cleanup/history.md): восемь обязательных native cases PASS. Полный harness завершился rc1 на дополнительном modal-close fixture; native modal close/WM_DELETE этим проходом не проверены. Перед каждым собственным dialog требуется explicit Suspend до Show. Это разрешение реализации на выбранном toolkit, не общий PASS приложения и не испытание движения.

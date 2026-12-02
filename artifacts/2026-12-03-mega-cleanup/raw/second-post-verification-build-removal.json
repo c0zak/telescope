@@ -1,0 +1,7 @@
+{
+  "path": "firmware/.build",
+  "apparent_bytes_removed": 162744,
+  "verification": "verification.md",
+  "status": "removed after completed host test verification; no tests restarted",
+  "at": "2026-12-02T21:37:45.357833+00:00"
+}

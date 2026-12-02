@@ -1,4 +1,0 @@
-SIM frequency=16000000 app_reset_vector=0 bootloader=not_included
-cycles=320000 timer1_isr_count=0 min_cycles=0 max_cycles=0 mean_cycles=0 tick_budget_cycles=512
-ra_rising_edges=0 dec_rising_edges=0 final_portb=36
-UCSR0A=98 UCSR0B=24 UBRR0L=16 PC=196

@@ -17,7 +17,7 @@
 
 Обычный release не делает DISABLE. RA tracking restore выполняет только сервис; DEC-only manual не вмешивается в RA. Неизвестные аппаратные пределы не заменяются константами. Stale state прекращает новые команды и lease renewal, сбрасывает manual allow, показывает причину; release выполняется, если связь позволяет.
 
-Подробный источник: [согласованные решения](../../../artifacts/2026-12-02-wasd/decisions.md). Обязательные реальные Ubuntu/KWin X11 event cases PASS в [toolkit gate](../../../artifacts/2026-12-02-wasd/toolkit-gate.md); полный harness rc1 на дополнительном modal-close fixture, native modal close/WM_DELETE не проверены. Перед dialog Suspend выполняется до Show. Финальные UI/backend tests PASS на synthetic/local уровне; движения не разрешены.
+Подробный источник: [согласованные решения (FIRST)](../../../artifacts/2026-12-03-mega-cleanup/history.md). Обязательные реальные Ubuntu/KWin X11 event cases PASS в [toolkit gate (FIRST)](../../../artifacts/2026-12-03-mega-cleanup/history.md); полный harness rc1 на дополнительном modal-close fixture, native modal close/WM_DELETE не проверены. Перед dialog Suspend выполняется до Show. Финальные UI/backend tests PASS на synthetic/local уровне; движения не разрешены.
 
 ## Работа с текущим окном
 
@@ -29,7 +29,7 @@ ARM/DISARM/STOP/ESTOP закреплены вне прокрутки; help dialo
 
 WASD close освобождает своё ручное управление и сохраняет preferences, не останавливая Mount Service и штатное RA tracking. На реальном оборудовании эта последовательность ещё не проверена; код/GUI synthetic evidence не подтверждает моторное движение.
 
-Локальные [UI wrapper tests](../../../artifacts/2026-12-02-wasd/toolkit-ui-tests.md) отдельно проверяют Space routing, dialog guard, unknown limits, оба Shift/quarantine и неизменную видимость safety row. Software PNG не является native target запуском итогового WASD.
+Локальные [UI wrapper tests (FIRST)](../../../artifacts/2026-12-03-mega-cleanup/history.md) отдельно проверяют Space routing, dialog guard, unknown limits, оба Shift/quarantine и неизменную видимость safety row. Software PNG не является native target запуском итогового WASD.
 
 ## FOCUS в текущем UI
 

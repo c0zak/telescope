@@ -1,4 +1,0 @@
-STDOUT:
-mount-service 0.1.0-dev
-
-STDERR:

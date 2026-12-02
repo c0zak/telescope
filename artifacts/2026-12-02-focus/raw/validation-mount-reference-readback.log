@@ -1,8 +1,0 @@
-COMMAND: ['go', 'test', '-mod=readonly', './internal/acceptance', '-run', 'TestFocusReference', '-count=1', '-v', '-timeout=30s']
-=== RUN   TestFocusReferenceBoundAndAuthorizedConfiguration
---- PASS: TestFocusReferenceBoundAndAuthorizedConfiguration (2.44s)
-PASS
-ok  	mount-service/internal/acceptance	2.449s
-
-EXIT: 0
-WALL_SECONDS: 3.242

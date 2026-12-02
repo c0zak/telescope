@@ -1,6 +1,0 @@
-COMMAND: ['go', 'vet', '-tags', 'x11', '-mod=readonly', './...']
-MODULE: wasd
-ENV: GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOSUMDB=off
-
-EXIT: 0
-WALL_SECONDS: 0.418

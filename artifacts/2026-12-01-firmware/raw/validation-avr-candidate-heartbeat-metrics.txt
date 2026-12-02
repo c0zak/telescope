@@ -1,8 +1,0 @@
-SIM frequency=16000000 app_reset_vector=0 bootloader=not_included
-cycles=8000355 timer1_isr_count=3898 min_cycles=270 max_cycles=654 mean_cycles=343.703 tick_budget_cycles=2048
-ra_rising_edges=71 dec_rising_edges=32 final_portb=38
-LINK_LOST_DEC_disable_from_PING_LF_injection_us=101125
-LINK_LOST_RA_disable_from_PING_LF_injection_us=101125
-min_observed_SP=1795 observed_stack_bytes=508 static_SRAM=1298 observed_stack_to_static_margin=241
-bootstrap_count=1 udr_accesses=1562
-UCSR0A=98 UCSR0B=152 UBRR0L=16 PC=6150

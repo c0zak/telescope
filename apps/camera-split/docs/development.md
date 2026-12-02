@@ -11,7 +11,7 @@ bin/camera-split --version
 bin/camera-split --demo
 ```
 
-`-tags x11` выбирает нативный X11/XWayland backend Fyne/GLFW. Обычная Linux-сборка без tag потребовала Wayland headers; дополнительные Wayland development packages не устанавливались. Фактический первоначальный локальный набор и footprint сохранены в [историческом environment.md](../../../artifacts/2026-12-01-camera-split-build/environment.md); этот отчёт не переписывается и не является списком установки на target.
+`-tags x11` выбирает нативный X11/XWayland backend Fyne/GLFW. Обычная Linux-сборка без tag потребовала Wayland headers; дополнительные Wayland development packages не устанавливались. Фактический первоначальный локальный набор и footprint сохранены в [историческом environment.md (FIRST)](../../../artifacts/2026-12-03-mega-cleanup/history.md); этот отчёт не переписывается и не является списком установки на target.
 
 ## Текущая архитектура
 

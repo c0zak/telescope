@@ -1,4 +1,0 @@
-{"kind": "environment", "time": 1796199861.9591615, "display": ":0", "windows": {"MAIN": 169869363, "HELPER": 169869351}, "bindings": {"A": 38, "D": 40, "S": 39, "W": 25}, "saved_active": "0x520000d", "saved_group": 0}
-{"kind": "phase_begin", "time": 1796199862.454436, "name": "independent_axes"}
-{"kind": "phase_result", "time": 1796199862.8202927, "name": "independent_axes", "passed": false, "events": 8}
-{"kind": "restored", "time": 1796199862.887504, "active": "0x0", "layout_group": 0, "original_layout": 0, "pointer": [2744, 615], "probe_exit": 0}

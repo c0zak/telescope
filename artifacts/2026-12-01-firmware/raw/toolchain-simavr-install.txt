@@ -1,71 +1,0 @@
-Reading package lists...
-Building dependency tree...
-Reading state information...
-The following additional packages will be installed:
-  libsimavr2 libsimavrparts1 libzstd-dev libzstd1 zlib1g zlib1g-dev zstd
-Suggested packages:
-  libsimavr-examples avr-libc avra gtkwave
-Recommended packages:
-  build-essential gdb-avr
-The following NEW packages will be installed:
-  libelf-dev libsimavr-dev libsimavr2 libsimavrparts1 libzstd-dev simavr
-  zlib1g-dev
-The following packages will be upgraded:
-  libzstd1 zlib1g zstd
-3 upgraded, 7 newly installed, 0 to remove and 45 not upgraded.
-Need to get 2765 kB of archives.
-After this operation, 5657 kB of additional disk space will be used.
-Get:1 http://deb.debian.org/debian trixie/main amd64 zlib1g amd64 1:1.3.dfsg+really1.3.1-1+deb13u1 [88.7 kB]
-Get:2 http://security.debian.org/debian-security trixie-security/main amd64 libzstd1 amd64 1.5.7+dfsg-1+deb13u1 [304 kB]
-Get:3 http://deb.debian.org/debian trixie/main amd64 zlib1g-dev amd64 1:1.3.dfsg+really1.3.1-1+deb13u1 [920 kB]
-Get:4 http://security.debian.org/debian-security trixie-security/main amd64 libzstd-dev amd64 1.5.7+dfsg-1+deb13u1 [372 kB]
-Get:5 http://deb.debian.org/debian trixie/main amd64 libelf-dev amd64 0.192-4 [93.2 kB]
-Get:6 http://deb.debian.org/debian trixie/main amd64 libsimavr2 amd64 1.6+dfsg-3+b3 [69.9 kB]
-Get:7 http://deb.debian.org/debian trixie/main amd64 libsimavrparts1 amd64 1.6+dfsg-3+b3 [21.4 kB]
-Get:8 http://deb.debian.org/debian trixie/main amd64 libsimavr-dev amd64 1.6+dfsg-3+b3 [129 kB]
-Get:9 http://deb.debian.org/debian trixie/main amd64 simavr amd64 1.6+dfsg-3+b3 [10.7 kB]
-Get:10 http://security.debian.org/debian-security trixie-security/main amd64 zstd amd64 1.5.7+dfsg-1+deb13u1 [757 kB]
-apt-listchanges: Reading changelogs...
-Fetched 2765 kB in 1s (3031 kB/s)
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 57921 files and directories currently installed.)
-Preparing to unpack .../libzstd1_1.5.7+dfsg-1+deb13u1_amd64.deb ...
-Unpacking libzstd1:amd64 (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
-Setting up libzstd1:amd64 (1.5.7+dfsg-1+deb13u1) ...
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 57921 files and directories currently installed.)
-Preparing to unpack .../zlib1g_1%3a1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb ...
-Unpacking zlib1g:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) over (1:1.3.dfsg+really1.3.1-1+b1) ...
-Setting up zlib1g:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) ...
-Selecting previously unselected package zlib1g-dev:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 57920 files and directories currently installed.)
-Preparing to unpack .../0-zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb ...
-Unpacking zlib1g-dev:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) ...
-Selecting previously unselected package libzstd-dev:amd64.
-Preparing to unpack .../1-libzstd-dev_1.5.7+dfsg-1+deb13u1_amd64.deb ...
-Unpacking libzstd-dev:amd64 (1.5.7+dfsg-1+deb13u1) ...
-Selecting previously unselected package libelf-dev:amd64.
-Preparing to unpack .../2-libelf-dev_0.192-4_amd64.deb ...
-Unpacking libelf-dev:amd64 (0.192-4) ...
-Selecting previously unselected package libsimavr2:amd64.
-Preparing to unpack .../3-libsimavr2_1.6+dfsg-3+b3_amd64.deb ...
-Unpacking libsimavr2:amd64 (1.6+dfsg-3+b3) ...
-Selecting previously unselected package libsimavrparts1:amd64.
-Preparing to unpack .../4-libsimavrparts1_1.6+dfsg-3+b3_amd64.deb ...
-Unpacking libsimavrparts1:amd64 (1.6+dfsg-3+b3) ...
-Selecting previously unselected package libsimavr-dev:amd64.
-Preparing to unpack .../5-libsimavr-dev_1.6+dfsg-3+b3_amd64.deb ...
-Unpacking libsimavr-dev:amd64 (1.6+dfsg-3+b3) ...
-Selecting previously unselected package simavr.
-Preparing to unpack .../6-simavr_1.6+dfsg-3+b3_amd64.deb ...
-Unpacking simavr (1.6+dfsg-3+b3) ...
-Preparing to unpack .../7-zstd_1.5.7+dfsg-1+deb13u1_amd64.deb ...
-Unpacking zstd (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
-Setting up libzstd-dev:amd64 (1.5.7+dfsg-1+deb13u1) ...
-Setting up zlib1g-dev:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) ...
-Setting up libsimavr2:amd64 (1.6+dfsg-3+b3) ...
-Setting up zstd (1.5.7+dfsg-1+deb13u1) ...
-Setting up libelf-dev:amd64 (0.192-4) ...
-Setting up simavr (1.6+dfsg-3+b3) ...
-Setting up libsimavrparts1:amd64 (1.6+dfsg-3+b3) ...
-Setting up libsimavr-dev:amd64 (1.6+dfsg-3+b3) ...
-Processing triggers for man-db (2.13.1-1) ...
-Processing triggers for libc-bin (2.41-12+deb13u5) ...

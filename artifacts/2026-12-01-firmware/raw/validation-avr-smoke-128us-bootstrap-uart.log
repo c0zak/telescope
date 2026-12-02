@@ -1,9 +1,0 @@
-405446 EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.0.0
-558968 ACK 12345 1
-630679 DONE 12345 1 HELLO proto=1 fw=1.0.0
-703455 ACK 12345 2
-785317 DONE 12345 2 INFO proto=1 fw=1.0.0 board=UNO
-859623 ACK 12345 3
-1123311 DONE 12345 3 CAPS axes=RA,DEC rate=1 move=1 move_to=1 pulse=1 ramp=1 stop=1 estop=1 focus=0 heaters=0 eeprom=0 hw_wdt=0 window=1
-1217476 ACK 12345 4
-1412205 STATUS 12345 4 SYSTEM armed=0 linked=1 fault=NONE outputs=36 ticks=569 heartbeat_ms=1000 late_halfus=60
