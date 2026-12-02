@@ -1,0 +1,14 @@
+{
+  "/usr/bin/protoc": {
+    "bytes": 23056,
+    "sha256": "7730414b191c9363340457770c330a7cc00dbba4b6f4130b1293369b3454c27f"
+  },
+  "/home/codex/telescope/.local-tools/mount-service/bin/protoc-gen-go": {
+    "bytes": 8875259,
+    "sha256": "6fa2e7c00d7ae4060a13a5ebe7f534112da1dd73423da2091e60ba72bba0f71c"
+  },
+  "/home/codex/telescope/.local-tools/mount-service/bin/protoc-gen-go-grpc": {
+    "bytes": 8209029,
+    "sha256": "dddcd2fe1da59be9fec5ce597688fa52db235baad1ee5998108f56400ea32849"
+  }
+}

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "procedure.py", line 120, in <module>
+    phase('minimize_restore_held_no_resume',minimize,lambda b:has_focus_loss(b) and any(e['kind']=='focus_gained' for e in main_events(b)) and all(e['desired_dec']==0 for e in main_events(b)[next(i for i,e in enumerate(main_events(b)) if e['kind']=='focus_lost'):]))
+  File "procedure.py", line 70, in phase
+    record('phase_begin',name=name);start=len(events());fn();settle(.12)
+                                                        ^^^^
+  File "procedure.py", line 118, in minimize
+    record('actual_minimize',wm_state=prop(windows['MAIN'],'WM_STATE'));guard()
+                                                                        ^^^^^^^
+  File "procedure.py", line 55, in guard
+    def guard():assert active() in windows.values(),f'foreign active window {active():x}: abort injection'
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: foreign active window 0: abort injection

@@ -1,0 +1,48 @@
+=== RUN   TestFocusAvailabilityBoundsAndExplicitConfig
+--- PASS: TestFocusAvailabilityBoundsAndExplicitConfig (0.22s)
+=== RUN   TestQEPhysicalKeysAndLossQuarantine
+--- PASS: TestQEPhysicalKeysAndLossQuarantine (0.09s)
+=== RUN   TestScopedButtonsRetainCommonPadAndIndependentChannels
+--- PASS: TestScopedButtonsRetainCommonPadAndIndependentChannels (0.23s)
+=== RUN   TestFocusConfigChoiceExplicitlySuspendsAndPreservesSpaceSafety
+--- PASS: TestFocusConfigChoiceExplicitlySuspendsAndPreservesSpaceSafety (0.08s)
+=== RUN   TestSpaceInEntryAndButtonStopsWithoutActivationOrDuplicate
+--- PASS: TestSpaceInEntryAndButtonStopsWithoutActivationOrDuplicate (0.09s)
+=== RUN   TestExplicitDialogGuardPrecedesShowAndDoesNotReenable
+--- PASS: TestExplicitDialogGuardPrecedesShowAndDoesNotReenable (0.08s)
+=== RUN   TestUnknownLimitsBlockManualButNeverSafety
+--- PASS: TestUnknownLimitsBlockManualButNeverSafety (0.08s)
+=== RUN   TestPhysicalKeysShiftAndSyntheticReleaseQuarantine
+--- PASS: TestPhysicalKeysShiftAndSyntheticReleaseQuarantine (0.08s)
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/entry-LeftShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/entry-RightShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/button-LeftShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/button-RightShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/check-LeftShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/check-RightShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/slider-LeftShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/slider-RightShift
+--- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision (0.64s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/entry-LeftShift (0.09s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/entry-RightShift (0.07s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/button-LeftShift (0.09s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/button-RightShift (0.07s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/check-LeftShift (0.07s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/check-RightShift (0.07s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/slider-LeftShift (0.09s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/slider-RightShift (0.07s)
+=== RUN   TestSafetyRowStaysVisibleWhenSettingsScroll
+--- PASS: TestSafetyRowStaysVisibleWhenSettingsScroll (0.09s)
+=== RUN   TestAllowClickRetainsPadFocusUntilReadyAndEntryReleases
+--- PASS: TestAllowClickRetainsPadFocusUntilReadyAndEntryReleases (0.14s)
+=== RUN   TestControllerFaultTakesPriorityOverStaleFocusMessage
+--- PASS: TestControllerFaultTakesPriorityOverStaleFocusMessage (0.09s)
+=== RUN   TestInitialPadBeforeForegroundDoesNotReportRealWindowLoss
+--- PASS: TestInitialPadBeforeForegroundDoesNotReportRealWindowLoss (0.09s)
+=== RUN   TestActualARMButtonWithPadFocusLostDispatchesExactlyOnce
+--- PASS: TestActualARMButtonWithPadFocusLostDispatchesExactlyOnce (0.08s)
+=== RUN   TestOptionalScreenshot
+--- PASS: TestOptionalScreenshot (0.69s)
+PASS
+ok  	wasd/internal/ui	3.802s

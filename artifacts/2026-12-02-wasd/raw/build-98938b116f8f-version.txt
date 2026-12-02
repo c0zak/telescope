@@ -1,0 +1,4 @@
+STDOUT:
+eq3-wasd 0.1.0-dev
+
+STDERR:

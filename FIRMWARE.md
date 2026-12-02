@@ -926,3 +926,22 @@ STOP и аварийные команды должны иметь приорит
 Не выбирать конкретную дополнительную периферию вместо владельца проекта.
 
 Микроконтроллер должен оставаться надёжным исполнительным устройством.
+
+
+## Уточнение текущего этапа FOCUS1.1
+
+Первоначальные разделы о резерве FOCUS описывают предыдущий RA/DEC этап. Новая отдельно утверждённая задача [WASD_FOCUS.md](WASD_FOCUS.md) добавляет специализированный ULN2003 halfstep-канал D2/D3/D4/D7 с protocol1/CAPS focus1 и независимыми stops/lease/reference/holding. Старые RA/DEC интерфейсы сохраняются; heaters/Autofocus algorithm/INDI driver вне scope. Версии/решения: [focus/decisions.md](artifacts/2026-12-02-focus/decisions.md), точный wire — [PROTOCOL.md](firmware/docs/PROTOCOL.md). Периферия отключена, только SYNTHETIC; новая firmware не загружена, никаких аппаратных действий до нового явного GO.
+
+
+## Последующий Mega2560Rev3 port — текущий target
+
+Последующий утверждённый перенос: основной target — Arduino Mega2560Rev3/ATmega2560,16MHz, firmware1.2.0/protocol1. Сохранённая Uno branch остаётся1.1.0; старые Uno profiles поддерживает новый host. External labels RA8/9/10, DEC11/12/13, FOCUS2/3/4/7 сохраняются, но внутренний H/B/E/G mapping иной: [wiring contract](artifacts/2026-12-02-mega/wiring.md). BOOT/HELLO содержат только proto/fw, boardMEGA2560 — только INFO доPING. Новый actual Mega ELF/resource proof обязателен, Uno timing/stack gap не переносятся. Только LOCAL/SYNTHETIC, никакого hardware/flash до нового GO. [Канон](artifacts/2026-12-02-mega/decisions.md).
+
+Текущий Mega local preparation result: [tests/build/resource/review PASS](artifacts/2026-12-02-mega/README.md), только SYNTHETIC/NOT uploaded. Firmware source/ELF и host binaries готовы локально; hardware/wiring/Mega USB identity ещё не проверялись.
+
+
+## Новая authoritative pinmap1.2.1 — текущий electrical profile
+
+Пользователь заменил labels: RA STEP/DIR/EN=D22/D23/D24(PA0/1/2), DEC=D25/D26/D27(PA3/4/5), FOCUS IN1..4=D37/D36/D35/D34(PC0/1/2/3). Independent D42/PL7 — logical HIGH после early latch-before-DDR, без API/питания/ENABLE и без runtime ARM/ESTOP/fault switching; reset/bootloader HIGH не гарантирован. D28 свободен. D13 не motor output, D0/D1 остаются UART; D5/D6 и Arduino A0–A5 свободны. Это не выполненное переподключение.
+
+Firmware/Mount/mountctl1.2.1, WASD0.2.2. Новый host принимает Uno1.0/1.1 и Mega1.2.1; старый never-uploaded Mega1.2.0 с прежними pins rejected до PING. [Канон](artifacts/2026-12-02-mega-pinmap/decisions.md), [wiring](artifacts/2026-12-02-mega-pinmap/wiring.md). Все текущие действия LOCAL/SYNTHETIC; no SSH/device/reset/upload/hardware до отдельного нового GO. Старые Mega/FOCUS artifacts/raw immutable.

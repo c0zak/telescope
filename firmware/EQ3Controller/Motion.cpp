@@ -12,6 +12,10 @@ namespace eq3 {
 Motion::Motion() { begin(); }
 void Motion::begin(uint32_t time) {
   memset(axes_, 0, sizeof axes_);
+  memset(&focus_, 0, sizeof focus_);
+  focus_.maxRate = focus_.acceleration = 200000;
+  focus_.maxMove = 20; focus_.offMs = 500; focus_.settleMs = 20;
+  focusOutputs_ = 0;
   now_ = lastPlan_ = time;
   heartbeatMs_ = DefaultHeartbeatMs;
   heartbeatEnd_ = time + (DefaultHeartbeatMs * 1000UL + TickUs - 1) / TickUs;
@@ -47,6 +51,7 @@ void Motion::hello() {
       axes_[i].moveId = axes_[i].pulseId = 0;
       axes_[i].moveResult = axes_[i].pulseResult = Result::None;
     }
+    focus_.moveId = 0; focus_.result = Result::None;
     linked_ = true;
     heartbeat();
   }
@@ -71,15 +76,15 @@ void Motion::halt(uint8_t i, bool disable) {
   a.rampRemainder = 0;
   ++a.revision;
 }
-void Motion::stop(uint8_t i) { EQ3_ATOMIC { halt(i, false); } }
-void Motion::stopAll() { EQ3_ATOMIC { halt(0, false); halt(1, false); } }
+void Motion::stop(uint8_t i) { EQ3_ATOMIC { if (i == 2) haltFocus(false); else halt(i, false); } }
+void Motion::stopAll() { EQ3_ATOMIC { halt(0, false); halt(1, false); haltFocus(false); } }
 void Motion::disarm() {
-  EQ3_ATOMIC { armed_ = false; halt(0, true); halt(1, true); }
+  EQ3_ATOMIC { armed_ = false; halt(0, true); halt(1, true); haltFocus(true); }
 }
 void Motion::fail(Error e) {
   EQ3_ATOMIC {
     if (fault_ == Error::None) fault_ = e;
-    if (e == Error::LinkLost) linked_ = false;
+    if (e == Error::LinkLost) { linked_ = false; focus_.referenced = false; }
     disarm();
   }
 }
@@ -95,13 +100,15 @@ Error Motion::clearFault() {
 Error Motion::enable(uint8_t i, bool enabled) {
   Error e = Error::None;
   EQ3_ATOMIC {
-    if (!enabled) halt(i, true);
+    if (!enabled) { if (i == 2) haltFocus(true); else halt(i, true); }
     else if (!armed_ || fault_ != Error::None) e = Error::NotArmed;
+    else if (i == 2) focus_.enabled = true;
     else axes_[i].enabled = true;
   }
   return e;
 }
 Error Motion::rate(uint8_t i, int32_t value) {
+  if (i == 2) return rateFocus(value);
   Error e = Error::None;
   EQ3_ATOMIC {
     Axis &a = axes_[i];
@@ -117,6 +124,7 @@ Error Motion::rate(uint8_t i, int32_t value) {
 }
 Error Motion::move(uint8_t i, int64_t value, uint32_t speed, bool absolute,
                    uint32_t request) {
+  if (i == 2) return moveFocus(value, speed, absolute, request);
   Error e = Error::None;
   EQ3_ATOMIC {
     Axis &a = axes_[i];
@@ -151,6 +159,7 @@ Error Motion::move(uint8_t i, int64_t value, uint32_t speed, bool absolute,
   return e;
 }
 Error Motion::pulse(uint8_t i, int32_t value, uint32_t ms, uint32_t request) {
+  if (i == 2) return Error::Unsupported;
   Error e = Error::None;
   EQ3_ATOMIC {
     Axis &a = axes_[i];
@@ -179,6 +188,15 @@ Error Motion::pulse(uint8_t i, int32_t value, uint32_t ms, uint32_t request) {
   return e;
 }
 Error Motion::zero(uint8_t i, int64_t value) {
+  if (i == 2) {
+    Error e = Error::None;
+    EQ3_ATOMIC {
+      if (focus_.mode != Mode::Idle || focus_.rate) e = Error::Busy;
+      else if (focus_.limits && (value < focus_.low || value > focus_.high)) e = Error::Limit;
+      else { focus_.position = focus_.target = value; focus_.referenced = true; ++focus_.revision; }
+    }
+    return e;
+  }
   Error e = Error::None;
   EQ3_ATOMIC {
     Axis &a = axes_[i];
@@ -192,18 +210,26 @@ Error Motion::zero(uint8_t i, int64_t value) {
 Error Motion::setMaxRate(uint8_t i, uint32_t value) {
   if (armed_) return Error::Busy;
   if (!value || value > HardwareRateCeiling) return Error::Range;
-  EQ3_ATOMIC { axes_[i].maxRate = value; }
+  EQ3_ATOMIC { if (i == 2) focus_.maxRate = value; else axes_[i].maxRate = value; }
   return Error::None;
 }
 Error Motion::setAcceleration(uint8_t i, uint32_t value) {
   if (armed_) return Error::Busy;
   if (!value || value > MaxAcceleration) return Error::Range;
-  EQ3_ATOMIC { axes_[i].acceleration = value; }
+  EQ3_ATOMIC { if (i == 2) focus_.acceleration = value; else axes_[i].acceleration = value; }
   return Error::None;
 }
 Error Motion::setLimits(uint8_t i, bool enabled, int64_t low, int64_t high) {
   if (armed_) return Error::Busy;
   if (enabled && low >= high) return Error::Range;
+  if (i == 2) {
+    Error e = Error::None;
+    EQ3_ATOMIC {
+      if (enabled && (focus_.position < low || focus_.position > high)) e = Error::Limit;
+      else { focus_.low = low; focus_.high = high; focus_.limits = enabled; }
+    }
+    return e;
+  }
   Error e = Error::None;
   EQ3_ATOMIC {
     Axis &a = axes_[i];
@@ -221,6 +247,18 @@ Error Motion::setHeartbeat(uint32_t ms) {
 }
 AxisView Motion::view(uint8_t i) const {
   AxisView v;
+  if (i == 2) {
+    memset(&v, 0, sizeof v);
+    EQ3_ATOMIC {
+      v.position = focus_.position; v.target = focus_.target;
+      v.low = focus_.low; v.high = focus_.high;
+      v.base = focus_.base; v.rate = focus_.rate;
+      v.maxRate = focus_.maxRate; v.acceleration = focus_.acceleration;
+      v.moveId = focus_.moveId; v.moveResult = focus_.result;
+      v.mode = focus_.mode; v.enabled = focus_.enabled; v.limits = focus_.limits;
+    }
+    return v;
+  }
   const Axis &a = axes_[i];
   uint32_t pulseEnd, time;
   EQ3_ATOMIC {
@@ -319,6 +357,7 @@ void Motion::control() {
       }
     }
   }
+  controlFocus(elapsed);
 }
 void Motion::timerLate(uint16_t halfUs) {
   if (halfUs > maxTimerLate_) maxTimerLate_ = halfUs;
@@ -406,6 +445,8 @@ uint8_t Motion::tick(uint32_t time) {
   uint8_t out = outputs_;
   tickAxis<0>(out, time);
   tickAxis<1>(out, time);
+  tickFocus(time);
+  if (fault_ != Error::None || !armed_) out |= DisabledOutputs;
   outputs_ = out;
   return out;
 }

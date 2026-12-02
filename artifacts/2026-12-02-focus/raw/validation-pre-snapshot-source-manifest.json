@@ -1,0 +1,427 @@
+{
+  "recorded_utc": "2026-12-02T12:51:42.457100+00:00",
+  "phase": "FOCUS final source freeze; Go modules/configs plus protocol/current compiled ELF/HEX identity only, no firmware test rerun",
+  "aggregate_sha256": "d800b110b7a4066cb39b1681094f359821e18a46bc343dac7edaf97e70c2474c",
+  "files": [
+    {
+      "path": "apps/mount-service/api/mount/v1/mount.proto",
+      "size": 6288,
+      "sha256": "e68880963f44c934520fc771f2342cf195daf9dae8d8fcc4ff03a59f579a7ce3"
+    },
+    {
+      "path": "apps/mount-service/cmd/mount-service/main.go",
+      "size": 4549,
+      "sha256": "20cac6e3851ecb34ae39ea480f2f76b3410745fd4cdbaac0742509575dd5f7f3"
+    },
+    {
+      "path": "apps/mount-service/cmd/mountctl/main.go",
+      "size": 24647,
+      "sha256": "b29f264e4dee164d7250687291f8e51e12afa20a86f8af605a0dcb349525819a"
+    },
+    {
+      "path": "apps/mount-service/cmd/mountctl/main_test.go",
+      "size": 9932,
+      "sha256": "16b6fc74317610f825564f1ae7d10f062cb7ee99fe36368db386e79fbf05610f"
+    },
+    {
+      "path": "apps/mount-service/docs/config.hardware.example.json",
+      "size": 978,
+      "sha256": "5dec284c6d3ee2ca5b68be9777036d4f5981a291522db9b87553fa0ec79881a5"
+    },
+    {
+      "path": "apps/mount-service/docs/config.simulated.json",
+      "size": 977,
+      "sha256": "dedf3558333f3b6d7f98f83794cfee5941773e64771bdc95675fab3b4009d7f3"
+    },
+    {
+      "path": "apps/mount-service/gen/mount/v1/mount.pb.go",
+      "size": 79549,
+      "sha256": "e22788a50d9471bc93e1579b0fe9881430ad7f0c1dbab0767becb93526d68157"
+    },
+    {
+      "path": "apps/mount-service/gen/mount/v1/mount_grpc.pb.go",
+      "size": 18753,
+      "sha256": "e85458a2dc583911625dd053548cb7b612ecbcee39317d745e0cd3a099d44d69"
+    },
+    {
+      "path": "apps/mount-service/go.mod",
+      "size": 332,
+      "sha256": "22e10d93075039b73ff863abf1f83c144e578e92bb8aa84ebff438271f2b1509"
+    },
+    {
+      "path": "apps/mount-service/go.sum",
+      "size": 3122,
+      "sha256": "e34b4ddb3ea9d54efdaea326b5837f32b8e60f72b1dac34a9df14a8115cd4e12"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/bounds_stream_test.go",
+      "size": 6055,
+      "sha256": "9897bedbb5b8815346ec5a653e610cd565558a21006698f949bd23da8784915f"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/compatibility_focus_test.go",
+      "size": 4034,
+      "sha256": "e82258bc408a65fdf28d24fe163cb5396cfaf43ca587be7629f4d9942a651652"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/config_examples_focus_test.go",
+      "size": 957,
+      "sha256": "8d68d7dece9b3b6e65ae9efee8f9bb892a801517aa875464353efd80af2ec726"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/configuration_test.go",
+      "size": 6123,
+      "sha256": "9b6047b58debe07566dded8ed10825e94d95f52371172fe76dd0ee4225292e72"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/fixture_test.go",
+      "size": 18012,
+      "sha256": "7784d2a7dcae4feb5342772a3031937da50f7b882740eff081f233995ed3655b"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/identity_test.go",
+      "size": 7449,
+      "sha256": "41f97cc0f0ac2ded52613bed15f276a95bf0819c8ebd2a92373908bfb60a069c"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/integration_focus_test.go",
+      "size": 12321,
+      "sha256": "8b8d0a9c7620f0a8689bae4024fb2828dae3d08e9224eb1ec502359d3d1aaf2a"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/lease_test.go",
+      "size": 11312,
+      "sha256": "c3d3cd5c5b8e86d71029d06cb596b4e2fd3fbb4f461f3b6e8d8163488f552d04"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/noqueue_focus_test.go",
+      "size": 2320,
+      "sha256": "dc88516c3e4bfdff9ff1fb168afcf0d3070a5cd86b6163170ef5d360f12c21e4"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/pending_focus_test.go",
+      "size": 3048,
+      "sha256": "f6ce47e580975c18f881f809db3e0440c4a727465e2915f264f19715abf53648"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/safety_races_test.go",
+      "size": 4516,
+      "sha256": "268bbc3bd6b74b461dde8db6f7cf2a3aa958932645d006c2e870c63e34fd9693"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/tracking_test.go",
+      "size": 3952,
+      "sha256": "a48579802395aad5decc61cbcb6f7b433fb116fefa5224a0340235542e3405ee"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/uncertainty_focus_test.go",
+      "size": 2072,
+      "sha256": "376dd755348ae6d751eec678fb378ec1ef47d6efe640c9b72e9d4613ed5401aa"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/wire_integration_test.go",
+      "size": 9836,
+      "sha256": "7458ac426f3b8d219f410f5214d65cad0bfd78e2f1b1a4b54be8ad3bd3867ee2"
+    },
+    {
+      "path": "apps/mount-service/internal/client/client.go",
+      "size": 6437,
+      "sha256": "51376a1ee7f20f3cac4fb3e27847e2067c04b2871e21f315d833b658db89c52e"
+    },
+    {
+      "path": "apps/mount-service/internal/client/client_test.go",
+      "size": 11291,
+      "sha256": "8608855fd70318927abd871f1b690e1b7c672dbf9c9efb12e5a8f19473189968"
+    },
+    {
+      "path": "apps/mount-service/internal/client/identity.go",
+      "size": 6337,
+      "sha256": "09a2408e86b1740ef59198261de472284c93db70cfed1ced86771604b3f14519"
+    },
+    {
+      "path": "apps/mount-service/internal/config/config.go",
+      "size": 4317,
+      "sha256": "88941f436e90439f7b5f8cc3ea0cf952a5d810bdbb774fd6be24bc6a27ac5d28"
+    },
+    {
+      "path": "apps/mount-service/internal/control/actions.go",
+      "size": 15373,
+      "sha256": "346b0bfbee1dd3df560d57140648817d4da8008760c5be89d4fcd9d4d9823d3f"
+    },
+    {
+      "path": "apps/mount-service/internal/control/audit.go",
+      "size": 624,
+      "sha256": "075f0acae7f53b4afef57e6f236150d7474fdbb00b8c338a3b806da2198ea260"
+    },
+    {
+      "path": "apps/mount-service/internal/control/background.go",
+      "size": 4889,
+      "sha256": "0740268dfaca5ac45c7bb844b70c34e7733bfef707489ea3e906cf20c898a87f"
+    },
+    {
+      "path": "apps/mount-service/internal/control/controller.go",
+      "size": 19155,
+      "sha256": "25592955314926459cf41207b08596c16db44631e278fccc036650d5221d9778"
+    },
+    {
+      "path": "apps/mount-service/internal/control/focus.go",
+      "size": 3472,
+      "sha256": "a0fd53cc9b5b8a56411fa4c087877abd4e3fc5bce551dd06b95f86692ff00f53"
+    },
+    {
+      "path": "apps/mount-service/internal/control/lease_clock_test.go",
+      "size": 971,
+      "sha256": "4484c6592c90622cdc8ceaab0a162663ab6fe5ee3fbf4dc52adbb0e389e93892"
+    },
+    {
+      "path": "apps/mount-service/internal/control/safety.go",
+      "size": 1994,
+      "sha256": "6be406f376aceca26e85731db86f98f765aebf0de4eecc175cc3edc73558ec07"
+    },
+    {
+      "path": "apps/mount-service/internal/control/views.go",
+      "size": 6283,
+      "sha256": "9b8c7265748a932f42393fc56976dee2c4ce3c6d18efec36918ee4acb1f5bdcd"
+    },
+    {
+      "path": "apps/mount-service/internal/device/device.go",
+      "size": 5203,
+      "sha256": "d97d0e749b2d5d1ea0754278754817b1b891828055f0fe5e4bc84f73e0fc88db"
+    },
+    {
+      "path": "apps/mount-service/internal/operations/registry.go",
+      "size": 5707,
+      "sha256": "0bb1c936d6dfd667e20574752090ddfea260f85bdbc1e46bd3fa5dcd59949ca8"
+    },
+    {
+      "path": "apps/mount-service/internal/operations/registry_test.go",
+      "size": 2330,
+      "sha256": "5fab3336ad50bb84e4a8099ba1b71c851f71971577b8aa2b511442ec227215c1"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/adapter.go",
+      "size": 36722,
+      "sha256": "7f2e9eeff3016af4e871dc2a904151e352ab2f3fc09c7c0bdad5b0e6d880c63f"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/adapter_test.go",
+      "size": 11809,
+      "sha256": "db983dec3e17767d7e0c37adf68b5acf5925d29ab3a3a34707610b587f422c4e"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/codec.go",
+      "size": 11338,
+      "sha256": "328def4080d608dce1452d7f2b38b34618350613e72b7368d0fcafb7ef54d452"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/failures_test.go",
+      "size": 8441,
+      "sha256": "371837407a481e56305eeff99f91e7f02174021bbe94fb62a4cf41b3d14b69b3"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/focus_test.go",
+      "size": 5380,
+      "sha256": "ef23b88c1086dff00b241c21f21a771f630446e55e00f82dd79ff609e0015ad7"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/simulator.go",
+      "size": 20446,
+      "sha256": "d5d282c41c3a07ff006671bbe77498a7d4e42f7273d800ea6fd54d6e524ac996"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/telemetry_test.go",
+      "size": 755,
+      "sha256": "92ab0d7d1de321d225e2ed0c68ac3396b4c78bbd79c9ad5474ef3fd99ae187a8"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/tty_linux.go",
+      "size": 6091,
+      "sha256": "b29cdffa1cb3b88c87b2a226a9d336fd3c7ee95635d93d44e22e7143714c120e"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/tty_linux_test.go",
+      "size": 5840,
+      "sha256": "4d73d63a58a6bc056b446e96198c033600d26d4f62a53c4b331755ec2407d40a"
+    },
+    {
+      "path": "apps/mount-service/internal/service/listener.go",
+      "size": 2673,
+      "sha256": "7928793793c68f368896a1d505b2378f08cf827b7d14d94bc6206684afffb7df"
+    },
+    {
+      "path": "apps/mount-service/internal/service/server.go",
+      "size": 2247,
+      "sha256": "42deed490d29fdd1f0aaac34e21dd79b2d85e0cc39546d361bbbf0ebe0916aad"
+    },
+    {
+      "path": "apps/wasd/cmd/wasd/main.go",
+      "size": 2432,
+      "sha256": "dee9a0c42a97458206dce83464fcf73d02ecb2271bf252cd25569efa31128046"
+    },
+    {
+      "path": "apps/wasd/cmd/wasd-focus-probe/main.go",
+      "size": 442,
+      "sha256": "4e4a708ad3bff816bb22f0087cc1dec48fface89a80e888ff79a4e2c7af17eb7"
+    },
+    {
+      "path": "apps/wasd/cmd/wasd-toolkit-probe/main.go",
+      "size": 8327,
+      "sha256": "6258b47fd8dfdddb4032ca91803611850d74b2752274e314c39d3ab58288b449"
+    },
+    {
+      "path": "apps/wasd/docs/config.example.json",
+      "size": 494,
+      "sha256": "4099665d8f29dfc22fe96a0f288419b6801b8bdcf4f6f3fed5e353075c97a660"
+    },
+    {
+      "path": "apps/wasd/go.mod",
+      "size": 2109,
+      "sha256": "9aae571bc80b39bcfef5dae2b477a72c773bc6b181b8f0cd6cfda96323958edf"
+    },
+    {
+      "path": "apps/wasd/go.sum",
+      "size": 9951,
+      "sha256": "0502f78e50a47b9ba0c21bb58309358d59ff443d2dabb2aa53e530e4b257b2c6"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/control_test.go",
+      "size": 11892,
+      "sha256": "3942fde39a8b58c323df3f198a0a7261f75d76ab5d7e4653e914a9c569684485"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/crosslayer_focus_test.go",
+      "size": 14867,
+      "sha256": "a075d020acb5ed187b6698afbdc0513986a52758890169981d9062050b95ea31"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/fixture_test.go",
+      "size": 12288,
+      "sha256": "e56ac905ebb921c13b65dcecaf979fc3cee6e98926fe869df0acf1a4474839c7"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/freshness_admission_test.go",
+      "size": 7016,
+      "sha256": "ef1970055b2f2e2096a265ab0f5ecdff892b21a65406dd5b7cf1b6cbca9a6d50"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/operator_buttons_test.go",
+      "size": 2335,
+      "sha256": "e0c3aa8749f467d546ef77c699b321eea74111ad23e4de54717474f433865427"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/preferences_test.go",
+      "size": 1069,
+      "sha256": "c92e99779d5839325488095e81a358001dc371601a590b9321cc79f1b7fed0fd"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/simulator_test.go",
+      "size": 5071,
+      "sha256": "ab1b9333c91b76679d43ced2907c6c2d45cd67b4b6d7ac0403c41430f26d43c6"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/streams_test.go",
+      "size": 6490,
+      "sha256": "762b4679c62eb9ff65938157c270ccfba5a31c8504238c4102cb9bcda135eb57"
+    },
+    {
+      "path": "apps/wasd/internal/client/client.go",
+      "size": 4486,
+      "sha256": "1bc437ccc5b45b28e85b46d5fd4776b20bf8c8f89ee9108e3c0070c28e75e6fa"
+    },
+    {
+      "path": "apps/wasd/internal/client/identity.go",
+      "size": 4377,
+      "sha256": "9fcdde315b93b2d6a5c97f35f3bb404b9d5a8f2e73b7e3e95c9450721a5b5424"
+    },
+    {
+      "path": "apps/wasd/internal/client/identity_test.go",
+      "size": 1460,
+      "sha256": "4e576e04e24688d4c49ea4cb25e8618f5d8c1d576a7c9c7df3f8b0e67290ef1c"
+    },
+    {
+      "path": "apps/wasd/internal/client/types.go",
+      "size": 660,
+      "sha256": "ef77c3f86ad39eba2c52cbb60ffc3ba567321650a5124b7c3c9315e56519f3cd"
+    },
+    {
+      "path": "apps/wasd/internal/client/watch.go",
+      "size": 4665,
+      "sha256": "2576396f85d3000b085af538e21b0768f42a2bc1ce5cd9855d998952a991b6dd"
+    },
+    {
+      "path": "apps/wasd/internal/client/watch_test.go",
+      "size": 1387,
+      "sha256": "6d1861426466dec1480f9cd95650c2c42fa02a2335b876a14b1286822d2d3772"
+    },
+    {
+      "path": "apps/wasd/internal/config/config.go",
+      "size": 3397,
+      "sha256": "75c8728ccf978efb81535941c66f5d09017e929377110b2835cc3aebbb81f0ba"
+    },
+    {
+      "path": "apps/wasd/internal/control/controller.go",
+      "size": 13723,
+      "sha256": "d1a99da879de2c4f29c31213ff870087f0d20427c2e903a0436bdd2b551fff01"
+    },
+    {
+      "path": "apps/wasd/internal/control/focus.go",
+      "size": 9401,
+      "sha256": "d9e0409b7c50a3523edb5f4742012c0cc2bdbbf48d9efd2fda8ac4e5b98553f7"
+    },
+    {
+      "path": "apps/wasd/internal/control/network.go",
+      "size": 20240,
+      "sha256": "088bf748b2870bd99afe2be2700e28d3a3137aa00ac96f0780873c576d4ff725"
+    },
+    {
+      "path": "apps/wasd/internal/control/types.go",
+      "size": 1379,
+      "sha256": "8b9b5e4ebb02b333b82d32d0e3fedb84ef83ff3c6c774a26f1fd899b7bb2f754"
+    },
+    {
+      "path": "apps/wasd/internal/ui/focus.go",
+      "size": 10918,
+      "sha256": "7b8867b79142ac92e4fb6bbc7ae3c598392a4b0ec1eb60e018f2645ce36af84e"
+    },
+    {
+      "path": "apps/wasd/internal/ui/focus_probe.go",
+      "size": 5556,
+      "sha256": "0e826b00f6bf1103716c021a768675c5316ce3a6742b8d28556ba73fd1818b49"
+    },
+    {
+      "path": "apps/wasd/internal/ui/focus_test.go",
+      "size": 6887,
+      "sha256": "b0f6f844867d0dda3885dc7509b7188abd5eb24aea8e66dc73ffc5a9d7a6c169"
+    },
+    {
+      "path": "apps/wasd/internal/ui/input.go",
+      "size": 5337,
+      "sha256": "347eaffe96a961d40e44de1f818d330fc768afa8fefd1d0ed35396c79099e2f9"
+    },
+    {
+      "path": "apps/wasd/internal/ui/window.go",
+      "size": 18307,
+      "sha256": "3f5ee34ca9a281a6bfc3fd9dbb7838c6eb70e7cae56904f31a6b44789e089ab4"
+    },
+    {
+      "path": "apps/wasd/internal/ui/window_test.go",
+      "size": 18658,
+      "sha256": "49a447f715b02338ba6f8973322fc7835e33e8288d856c6fadcdfb54314a34cb"
+    },
+    {
+      "path": "firmware/.build/focus-uno/EQ3Controller.ino.elf",
+      "size": 146248,
+      "sha256": "71eb9df9c958c6437d67a237bd71f2870416734c85aa302b11b06cd82d52f79d"
+    },
+    {
+      "path": "firmware/.build/focus-uno/EQ3Controller.ino.hex",
+      "size": 85759,
+      "sha256": "0943692afb5dbb366627d00320991ca292b7d735231684174d1acebe7da09db8"
+    },
+    {
+      "path": "firmware/docs/PROTOCOL.md",
+      "size": 16353,
+      "sha256": "5f83537e12c2048e02734fdf68702b05d69ab5cea7ab75d80e4fbb58eedf81c0"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "firmware/EQ3Controller/SerialProtocol.h": "b66ab386400a021bd0fd76f1fd9b1bc25c4160e707459755b50d259cc4445f20",
+  "firmware/EQ3Controller/Motion.cpp": "5322737e430959930f13edb1a2f0be9805c0479e207038bd6bbde4646464c002",
+  "firmware/EQ3Controller/Motion.h": "949158dcf8667d1f8f1a03653a711cf865640a0250540e107414473306954c14",
+  "firmware/EQ3Controller/EQ3Controller.ino": "76320236f0d509b899a1ca5c005a0afe2d8f124e653c7519588bb45ad07ce739",
+  "firmware/EQ3Controller/SerialProtocol.cpp": "e634fc8a058544ab68c8af92c402bdd374e75856b9805badf6afe1f25829ac47",
+  "firmware/EQ3Controller/BoardConfig.h": "0a36720ccd634ea60235a793726214a960993000dd738046391caa2b24f92826",
+  "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c",
+  "apps/mount-service/internal/serial/adapter.go": "e11ca4e3b4e6255692285df5ffc191278ec9f22a48094f71035b229be90caf69",
+  "apps/mount-service/internal/serial/telemetry_test.go": "92ab0d7d1de321d225e2ed0c68ac3396b4c78bbd79c9ad5474ef3fd99ae187a8",
+  "apps/mount-service/internal/serial/tty_linux_test.go": "4d73d63a58a6bc056b446e96198c033600d26d4f62a53c4b331755ec2407d40a",
+  "apps/mount-service/internal/serial/simulator.go": "157ed5f36e0d2d083bec7fea3dabaf7b5781aba0ff5130dd7e55f9eda35b47f0",
+  "apps/mount-service/internal/serial/failures_test.go": "371837407a481e56305eeff99f91e7f02174021bbe94fb62a4cf41b3d14b69b3",
+  "apps/mount-service/internal/serial/codec.go": "9cb3301aa4df83dd79f87454b97e048b110f686075f5fbb7abc7bd2db0028bd3",
+  "apps/mount-service/internal/serial/adapter_test.go": "0e2687dcaaf5c94fa3de575c271c668930751c8b55dd8d054bf0ca2ca35e6f23",
+  "apps/mount-service/internal/serial/tty_linux.go": "b29cdffa1cb3b88c87b2a226a9d336fd3c7ee95635d93d44e22e7143714c120e",
+  "firmware/docs/PROTOCOL.md": "ef65e1cc2d6aacddc80c6877bd9da6c04780584faecaff947c7aea81616703c2",
+  "firmware/tests/native.cpp": "1065bd7857a9f093157097a7a6937a2ef15cae335e113ef4fa8e0fdd9abc63b9"
+}

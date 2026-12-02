@@ -1,0 +1,2 @@
+{"sha256": "07572e75dd4ea96aea493af1614f3314ea90c5e205259b485d2c809e8d45986d", "compressed_bytes": 327907855, "expanded_bytes": 719947827, "root_names": ["esp-idf-v6.1.1"]}
+restored_symlinks=16

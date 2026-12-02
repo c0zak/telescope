@@ -1,0 +1,37 @@
+SIM MCU=atmega2560 frequency=16000000 app_reset_vector=0 bootloader=not_included
+cycles=6192454 timer1_isr_count=3015 min_cycles=443 max_cycles=857 mean_cycles=537.381 tick_budget_cycles=2048
+ra_rising_edges=33 dec_rising_edges=23 final_logical_outputs=54
+DEC_max_HIGH_us=251.875
+DEC_min_DIR_setup_us=3464.62
+DEC_min_ENABLE_setup_us=24979.9
+DEC_min_HIGH_us=228.562
+DEC_min_LOW_us=2943.12
+FOCUS_final_output_mask=0
+FOCUS_halfstep_transitions=0
+FOCUS_invalid_phase=0
+FOCUS_signed_phase_position=0
+MCU_FLASHEND=262143
+MCU_RAMEND=8703
+MCU_SRAM_START=512
+MCU_address_bytes=3
+RA_max_HIGH_us=268.562
+RA_min_DIR_setup_us=1916.19
+RA_min_ENABLE_setup_us=21522.2
+RA_min_HIGH_us=243.188
+RA_min_LOW_us=1268.62
+STOP_ACK_first_UART_byte_RA_high=0
+STOP_LF_injection_cycle=3.92046e+06
+STOP_actual_function_entry_RA_HIGH=1
+STOP_function_entry_cycle=3.94102e+06
+STOP_function_entry_delay_from_LF_injection_us=1284.94
+STOP_in_flight_pulse_HIGH_us=243.188
+STOP_newline_injected_while_RA_HIGH=0
+Timer1_vector=17
+UART0_RX_vector=25
+max_STATUS_terminal_from_LF_injection_us=31053.1
+max_command_terminal_from_LF_injection_us=31053.1
+max_pending_to_Timer1_entry_cycles=410
+uart_model_cycles_per_byte=1496
+min_observed_SP=8282 observed_stack_bytes=421 static_SRAM=1260 observed_stack_to_static_margin=6510
+bootstrap_count=1 udr_accesses=1477 natural_UDRE_observed_set=1165 natural_UDRE_observed_clear=1165
+UCSR0A=98 UCSR0B=152 UBRR0L=16 PC=20344

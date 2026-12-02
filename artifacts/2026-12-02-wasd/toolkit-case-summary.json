@@ -1,0 +1,80 @@
+{
+  "mandatory_native_cases": {
+    "independent_axes": {
+      "passed": true,
+      "records": 8,
+      "main_keydowns": 2,
+      "main_keyups": 2,
+      "focuslost": 0
+    },
+    "native_autorepeat": {
+      "passed": true,
+      "records": 40,
+      "main_keydowns": 1,
+      "main_keyups": 1,
+      "focuslost": 0
+    },
+    "both_shift": {
+      "passed": true,
+      "records": 10,
+      "main_keydowns": 3,
+      "main_keyups": 3,
+      "focuslost": 0
+    },
+    "us_ru_physical_key": {
+      "passed": true,
+      "records": 8,
+      "main_keydowns": 2,
+      "main_keyups": 2,
+      "focuslost": 0
+    },
+    "stop_held_release_new_press": {
+      "passed": true,
+      "records": 13,
+      "main_keydowns": 3,
+      "main_keyups": 3,
+      "focuslost": 0
+    },
+    "alt_tab_held_no_resume": {
+      "passed": true,
+      "records": 15,
+      "main_keydowns": 2,
+      "main_keyups": 2,
+      "focuslost": 1
+    },
+    "minimize_restore_held_no_resume": {
+      "passed": true,
+      "records": 31,
+      "main_keydowns": 2,
+      "main_keyups": 2,
+      "focuslost": 1
+    },
+    "text_input_suspends": {
+      "passed": true,
+      "records": 10,
+      "main_keydowns": 2,
+      "main_keyups": 2,
+      "focuslost": 1
+    },
+    "modal_dialog_suspends_no_resume": {
+      "passed": false,
+      "records": 3,
+      "main_keydowns": 1,
+      "main_keyups": 0,
+      "focuslost": 0
+    }
+  },
+  "modal_close_native": "NOT PERFORMED: bad pre-layout click geometry; retained harness exit1",
+  "restoration": {
+    "kind": "restored",
+    "time": 1796200128.2934794,
+    "active": "0x520000d",
+    "layout_group": 1,
+    "original_layout": 1,
+    "pointer": [
+      2686,
+      675
+    ],
+    "probe_exit": 0
+  }
+}

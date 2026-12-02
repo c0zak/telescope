@@ -1,0 +1,42 @@
+STDOUT:
+
+STDERR:
+Usage: mountctl [global flags] COMMAND [arguments]
+Global flags (before COMMAND):
+  --version              print version and exit without connecting
+  --socket PATH          private Unix RPC socket (default /run/user/UID/mount-service/mount.sock)
+  --timeout 2s           deadline per RPC, never a physical motion timeout
+  --state-file PATH      private persistent client identity/counter (0600; parent 0700)
+  --retries 0            transport retries, 0..3, SAME envelope and epoch
+  --wait                 wait for the returned operation with a separate RPC deadline
+  --service-instance ID  expected service epoch; preserve it when retrying
+  --client-id ID --request-id N --service-instance ID
+                        explicit retry/automation envelope; reuse the ORIGINAL body
+  --lease-token TOKEN --lease-generation N  explicit manual-control lease
+  --authorize-safety-config                explicit operator intent for config writes
+Commands:
+  info | caps | status [ra|dec|focus] | config get | tracking status
+  arm | disarm | estop | fault clear
+  enable|disable ra|dec|focus
+  rate ra|dec|focus --mhz SIGNED
+  move|move-to ra|dec|focus --steps SIGNED --mhz POSITIVE
+  pulse ra|dec --mhz SIGNED --ms N
+  position ra|dec|focus --steps SIGNED | zero ra|dec|focus
+  reference clear focus
+  stop ra|dec|focus|mount|all
+  tracking start|stop | tracking rate --mhz SIGNED
+  lease acquire|renew ra|dec|focus --ttl-ms N | lease release ra|dec|focus
+  config set ra|dec|focus [--max-rate-mhz N] [--accel-mhz-per-s N]
+                   [--limits=true|false --low-steps N --high-steps N]
+  config set focus [--hold-mode AUTO_OFF|HOLD] [--off-delay-ms N]
+                   [--settle-ms N] [--max-finite-steps N] (also max-rate/accel/limits)
+  config set heartbeat|telemetry --ms N
+  operations get|wait ID  (operation ID is an alias for operations get ID)
+  watch [telemetry|events] [--after-sequence N]
+RA/DEC positions are STEP; FOCUS positions are HALF STEPS. Rates use corresponding milli-Hz.
+FOCUS move/move-to require a lease. MOVE_TO requires explicit software reference; no homing.
+Durations are ms; no millimetres or physical in/out are assumed.
+Legacy numeric arguments are accepted for rate/move/move-to/pulse/position.
+No auto-ARM or direct Serial access. SIMULATED is reported from the service.
+RPC timeout/cancellation does not prove that the controller or motion stopped.
+Stop RA clears tracking intent; stop DEC does not. Stop tracking affects RA only.

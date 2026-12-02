@@ -1,0 +1,112 @@
+{
+  "recorded_utc": "2026-12-02T08:44:17.426147+00:00",
+  "phase": "source-owner freeze before final checks",
+  "aggregate_sha256": "af76dd9ffab636d26d94f81f99bb9c3be783726138dbe68b3b7d3cb155ccbed9",
+  "files": [
+    {
+      "path": "apps/wasd/cmd/wasd/main.go",
+      "size": 2362,
+      "sha256": "8cb0fbef9ba9b879cda0d11e43bbd3f9dc1e7b50e57305ed303eb6562009fcef"
+    },
+    {
+      "path": "apps/wasd/cmd/wasd-toolkit-probe/main.go",
+      "size": 8327,
+      "sha256": "6258b47fd8dfdddb4032ca91803611850d74b2752274e314c39d3ab58288b449"
+    },
+    {
+      "path": "apps/wasd/go.mod",
+      "size": 2109,
+      "sha256": "9aae571bc80b39bcfef5dae2b477a72c773bc6b181b8f0cd6cfda96323958edf"
+    },
+    {
+      "path": "apps/wasd/go.sum",
+      "size": 9951,
+      "sha256": "0502f78e50a47b9ba0c21bb58309358d59ff443d2dabb2aa53e530e4b257b2c6"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/control_test.go",
+      "size": 11892,
+      "sha256": "3942fde39a8b58c323df3f198a0a7261f75d76ab5d7e4653e914a9c569684485"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/fixture_test.go",
+      "size": 11793,
+      "sha256": "d654497f18363914b8f0413489562ffadc74ec923df9afea7d71de9c7f371cd8"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/freshness_admission_test.go",
+      "size": 7016,
+      "sha256": "ef1970055b2f2e2096a265ab0f5ecdff892b21a65406dd5b7cf1b6cbca9a6d50"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/preferences_test.go",
+      "size": 839,
+      "sha256": "a2603f65a1d569bcfdd10b4046f60e88c15eb2d28e831b8db3baf63ae809f362"
+    },
+    {
+      "path": "apps/wasd/internal/acceptance/simulator_test.go",
+      "size": 4499,
+      "sha256": "d8e89612d0c9aa209e6792e7f567c8b908eb13db2553f570f3ead608163a253a"
+    },
+    {
+      "path": "apps/wasd/internal/client/client.go",
+      "size": 4221,
+      "sha256": "c998211e64d6ab161e07d84768b9565e772eab353328b69ddb3fb20650e37c11"
+    },
+    {
+      "path": "apps/wasd/internal/client/identity.go",
+      "size": 4377,
+      "sha256": "9fcdde315b93b2d6a5c97f35f3bb404b9d5a8f2e73b7e3e95c9450721a5b5424"
+    },
+    {
+      "path": "apps/wasd/internal/client/identity_test.go",
+      "size": 1460,
+      "sha256": "4e576e04e24688d4c49ea4cb25e8618f5d8c1d576a7c9c7df3f8b0e67290ef1c"
+    },
+    {
+      "path": "apps/wasd/internal/client/types.go",
+      "size": 660,
+      "sha256": "ef77c3f86ad39eba2c52cbb60ffc3ba567321650a5124b7c3c9315e56519f3cd"
+    },
+    {
+      "path": "apps/wasd/internal/config/config.go",
+      "size": 3096,
+      "sha256": "d141887caa1fb3cbc7c3fe67b1db967cf2243e26e035cb89ad152484fef4ead1"
+    },
+    {
+      "path": "apps/wasd/internal/control/controller.go",
+      "size": 11958,
+      "sha256": "f5380ce146c18a79de5f6994487397c6ed200dc13f4452668f71e6f5c6b4111c"
+    },
+    {
+      "path": "apps/wasd/internal/control/network.go",
+      "size": 15611,
+      "sha256": "258f8778da577d09ab27a220f5d42f8475b223e0c4e1f94b861272bf1bd9b750"
+    },
+    {
+      "path": "apps/wasd/internal/control/types.go",
+      "size": 1214,
+      "sha256": "e2525b675a31fe3a11bfecd2b218e6f38723a29e61ef4e1d8bcb44ede06fc189"
+    },
+    {
+      "path": "apps/wasd/internal/ui/input.go",
+      "size": 5054,
+      "sha256": "d0629423cd0b7dd18f4d5c88341ad3ffe68a1e6efccc5d23de3487a6858e0e38"
+    },
+    {
+      "path": "apps/wasd/internal/ui/window.go",
+      "size": 15422,
+      "sha256": "aebdc913447c812831efb6dc87e0fa2c0635b35ce1469f70462fba8b9567a844"
+    },
+    {
+      "path": "apps/wasd/internal/ui/window_test.go",
+      "size": 11608,
+      "sha256": "526d08308f3daf99fd1c47bfe21d95188ba78ecd2d2687bee92c3d9906f8aa17"
+    },
+    {
+      "path": "apps/mount-service/bin/mount-service",
+      "size": 15905303,
+      "sha256": "6710993064a0430c623a9e3ecd0f84eb539465b7b3fa9aa8147196e39b25ee68"
+    }
+  ]
+}

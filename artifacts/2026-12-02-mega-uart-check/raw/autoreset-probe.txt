@@ -1,0 +1,19 @@
+2026-12-02T23:58:22,601680977+03:00
+DEVNAME=/dev/ttyUSB0
+ID_MODEL_ID=6001
+ID_SERIAL=FTDI_USB__-__Serial
+ID_VENDOR_ID=0403
+ID_PATH=pci-0000:00:14.0-usb-0:5.1.1.3:1.0
+PRIVATE_TMP=/tmp/mega-uart-health.J0W6hI
+2026-12-02T23:58:22,917453545+03:00
+ATTEMPT=1 ARGV=timeout --signal=INT --kill-after=1s 10s /home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin/avrdude -N -C /home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc/avrdude.conf -p m2560 -c wiring -P /dev/serial/by-id/usb-FTDI_USB__-__Serial-if00-port0 -b 115200 -n -D -U signature:r:/tmp/mega-uart-health.J0W6hI/signature-1.hex:h
+ATTEMPT_RC=0
+Reading signature memory ...
+Writing 3 bytes to output file signature-1.hex
+
+Avrdude done.  Thank you.
+0x1e,0x98,0x1
+SIGNATURE_HEX=1e9801
+RESULT=PASS_SIGNATURE_1e9801
+2026-12-02T23:58:23,544895761+03:00
+FINAL_HOLDERS

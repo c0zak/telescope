@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "id"
+  ],
+  "exit": 0,
+  "stdout": "uid=1000(vmotchenko) gid=1000(vmotchenko) groups=1000(vmotchenko),4(adm),20(dialout),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),984(docker)\n",
+  "stderr": ""
+}

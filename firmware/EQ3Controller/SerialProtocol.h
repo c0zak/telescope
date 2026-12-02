@@ -42,6 +42,7 @@ class SerialProtocol {
   void terminal(Record &record);
   void globalStatus(uint32_t id);
   void axisStatus(uint32_t id, uint8_t axis);
+  void focusConfig(uint32_t id);
   void finishFrame();
   Record *find(uint32_t id);
   Record *reserve(uint32_t id);

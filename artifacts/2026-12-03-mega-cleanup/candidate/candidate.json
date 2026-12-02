@@ -1,0 +1,102 @@
+{
+  "status": "WORK_IN_PROGRESS_NOT_VALIDATED",
+  "preserved_at_utc": "2026-12-02T21:29:16.711535+00:00",
+  "firmware_version": "1.2.1",
+  "protocol_version": 1,
+  "board": "MEGA2560",
+  "artifacts": {
+    "elf": {
+      "filename": "EQ3Controller-1.2.1-MEGA2560-wip.elf",
+      "source_path": "firmware/.build/mega-pinmap-1.2.1/EQ3Controller.ino.elf",
+      "size_bytes": 151792,
+      "sha256": "b7001c36782e7294c42d9146e67229086a69636948ee9e41b20a396244dba3c5",
+      "original_retained": true
+    },
+    "hex": {
+      "filename": "EQ3Controller-1.2.1-MEGA2560-wip.hex",
+      "source_path": "firmware/.build/mega-pinmap-1.2.1/EQ3Controller.ino.hex",
+      "size_bytes": 86622,
+      "sha256": "10c0994a85f8f0834a7cd7ecb98d935f4bde6241828a190ce6c46ffd7a542fc4",
+      "original_retained": true
+    }
+  },
+  "current_candidate_pinmap": {
+    "RA": {
+      "STEP": "D22/PA0",
+      "DIR": "D23/PA1",
+      "EN_active_low": "D24/PA2"
+    },
+    "DEC": {
+      "STEP": "D25/PA3",
+      "DIR": "D26/PA4",
+      "EN_active_low": "D27/PA5"
+    },
+    "FOCUS": {
+      "IN1": "D37/PC0",
+      "IN2": "D36/PC1",
+      "IN3": "D35/PC2",
+      "IN4": "D34/PC3"
+    },
+    "constant_HIGH": "D42/PL7 via early .init3 latch HIGH before DDR"
+  },
+  "not_implemented_in_this_candidate": {
+    "later_STEP_pinplan": {
+      "RA": "D45/OC5B",
+      "DEC": "D2/OC3B"
+    },
+    "temperature_and_heater_pinplan": "proposal only"
+  },
+  "identity_literal_inspection": {
+    "elf_contains_fw_1_2_1": true,
+    "elf_contains_MEGA2560": true
+  },
+  "validation_state": {
+    "resource_release_gate": "NOT_FINALIZED",
+    "last_WASD_test": "FAILED_UNCLASSIFIED",
+    "hardware": "NOT_UPLOADED_NOT_TESTED",
+    "note": "Preservation only. No new build, tests, resource measurements, or gate closure. Existing raw AVR logs are not promoted to a validated release."
+  },
+  "source_binding_at_preservation": {
+    "scope": "Current source hashes only; not a new reproducible-build or source-to-binary validation",
+    "files": {
+      "firmware/EQ3Controller/BoardConfig.h": {
+        "size_bytes": 1563,
+        "sha256": "39fa10882f40fadf0dcfc7fcfbef1bb68b8eba8579de2279131647e27db9979c"
+      },
+      "firmware/EQ3Controller/BoardIO.h": {
+        "size_bytes": 1059,
+        "sha256": "ce2d5ab04e31aa3f534ebbac5d2f705aa0d04385e2b090733a99a3652c3c35f4"
+      },
+      "firmware/EQ3Controller/Config.h": {
+        "size_bytes": 958,
+        "sha256": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c"
+      },
+      "firmware/EQ3Controller/EQ3Controller.ino": {
+        "size_bytes": 2695,
+        "sha256": "28dfb263c4d6e07d534b65d2ed226668deefc02fb3af02b8de13484a9688931c"
+      },
+      "firmware/EQ3Controller/Focus.cpp": {
+        "size_bytes": 7279,
+        "sha256": "5c37887c7ec324a1591944ca0c67dd323de764cc7826c72d41dcb2f7f4227341"
+      },
+      "firmware/EQ3Controller/Motion.cpp": {
+        "size_bytes": 16191,
+        "sha256": "860d30dee169e882e6ed7747de928254236b630b4e088343762f8b1feeb322fd"
+      },
+      "firmware/EQ3Controller/Motion.h": {
+        "size_bytes": 4235,
+        "sha256": "b8b5c5fc021a16eddbf2520c18b2821b8de4be1e18a63e31fd0b622700bc043c"
+      },
+      "firmware/EQ3Controller/SerialProtocol.cpp": {
+        "size_bytes": 20483,
+        "sha256": "0a287f093e2f965c4ff481f0ed3f75994d9af101c783500d549c827494fefa35"
+      },
+      "firmware/EQ3Controller/SerialProtocol.h": {
+        "size_bytes": 1741,
+        "sha256": "50da20bb1634f89ae3b886ebb44153b35fa538d7385dbd1948b0b21139895fde"
+      }
+    }
+  },
+  "originals_policy": "Original build artifacts remain untouched until the separate second deletion approval.",
+  "baseline_warning": "Historical Mega1.2.0 ELF8820579e...df6170d / HEXfa89d27f...620c7ec are a different baseline, not this1.2.1 candidate."
+}

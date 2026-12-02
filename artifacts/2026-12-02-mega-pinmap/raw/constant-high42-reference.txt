@@ -1,0 +1,31 @@
+Official Arduino pinout: https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf page3
+/home/codex/telescope/.local-tools/arduino/data/packages/arduino/hardware/avr/1.8.8/variants/mega/pins_arduino.h
+85:// A majority of the pins are NOT PCINTs, SO BE WARNED (i.e. you cannot use them as receive pins)
+86:// Only pins available for RECEIVE (TRANSMIT can be on any pin):
+87:// (I've deliberately left out pin mapping to the Hardware USARTs - seems senseless to me)
+88:// Pins: 10, 11, 12, 13,  50, 51, 52, 53,  62, 63, 64, 65, 66, 67, 68, 69
+89:
+90:#define digitalPinToPCICR(p)    ( (((p) >= 10) && ((p) <= 13)) || \
+91:                                  (((p) >= 50) && ((p) <= 53)) || \
+92:                                  (((p) >= 62) && ((p) <= 69)) ? (&PCICR) : ((uint8_t *)0) )
+93:
+94:#define digitalPinToPCICRbit(p) ( (((p) >= 10) && ((p) <= 13)) || (((p) >= 50) && ((p) <= 53)) ? 0 : \
+95:                                ( (((p) >= 62) && ((p) <= 69)) ? 2 : \
+96:                                0 ) )
+97:
+98:#define digitalPinToPCMSK(p)    ( (((p) >= 10) && ((p) <= 13)) || (((p) >= 50) && ((p) <= 53)) ? (&PCMSK0) : \
+99:                                ( (((p) >= 62) && ((p) <= 69)) ? (&PCMSK2) : \
+100:                                ((uint8_t *)0) ) )
+101:
+102:#define digitalPinToPCMSKbit(p) ( (((p) >= 10) && ((p) <= 13)) ? ((p) - 6) : \
+103:                                ( ((p) == 50) ? 3 : \
+104:                                ( ((p) == 51) ? 2 : \
+105:                                ( ((p) == 52) ? 1 : \
+106:                                ( ((p) == 53) ? 0 : \
+107:                                ( (((p) >= 62) && ((p) <= 69)) ? ((p) - 62) : \
+108:                                0 ) ) ) ) ) )
+109:
+110:#define digitalPinToInterrupt(p) ((p) == 2 ? 0 : ((p) == 3 ? 1 : ((p) >= 18 && (p) <= 21 ? 23 - (p) : NOT_AN_INTERRUPT)))
+207:	PL	, // PL 7 ** 42 ** D42	
+282:	_BV( 7 )	, // PL 7 ** 42 ** D42	
+357:	NOT_ON_TIMER	, // PL 7 ** 42 ** D42	

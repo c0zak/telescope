@@ -1,0 +1,124 @@
+{
+  "binary": {
+    "path": "/home/codex/telescope/apps/wasd/bin/wasd",
+    "version": "0.2.0",
+    "version_stdout": "eq3-wasd 0.2.0",
+    "sha256": "39bf50f01da201bfcfd5021b50e91e43990b639844832c66deb6580b6a636ac0",
+    "bytes": 38201752,
+    "started_utc": "2026-12-02T12:52:43.655009+00:00",
+    "finished_utc": "2026-12-02T12:52:46.207322+00:00",
+    "build_command": [
+      "go",
+      "build",
+      "-trimpath",
+      "-mod=readonly",
+      "-tags",
+      "x11",
+      "-ldflags",
+      "-X main.version=0.2.0",
+      "-o",
+      "bin/wasd",
+      "./cmd/wasd"
+    ],
+    "environment": {
+      "CGO_ENABLED": "1",
+      "GOOS": "linux",
+      "GOARCH": "amd64",
+      "GOAMD64": "v1",
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOWORK": "off"
+    },
+    "build_exit": 0,
+    "elf_profile": "dynamic CGO1/Fyne/X11; historical ABI preflight only",
+    "safe_cli": [
+      {
+        "argv": [
+          "/home/codex/telescope/apps/wasd/bin/wasd",
+          "--help"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "Usage of /home/codex/telescope/apps/wasd/bin/wasd:\n  -config string\n    \tlocal preferences JSON (default: user config/eq3-wasd/preferences.json)\n  -socket string\n    \tprivate Mount Service Unix socket override\n  -version\n    \tprint version and exit\n"
+      },
+      {
+        "argv": [
+          "/home/codex/telescope/apps/wasd/bin/wasd",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": "eq3-wasd 0.2.0\n",
+        "stderr": ""
+      }
+    ],
+    "safe_cli_created_files": false,
+    "source_unchanged_after_audit": true,
+    "raw_prefix": "build-wasd-39bf50f01da2"
+  },
+  "read_checks": {
+    "file": {
+      "argv": [
+        "file",
+        "/home/codex/telescope/apps/wasd/bin/wasd"
+      ],
+      "exit": 0,
+      "stdout": "/home/codex/telescope/apps/wasd/bin/wasd: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=c85c346b7e493061ba2bc1ae9d771a3ea635a892, for GNU/Linux 3.2.0, with debug_info, not stripped\n",
+      "stderr": ""
+    },
+    "header": {
+      "argv": [
+        "readelf",
+        "-W",
+        "-h",
+        "/home/codex/telescope/apps/wasd/bin/wasd"
+      ],
+      "exit": 0,
+      "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              EXEC (Executable file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x405170\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          38198424 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         15\n  Size of section headers:           64 (bytes)\n  Number of section headers:         52\n  Section header string table index: 51\n",
+      "stderr": ""
+    },
+    "program": {
+      "argv": [
+        "readelf",
+        "-W",
+        "-l",
+        "/home/codex/telescope/apps/wasd/bin/wasd"
+      ],
+      "exit": 0,
+      "stdout": "\nElf file type is EXEC (Executable file)\nEntry point 0x405170\nThere are 15 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  PHDR           0x000040 0x0000000000400040 0x0000000000400040 0x000348 0x000348 R   0x8\n  INTERP         0x000430 0x0000000000400430 0x0000000000400430 0x00001c 0x00001c R   0x1\n      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]\n  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x0025e0 0x0025e0 R   0x1000\n  LOAD           0x003000 0x0000000000403000 0x0000000000403000 0x910425 0x910425 R E 0x1000\n  LOAD           0x914000 0x0000000000d14000 0x0000000000d14000 0x9f4e60 0x9f4e60 R   0x1000\n  LOAD           0x13098d0 0x00000000017098d0 0x00000000017098d0 0x7a7231 0x8039e0 RW  0x1000\n  DYNAMIC        0x1309de0 0x0000000001709de0 0x0000000001709de0 0x0001f0 0x0001f0 RW  0x8\n  NOTE           0x000388 0x0000000000400388 0x0000000000400388 0x000020 0x000020 R   0x8\n  NOTE           0x0003a8 0x00000000004003a8 0x00000000004003a8 0x000088 0x000088 R   0x4\n  NOTE           0x1308e40 0x0000000001708e40 0x0000000001708e40 0x000020 0x000020 R   0x4\n  TLS            0x13098d0 0x00000000017098d0 0x00000000017098d0 0x000000 0x000008 R   0x8\n  GNU_PROPERTY   0x000388 0x0000000000400388 0x0000000000400388 0x000020 0x000020 R   0x8\n  GNU_EH_FRAME   0x12eb228 0x00000000016eb228 0x00000000016eb228 0x007304 0x007304 R   0x4\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10\n  GNU_RELRO      0x13098d0 0x00000000017098d0 0x00000000017098d0 0x000730 0x000730 R   0x1\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .interp \n   02     .note.gnu.property .note.gnu.build-id .note.go.buildid .interp .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt \n   03     .init .plt .text .fini \n   04     .rodata .typelink .itablink .gopclntab .eh_frame_hdr .eh_frame .note.ABI-tag \n   05     .init_array .fini_array .data.rel.ro .dynamic .got .got.plt .data .go.buildinfo .go.fipsinfo .noptrdata .bss .noptrbss \n   06     .dynamic \n   07     .note.gnu.property \n   08     .note.gnu.build-id .note.go.buildid \n   09     .note.ABI-tag \n   10     .tbss \n   11     .note.gnu.property \n   12     .eh_frame_hdr \n   13     \n   14     .init_array .fini_array .data.rel.ro .dynamic .got \n",
+      "stderr": ""
+    },
+    "dynamic": {
+      "argv": [
+        "readelf",
+        "-W",
+        "-d",
+        "/home/codex/telescope/apps/wasd/bin/wasd"
+      ],
+      "exit": 0,
+      "stdout": "\nDynamic section at offset 0x1309de0 contains 26 entries:\n  Tag        Type                         Name/Value\n 0x0000000000000001 (NEEDED)             Shared library: [libGL.so.1]\n 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]\n 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]\n 0x000000000000000c (INIT)               0x403000\n 0x000000000000000d (FINI)               0xd1341c\n 0x0000000000000019 (INIT_ARRAY)         0x17098d0\n 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)\n 0x000000000000001a (FINI_ARRAY)         0x17098d8\n 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)\n 0x000000006ffffef5 (GNU_HASH)           0x400450\n 0x0000000000000005 (STRTAB)             0x401280\n 0x0000000000000006 (SYMTAB)             0x400530\n 0x000000000000000a (STRSZ)              1712 (bytes)\n 0x000000000000000b (SYMENT)             24 (bytes)\n 0x0000000000000015 (DEBUG)              0x0\n 0x0000000000000003 (PLTGOT)             0x1709fe8\n 0x0000000000000002 (PLTRELSZ)           2664 (bytes)\n 0x0000000000000014 (PLTREL)             RELA\n 0x0000000000000017 (JMPREL)             0x401b78\n 0x0000000000000007 (RELA)               0x401b30\n 0x0000000000000008 (RELASZ)             72 (bytes)\n 0x0000000000000009 (RELAENT)            24 (bytes)\n 0x000000006ffffffe (VERNEED)            0x401a50\n 0x000000006fffffff (VERNEEDNUM)         2\n 0x000000006ffffff0 (VERSYM)             0x401930\n 0x0000000000000000 (NULL)               0x0\n",
+      "stderr": ""
+    },
+    "versions": {
+      "argv": [
+        "readelf",
+        "-W",
+        "-V",
+        "/home/codex/telescope/apps/wasd/bin/wasd"
+      ],
+      "exit": 0,
+      "stdout": "\nVersion symbols section '.gnu.version' contains 142 entries:\n Addr: 0x0000000000401930  Offset: 0x00001930  Link: 6 (.dynsym)\n  000:   0 (*local*)       2 (GLIBC_2.2.5)   3 (GLIBC_2.27)    2 (GLIBC_2.2.5)\n  004:   2 (GLIBC_2.2.5)   4 (GLIBC_2.32)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  008:   5 (GLIBC_2.34)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   5 (GLIBC_2.34) \n  00c:   6 (GLIBC_2.17)    1 (*global*)      2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  010:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  014:   7 (GLIBC_2.3.4)   4 (GLIBC_2.32)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  018:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  01c:   8 (GLIBC_2.2.5)   9 (GLIBC_2.4)     2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  020:   2 (GLIBC_2.2.5)   5 (GLIBC_2.34)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  024:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  028:   2 (GLIBC_2.2.5)   5 (GLIBC_2.34)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  02c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  030:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   5 (GLIBC_2.34) \n  034:   5 (GLIBC_2.34)    a (GLIBC_2.38)    2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  038:   b (GLIBC_2.9)     2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  03c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  040:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   5 (GLIBC_2.34)    2 (GLIBC_2.2.5)\n  044:   5 (GLIBC_2.34)    9 (GLIBC_2.4)     2 (GLIBC_2.2.5)   a (GLIBC_2.38) \n  048:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   5 (GLIBC_2.34) \n  04c:   c (GLIBC_2.3.2)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  050:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   9 (GLIBC_2.4)     2 (GLIBC_2.2.5)\n  054:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   8 (GLIBC_2.2.5)\n  058:   1 (*global*)      2 (GLIBC_2.2.5)   5 (GLIBC_2.34)    2 (GLIBC_2.2.5)\n  05c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  060:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   a (GLIBC_2.38)    2 (GLIBC_2.2.5)\n  064:   2 (GLIBC_2.2.5)   5 (GLIBC_2.34)    2 (GLIBC_2.2.5)   c (GLIBC_2.3.2)\n  068:   8 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   d (GLIBC_2.14)    2 (GLIBC_2.2.5)\n  06c:   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)   2 (GLIBC_2.2.5)\n  070:   2 (GLIBC_2.2.5)   5 (GLIBC_2.34)    2 (GLIBC_2.2.5)   1 (*global*)   \n  074:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   \n  078:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   \n  07c:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   \n  080:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   \n  084:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   \n  088:   1 (*global*)      1 (*global*)      1 (*global*)      1 (*global*)   \n  08c:   1 (*global*)      1 (*global*)   \n\nVersion needs section '.gnu.version_r' contains 2 entries:\n Addr: 0x0000000000401a50  Offset: 0x00001a50  Link: 7 (.dynstr)\n  000000: Version: 1  File: libm.so.6  Cnt: 2\n  0x0010:   Name: GLIBC_2.2.5  Flags: none  Version: 8\n  0x0020:   Name: GLIBC_2.27  Flags: none  Version: 3\n  0x0030: Version: 1  File: libc.so.6  Cnt: 10\n  0x0040:   Name: GLIBC_2.14  Flags: none  Version: 13\n  0x0050:   Name: GLIBC_2.3.2  Flags: none  Version: 12\n  0x0060:   Name: GLIBC_2.9  Flags: none  Version: 11\n  0x0070:   Name: GLIBC_2.38  Flags: none  Version: 10\n  0x0080:   Name: GLIBC_2.4  Flags: none  Version: 9\n  0x0090:   Name: GLIBC_2.3.4  Flags: none  Version: 7\n  0x00a0:   Name: GLIBC_2.17  Flags: none  Version: 6\n  0x00b0:   Name: GLIBC_2.34  Flags: none  Version: 5\n  0x00c0:   Name: GLIBC_2.32  Flags: none  Version: 4\n  0x00d0:   Name: GLIBC_2.2.5  Flags: none  Version: 2\n",
+      "stderr": ""
+    },
+    "buildinfo": {
+      "argv": [
+        "go",
+        "version",
+        "-m",
+        "/home/codex/telescope/apps/wasd/bin/wasd"
+      ],
+      "exit": 0,
+      "stdout": "/home/codex/telescope/apps/wasd/bin/wasd: go1.24.4\n\tpath\twasd/cmd/wasd\n\tmod\twasd\tv0.0.0-20261201214926-d8e7b8e2105b+dirty\t\n\tdep\tfyne.io/fyne/v2\tv2.8.3\th1:yJpibPZFC+bEMHdoSuNhTUX6bkIwHZ5bq72Llu8ClRQ=\n\tdep\tfyne.io/systray\tv1.12.3-0.20260810170012-af4e8e793ec4\th1:149/+Wa5EsLLXfyj2pdTmvnQf2VIlgCIwSjcCTHYhIo=\n\tdep\tgithub.com/BurntSushi/toml\tv1.6.0\th1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=\n\tdep\tgithub.com/anthonynsimon/bild\tv0.14.0\th1:IFRkmKdNdqmexXHfEU7rPlAmdUZ8BDZEGtGHDnGWync=\n\tdep\tgithub.com/clipperhouse/uax29/v2\tv2.2.0\th1:ChwIKnQN3kcZteTXMgb1wztSgaU+ZemkgWdohwgs8tY=\n\tdep\tgithub.com/fsnotify/fsnotify\tv1.9.0\th1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=\n\tdep\tgithub.com/fyne-io/image\tv0.1.1\th1:WH0z4H7qfvNUw5l4p3bC1q70sa5+YWVt6HCj7y4VNyA=\n\tdep\tgithub.com/fyne-io/oksvg\tv0.2.1-0.20260918172519-a9af55fa95d9\th1:owsdpq6a2KhaAA/hoHGQmFM7kOgKo3srXZVGnbEUzr0=\n\tdep\tgithub.com/go-gl/gl\tv0.0.0-20260331235117-4566fea9a276\th1:IO5P06Pcj9K04d+l4nrf3c2U56+dAotIFG6u4P1wAHI=\n\tdep\tgithub.com/go-gl/glfw/v3.4/glfw\tv0.1.0-pre.2\th1:ez76TQInhkDIMobWbOFcPJw6FeB7coXRAVZpKwF8NBg=\n\tdep\tgithub.com/go-text/render\tv0.2.1\th1:qwHhxqGUjjg4L0XyJWj7M7bpY75NZM+kBpv2Yfw5mcg=\n\tdep\tgithub.com/go-text/typesetting\tv0.3.5\th1:XZPUooClHY0Vf/rFyUyuPRNEkawARaFzLMQcXLSEyPk=\n\tdep\tgithub.com/godbus/dbus/v5\tv5.2.2\th1:TUR3TgtSVDmjiXOgAAyaZbYmIeP3DPkld3jgKGV8mXQ=\n\tdep\tgithub.com/jeandeaual/go-locale\tv0.0.0-20250612000132-0ef82f21eade\th1:FmusiCI1wHw+XQbvL9M+1r/C3SPqKrmBaIOYwVfQoDE=\n\tdep\tgithub.com/jsummers/gobmp\tv0.0.0-20230614200233-a9de23ed2e25\th1:YLvr1eE6cdCqjOe972w/cYF+FjW34v27+9Vo5106B4M=\n\tdep\tgithub.com/mattn/go-runewidth\tv0.0.24\th1:cpokDiIn0MGnhdHwuWnJBITySJ20QyNGnY2kR/ay2DU=\n\tdep\tgithub.com/nfnt/resize\tv0.0.0-20180221191011-83c6a9932646\th1:zYyBkD/k9seD2A7fsi6Oo2LfFZAehjjQMERAvZLEDnQ=\n\tdep\tgithub.com/nicksnyder/go-i18n/v2\tv2.5.1\th1:IxtPxYsR9Gp60cGXjfuR/llTqV8aYMsC472zD0D1vHk=\n\tdep\tgithub.com/rymdport/portal\tv0.4.2\th1:7jKRSemwlTyVHHrTGgQg7gmNPJs88xkbKcIL3NlcmSU=\n\tdep\tgithub.com/srwiley/oksvg\tv0.0.0-20221011165216-be6e8873101c\th1:km8GpoQut05eY3GiYWEedbTT0qnSxrCjsVbb7yKY1KE=\n\tdep\tgithub.com/srwiley/rasterx\tv0.0.0-20220730225603-2ab79fcdd4ef\th1:Ch6Q+AZUxDBCVqdkI8FSpFyZDtCVBc2VmejdNrm5rRQ=\n\tdep\tgithub.com/yuin/goldmark\tv1.8.2\th1:kEGpgqJXdgbkhcOgBxkC0X0PmoPG1ZyoZ117rDVp4zE=\n\tdep\tgolang.org/x/image\tv0.24.0\th1:AN7zRgVsbvmTfNyqIbbOraYL8mSwcKncEj8ofjgzcMQ=\n\tdep\tgolang.org/x/net\tv0.42.0\th1:jzkYrhi3YQWD6MLBJcsklgQsoAcw89EcZbJw8Z614hs=\n\tdep\tgolang.org/x/sys\tv0.34.0\th1:H5Y5sJ2L2JRdyv7ROF1he/lPdvFsd0mJHFw2ThKHxLA=\n\tdep\tgolang.org/x/text\tv0.27.0\th1:4fGWRpyh641NLlecmyl4LOe6yDdfaYNrGb2zdfo4JV4=\n\tdep\tgoogle.golang.org/genproto/googleapis/rpc\tv0.0.0-20250804133106-a7a43d27e69b\th1:zPKJod4w6F1+nRGDI9ubnXYhU9NSWoFAijkHkUXeTK8=\n\tdep\tgoogle.golang.org/grpc\tv1.76.0\th1:UnVkv1+uMLYXoIz6o7chp59WfQUYA2ex/BXQ9rHZu7A=\n\tdep\tgoogle.golang.org/protobuf\tv1.36.10\th1:AYd7cD/uASjIL6Q9LiTjz8JLcrh/88q5UObnmY3aOOE=\n\tdep\tmount-service\tv0.0.0\n\t=>\t../mount-service\t(devel)\t\n\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-tags=x11\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=1\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=d8e7b8e2105bd0b3ecf0f8eb72606496ae48cb3e\n\tbuild\tvcs.time=2026-12-01T21:49:26Z\n\tbuild\tvcs.modified=true\n",
+      "stderr": ""
+    }
+  }
+}

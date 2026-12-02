@@ -1,0 +1,1322 @@
+[
+  {
+    "path": "artifacts/2026-12-02-focus/toolkit-probe",
+    "bytes": 37856568,
+    "reason": "generated binary/image/capture"
+  },
+  {
+    "path": "artifacts/2026-12-02-mega-pinmap/raw/mega-old-pinmap-1.2.0.elf",
+    "bytes": 152140,
+    "reason": "generated binary/image/capture"
+  },
+  {
+    "path": "artifacts/2026-12-02-mega-pinmap/raw/mega-old-pinmap-1.2.0.hex",
+    "bytes": 86786,
+    "reason": "generated binary/image/capture"
+  },
+  {
+    "path": "artifacts/2026-12-02-mega/raw/uno-focus-1.1.0.elf",
+    "bytes": 146248,
+    "reason": "generated binary/image/capture"
+  },
+  {
+    "path": "artifacts/2026-12-02-mega/raw/uno-focus-1.1.0.hex",
+    "bytes": 85759,
+    "reason": "generated binary/image/capture"
+  },
+  {
+    "path": "artifacts/2026-12-02-wasd/toolkit-probe",
+    "bytes": 32152528,
+    "reason": "generated binary/image/capture"
+  },
+  {
+    "path": "firmware/.build/focus-avr/avr-acceptance",
+    "bytes": 142560,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-native/focus-sanitized",
+    "bytes": 1109752,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-native/focus-tests",
+    "bytes": 62872,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-native/native-sanitized",
+    "bytes": 1268216,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-native/tests",
+    "bytes": 83824,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/EQ3Controller.ino.eep",
+    "bytes": 13,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/EQ3Controller.ino.elf",
+    "bytes": 146248,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/EQ3Controller.ino.hex",
+    "bytes": 85759,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/EQ3Controller.ino.with_bootloader.bin",
+    "bytes": 32768,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/EQ3Controller.ino.with_bootloader.hex",
+    "bytes": 85268,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/build.options.json",
+    "bytes": 513,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/compile_commands.json",
+    "bytes": 30661,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/CDC.cpp.d",
+    "bytes": 1299,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/CDC.cpp.o",
+    "bytes": 1896,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial.cpp.d",
+    "bytes": 1565,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial.cpp.o",
+    "bytes": 20456,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial0.cpp.d",
+    "bytes": 1567,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial0.cpp.o",
+    "bytes": 13328,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial1.cpp.d",
+    "bytes": 1567,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial1.cpp.o",
+    "bytes": 1908,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial2.cpp.d",
+    "bytes": 1567,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial2.cpp.o",
+    "bytes": 1900,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial3.cpp.d",
+    "bytes": 1567,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/HardwareSerial3.cpp.o",
+    "bytes": 1908,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/IPAddress.cpp.d",
+    "bytes": 1535,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/IPAddress.cpp.o",
+    "bytes": 17940,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/PluggableUSB.cpp.d",
+    "bytes": 1433,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/PluggableUSB.cpp.o",
+    "bytes": 1904,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/Print.cpp.d",
+    "bytes": 1303,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/Print.cpp.o",
+    "bytes": 37964,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/Stream.cpp.d",
+    "bytes": 1305,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/Stream.cpp.o",
+    "bytes": 27464,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/Tone.cpp.d",
+    "bytes": 1301,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/Tone.cpp.o",
+    "bytes": 17084,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/USBCore.cpp.d",
+    "bytes": 1423,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/USBCore.cpp.o",
+    "bytes": 1900,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/WInterrupts.c.d",
+    "bytes": 644,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/WInterrupts.c.o",
+    "bytes": 8956,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/WMath.cpp.d",
+    "bytes": 177,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/WMath.cpp.o",
+    "bytes": 7636,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/WString.cpp.d",
+    "bytes": 292,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/WString.cpp.o",
+    "bytes": 108220,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/abi.cpp.d",
+    "bytes": 173,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/abi.cpp.o",
+    "bytes": 4232,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/core.a",
+    "bytes": 351004,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/hooks.c.d",
+    "bytes": 173,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/hooks.c.o",
+    "bytes": 3080,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/main.cpp.d",
+    "bytes": 1412,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/main.cpp.o",
+    "bytes": 4896,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/new.cpp.d",
+    "bytes": 385,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/new.cpp.o",
+    "bytes": 11364,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring.c.d",
+    "bytes": 634,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring.c.o",
+    "bytes": 10148,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_analog.c.d",
+    "bytes": 648,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_analog.c.o",
+    "bytes": 8264,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_digital.c.d",
+    "bytes": 650,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_digital.c.o",
+    "bytes": 14244,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_pulse.S.d",
+    "bytes": 187,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_pulse.S.o",
+    "bytes": 2896,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_pulse.c.d",
+    "bytes": 646,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_pulse.c.o",
+    "bytes": 8016,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_shift.c.d",
+    "bytes": 646,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/core/wiring_shift.c.o",
+    "bytes": 5436,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/includes.cache",
+    "bytes": 5936,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/libraries.cache",
+    "bytes": 205,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/BoardConfig.h",
+    "bytes": 381,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Config.h",
+    "bytes": 1022,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/EQ3Controller.ino.cpp",
+    "bytes": 2632,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/EQ3Controller.ino.cpp.d",
+    "bytes": 1678,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/EQ3Controller.ino.cpp.merged",
+    "bytes": 2383,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/EQ3Controller.ino.cpp.merged.libsdetect.d",
+    "bytes": 1630,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/EQ3Controller.ino.cpp.o",
+    "bytes": 20480,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Focus.cpp",
+    "bytes": 7344,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Focus.cpp.d",
+    "bytes": 342,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Focus.cpp.libsdetect.d",
+    "bytes": 280,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Focus.cpp.o",
+    "bytes": 37224,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Motion.cpp",
+    "bytes": 16257,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Motion.cpp.d",
+    "bytes": 344,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Motion.cpp.libsdetect.d",
+    "bytes": 285,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Motion.cpp.o",
+    "bytes": 79692,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/Motion.h",
+    "bytes": 4299,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/SerialProtocol.cpp",
+    "bytes": 20505,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/SerialProtocol.cpp.d",
+    "bytes": 435,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/SerialProtocol.cpp.libsdetect.d",
+    "bytes": 376,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/SerialProtocol.cpp.o",
+    "bytes": 96540,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/focus-uno/sketch/SerialProtocol.h",
+    "bytes": 1813,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-avr/avr-acceptance",
+    "bytes": 156232,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-native/focus",
+    "bytes": 1109752,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-native/mega_board",
+    "bytes": 37944,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-native/native",
+    "bytes": 1268216,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/EQ3Controller.ino.eep",
+    "bytes": 13,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/EQ3Controller.ino.elf",
+    "bytes": 151792,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/EQ3Controller.ino.hex",
+    "bytes": 86622,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/EQ3Controller.ino.with_bootloader.bin",
+    "bytes": 261406,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/EQ3Controller.ino.with_bootloader.hex",
+    "bytes": 105228,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/build.options.json",
+    "bytes": 535,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/compile_commands.json",
+    "bytes": 30986,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/CDC.cpp.d",
+    "bytes": 1303,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/CDC.cpp.o",
+    "bytes": 1920,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial.cpp.d",
+    "bytes": 1569,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial.cpp.o",
+    "bytes": 21376,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial0.cpp.d",
+    "bytes": 1571,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial0.cpp.o",
+    "bytes": 13336,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial1.cpp.d",
+    "bytes": 1571,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial1.cpp.o",
+    "bytes": 13356,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial2.cpp.d",
+    "bytes": 1571,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial2.cpp.o",
+    "bytes": 13360,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial3.cpp.d",
+    "bytes": 1571,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/HardwareSerial3.cpp.o",
+    "bytes": 13356,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/IPAddress.cpp.d",
+    "bytes": 1539,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/IPAddress.cpp.o",
+    "bytes": 17972,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/PluggableUSB.cpp.d",
+    "bytes": 1437,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/PluggableUSB.cpp.o",
+    "bytes": 1928,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/Print.cpp.d",
+    "bytes": 1307,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/Print.cpp.o",
+    "bytes": 37948,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/Stream.cpp.d",
+    "bytes": 1309,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/Stream.cpp.o",
+    "bytes": 27496,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/Tone.cpp.d",
+    "bytes": 1305,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/Tone.cpp.o",
+    "bytes": 20632,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/USBCore.cpp.d",
+    "bytes": 1427,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/USBCore.cpp.o",
+    "bytes": 1924,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/WInterrupts.c.d",
+    "bytes": 648,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/WInterrupts.c.o",
+    "bytes": 13776,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/WMath.cpp.d",
+    "bytes": 185,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/WMath.cpp.o",
+    "bytes": 7660,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/WString.cpp.d",
+    "bytes": 300,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/WString.cpp.o",
+    "bytes": 108244,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/abi.cpp.d",
+    "bytes": 181,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/abi.cpp.o",
+    "bytes": 4260,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/core.a",
+    "bytes": 399824,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/hooks.c.d",
+    "bytes": 181,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/hooks.c.o",
+    "bytes": 3108,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/main.cpp.d",
+    "bytes": 1416,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/main.cpp.o",
+    "bytes": 4924,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/new.cpp.d",
+    "bytes": 393,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/new.cpp.o",
+    "bytes": 11392,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring.c.d",
+    "bytes": 638,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring.c.o",
+    "bytes": 10532,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_analog.c.d",
+    "bytes": 652,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_analog.c.o",
+    "bytes": 9728,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_digital.c.d",
+    "bytes": 654,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_digital.c.o",
+    "bytes": 16604,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_pulse.S.d",
+    "bytes": 195,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_pulse.S.o",
+    "bytes": 2896,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_pulse.c.d",
+    "bytes": 650,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_pulse.c.o",
+    "bytes": 8044,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_shift.c.d",
+    "bytes": 650,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/core/wiring_shift.c.o",
+    "bytes": 5460,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/includes.cache",
+    "bytes": 6064,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/libraries.cache",
+    "bytes": 201,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/BoardConfig.h",
+    "bytes": 1632,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/BoardIO.h",
+    "bytes": 1124,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Config.h",
+    "bytes": 1022,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/EQ3Controller.ino.cpp",
+    "bytes": 3018,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/EQ3Controller.ino.cpp.d",
+    "bytes": 1798,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/EQ3Controller.ino.cpp.merged",
+    "bytes": 2769,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/EQ3Controller.ino.cpp.merged.libsdetect.d",
+    "bytes": 1742,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/EQ3Controller.ino.cpp.o",
+    "bytes": 24292,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Focus.cpp",
+    "bytes": 7344,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Focus.cpp.d",
+    "bytes": 382,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Focus.cpp.libsdetect.d",
+    "bytes": 315,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Focus.cpp.o",
+    "bytes": 37264,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Motion.cpp",
+    "bytes": 16257,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Motion.cpp.d",
+    "bytes": 384,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Motion.cpp.libsdetect.d",
+    "bytes": 317,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Motion.cpp.o",
+    "bytes": 79740,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/Motion.h",
+    "bytes": 4299,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/SerialProtocol.cpp",
+    "bytes": 20557,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/SerialProtocol.cpp.d",
+    "bytes": 483,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/SerialProtocol.cpp.libsdetect.d",
+    "bytes": 416,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/SerialProtocol.cpp.o",
+    "bytes": 96576,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-1.2.1/sketch/SerialProtocol.h",
+    "bytes": 1813,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-avr/avr-acceptance",
+    "bytes": 164888,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-native/focus",
+    "bytes": 1109840,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-native/mega_board",
+    "bytes": 32040,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-pinmap-native/native",
+    "bytes": 1268304,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/EQ3Controller.ino.eep",
+    "bytes": 13,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/EQ3Controller.ino.elf",
+    "bytes": 152140,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/EQ3Controller.ino.hex",
+    "bytes": 86786,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/EQ3Controller.ino.with_bootloader.bin",
+    "bytes": 261406,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/EQ3Controller.ino.with_bootloader.hex",
+    "bytes": 105376,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/build.options.json",
+    "bytes": 535,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/compile_commands.json",
+    "bytes": 30912,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/CDC.cpp.d",
+    "bytes": 1301,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/CDC.cpp.o",
+    "bytes": 1920,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial.cpp.d",
+    "bytes": 1567,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial.cpp.o",
+    "bytes": 21376,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial0.cpp.d",
+    "bytes": 1569,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial0.cpp.o",
+    "bytes": 13356,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial1.cpp.d",
+    "bytes": 1569,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial1.cpp.o",
+    "bytes": 13356,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial2.cpp.d",
+    "bytes": 1569,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial2.cpp.o",
+    "bytes": 13360,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial3.cpp.d",
+    "bytes": 1569,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/HardwareSerial3.cpp.o",
+    "bytes": 13356,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/IPAddress.cpp.d",
+    "bytes": 1537,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/IPAddress.cpp.o",
+    "bytes": 17972,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/PluggableUSB.cpp.d",
+    "bytes": 1435,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/PluggableUSB.cpp.o",
+    "bytes": 1928,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/Print.cpp.d",
+    "bytes": 1305,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/Print.cpp.o",
+    "bytes": 37992,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/Stream.cpp.d",
+    "bytes": 1307,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/Stream.cpp.o",
+    "bytes": 27496,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/Tone.cpp.d",
+    "bytes": 1303,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/Tone.cpp.o",
+    "bytes": 20632,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/USBCore.cpp.d",
+    "bytes": 1425,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/USBCore.cpp.o",
+    "bytes": 1924,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/WInterrupts.c.d",
+    "bytes": 646,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/WInterrupts.c.o",
+    "bytes": 13776,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/WMath.cpp.d",
+    "bytes": 183,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/WMath.cpp.o",
+    "bytes": 7660,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/WString.cpp.d",
+    "bytes": 298,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/WString.cpp.o",
+    "bytes": 108244,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/abi.cpp.d",
+    "bytes": 179,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/abi.cpp.o",
+    "bytes": 4260,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/core.a",
+    "bytes": 399904,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/hooks.c.d",
+    "bytes": 179,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/hooks.c.o",
+    "bytes": 3108,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/main.cpp.d",
+    "bytes": 1414,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/main.cpp.o",
+    "bytes": 4924,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/new.cpp.d",
+    "bytes": 391,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/new.cpp.o",
+    "bytes": 11392,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring.c.d",
+    "bytes": 636,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring.c.o",
+    "bytes": 10532,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_analog.c.d",
+    "bytes": 650,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_analog.c.o",
+    "bytes": 9744,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_digital.c.d",
+    "bytes": 652,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_digital.c.o",
+    "bytes": 16604,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_pulse.S.d",
+    "bytes": 193,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_pulse.S.o",
+    "bytes": 2896,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_pulse.c.d",
+    "bytes": 648,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_pulse.c.o",
+    "bytes": 8044,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_shift.c.d",
+    "bytes": 648,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/core/wiring_shift.c.o",
+    "bytes": 5460,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/includes.cache",
+    "bytes": 6032,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/libraries.cache",
+    "bytes": 201,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/BoardConfig.h",
+    "bytes": 1554,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/BoardIO.h",
+    "bytes": 1269,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Config.h",
+    "bytes": 1022,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/EQ3Controller.ino.cpp",
+    "bytes": 2373,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/EQ3Controller.ino.cpp.d",
+    "bytes": 1784,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/EQ3Controller.ino.cpp.merged",
+    "bytes": 2124,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/EQ3Controller.ino.cpp.merged.libsdetect.d",
+    "bytes": 1730,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/EQ3Controller.ino.cpp.o",
+    "bytes": 24112,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Focus.cpp",
+    "bytes": 7344,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Focus.cpp.d",
+    "bytes": 372,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Focus.cpp.libsdetect.d",
+    "bytes": 307,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Focus.cpp.o",
+    "bytes": 37260,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Motion.cpp",
+    "bytes": 16257,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Motion.cpp.d",
+    "bytes": 374,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Motion.cpp.libsdetect.d",
+    "bytes": 309,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Motion.cpp.o",
+    "bytes": 79732,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/Motion.h",
+    "bytes": 4299,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/SerialProtocol.cpp",
+    "bytes": 20557,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/SerialProtocol.cpp.d",
+    "bytes": 471,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/SerialProtocol.cpp.libsdetect.d",
+    "bytes": 406,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/SerialProtocol.cpp.o",
+    "bytes": 96576,
+    "reason": "firmware build output"
+  },
+  {
+    "path": "firmware/.build/mega-uno-labels/sketch/SerialProtocol.h",
+    "bytes": 1813,
+    "reason": "firmware build output"
+  }
+]

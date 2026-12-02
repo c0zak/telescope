@@ -1,0 +1,16 @@
+COMMAND: ['go', 'test', '-mod=readonly', '-count=1', '-timeout=90s', './...']
+ENV: GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off
+?   	mount-service/cmd/mount-service	[no test files]
+ok  	mount-service/cmd/mountctl	0.220s
+?   	mount-service/gen/mount/v1	[no test files]
+ok  	mount-service/internal/acceptance	1.488s
+ok  	mount-service/internal/client	0.135s
+?   	mount-service/internal/config	[no test files]
+ok  	mount-service/internal/control	0.007s
+?   	mount-service/internal/device	[no test files]
+ok  	mount-service/internal/operations	0.006s
+ok  	mount-service/internal/serial	3.418s
+?   	mount-service/internal/service	[no test files]
+
+EXIT: 0
+WALL_SECONDS: 4.329

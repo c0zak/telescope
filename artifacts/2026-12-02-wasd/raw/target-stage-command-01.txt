@@ -1,0 +1,12 @@
+/tmp/eq3-wasd-cli-stage-0ay1ut4i/wasd --help
+EXIT=0
+STDOUT:
+
+STDERR:
+Usage of /tmp/eq3-wasd-cli-stage-0ay1ut4i/wasd:
+  -config string
+    	local preferences JSON (default: user config/eq3-wasd/preferences.json)
+  -socket string
+    	private Mount Service Unix socket override
+  -version
+    	print version and exit

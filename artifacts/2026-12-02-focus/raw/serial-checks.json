@@ -1,0 +1,63 @@
+[
+  {
+    "command": [
+      "go",
+      "test",
+      "-count=1",
+      "-v",
+      "./internal/serial"
+    ],
+    "exit": 0,
+    "seconds": 4.583343059988692
+  },
+  {
+    "command": [
+      "go",
+      "vet",
+      "./internal/serial"
+    ],
+    "exit": 0,
+    "seconds": 0.12918355083093047
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "./internal/serial",
+      "-run=^$",
+      "-fuzz=FuzzParse",
+      "-fuzztime=3s",
+      "-parallel=2"
+    ],
+    "exit": 0,
+    "seconds": 0.8309848601929843
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-v",
+      "./internal/serial"
+    ],
+    "exit": 0,
+    "raw": "serial-final-race.log",
+    "note": "Final source after rejecting unsolicited FOCUS status on legacy profile; includes all unit cases."
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "./internal/serial",
+      "-run=^$",
+      "-fuzz=FuzzFrameBounded",
+      "-fuzztime=3s",
+      "-parallel=2"
+    ],
+    "exit": 0,
+    "inputs": 206001,
+    "raw": "serial-fuzz.log",
+    "note": "Corrected initial nonmatching fuzz pattern; initial no-fuzz output retained."
+  }
+]

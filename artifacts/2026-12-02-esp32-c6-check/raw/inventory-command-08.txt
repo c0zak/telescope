@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "lsof",
+    "-t",
+    "--",
+    "/dev/ttyACM0"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": ""
+}

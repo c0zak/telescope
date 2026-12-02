@@ -1,0 +1,9 @@
+2026/12/02 15:40:30 Fyne error:  failed to stop watching removed settings file
+2026/12/02 15:40:30   Cause: fsnotify: can't remove non-existent watch: /tmp/wasd-focus-virtual-_limq1fi/config/fyne/settings.json
+2026/12/02 15:40:30   At: /home/codex/go/pkg/mod/fyne.io/fyne/v2@v2.8.3/app/settings_desktop.go:47
+2026/12/02 15:40:30 Fyne error:  failed to stop watching removed settings file
+2026/12/02 15:40:30   Cause: fsnotify: can't remove non-existent watch: /tmp/wasd-focus-virtual-_limq1fi/config/fyne/settings.json
+2026/12/02 15:40:30   At: /home/codex/go/pkg/mod/fyne.io/fyne/v2@v2.8.3/app/settings_desktop.go:47
+2026/12/02 15:40:30 Fyne error:  failed to stop watching removed settings file
+2026/12/02 15:40:30   Cause: fsnotify: can't remove non-existent watch: /tmp/wasd-focus-virtual-_limq1fi/config/fyne/org.telescope.wasd.focus-probe/preferences.json
+2026/12/02 15:40:30   At: /home/codex/go/pkg/mod/fyne.io/fyne/v2@v2.8.3/app/settings_desktop.go:47

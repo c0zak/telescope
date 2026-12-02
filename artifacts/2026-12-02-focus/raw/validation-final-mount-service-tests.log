@@ -1,0 +1,227 @@
+COMMAND: ['go', 'test', '-tags', 'x11', '-mod=readonly', '-count=1', '-v', '-timeout=120s', './...']
+MODULE: mount-service
+ENV: GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOSUMDB=off
+?   	mount-service/cmd/mount-service	[no test files]
+=== RUN   TestHelpAndValidationDoNotRequireDeviceOrDaemon
+--- PASS: TestHelpAndValidationDoNotRequireDeviceOrDaemon (0.00s)
+=== RUN   TestMutationReceiptBeforeRPCAndLostDeliveryIsNotPhysicalStop
+--- PASS: TestMutationReceiptBeforeRPCAndLostDeliveryIsNotPhysicalStop (0.00s)
+=== RUN   TestReceiptOutputFailurePreventsMutation
+--- PASS: TestReceiptOutputFailurePreventsMutation (0.00s)
+=== RUN   TestWaitTimeoutPreservesOperationHandleAndDoesNotStop
+--- PASS: TestWaitTimeoutPreservesOperationHandleAndDoesNotStop (0.20s)
+=== RUN   TestTypedConfigLeaseAndTrackingSemantics
+--- PASS: TestTypedConfigLeaseAndTrackingSemantics (0.00s)
+=== RUN   TestAxisQueryExplicitlyIdentifiesSimulation
+--- PASS: TestAxisQueryExplicitlyIdentifiesSimulation (0.00s)
+=== RUN   TestFocusTypedCommandsAndExplicitConfiguration
+--- PASS: TestFocusTypedCommandsAndExplicitConfiguration (0.00s)
+=== RUN   TestFocusFiniteUnixRPCPreservesLeaseAndHalfStepReceipt
+--- PASS: TestFocusFiniteUnixRPCPreservesLeaseAndHalfStepReceipt (0.00s)
+PASS
+ok  	mount-service/cmd/mountctl	0.233s
+?   	mount-service/gen/mount/v1	[no test files]
+=== RUN   TestActivePendingOperationsArePinnedAtBoundedCapacity
+--- PASS: TestActivePendingOperationsArePinnedAtBoundedCapacity (0.01s)
+=== RUN   TestAllMutationsRequireStableEnvelopeBeforeSerial
+--- PASS: TestAllMutationsRequireStableEnvelopeBeforeSerial (0.00s)
+=== RUN   TestSlowTelemetrySubscriberDoesNotBlockActorAndAdapterHeartbeat
+--- PASS: TestSlowTelemetrySubscriberDoesNotBlockActorAndAdapterHeartbeat (0.02s)
+=== RUN   TestFullOperationCacheStillForcesValidEmergencyStop
+--- PASS: TestFullOperationCacheStillForcesValidEmergencyStop (0.01s)
+=== RUN   TestFocusExtensionPreservesReleasedProtobufNumbers
+--- PASS: TestFocusExtensionPreservesReleasedProtobufNumbers (0.00s)
+=== RUN   TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration
+=== RUN   TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration/config.simulated.json
+=== RUN   TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration/config.hardware.example.json
+--- PASS: TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration (0.00s)
+    --- PASS: TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration/config.simulated.json (0.00s)
+    --- PASS: TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration/config.hardware.example.json (0.00s)
+=== RUN   TestConfigurationDesiredReadbackAndBoundsProvenancePerSession
+--- PASS: TestConfigurationDesiredReadbackAndBoundsProvenancePerSession (0.00s)
+=== RUN   TestUnknownSerialBoundaryBlocksAllWireAndFreshSessionDoesNotResume
+--- PASS: TestUnknownSerialBoundaryBlocksAllWireAndFreshSessionDoesNotResume (0.01s)
+=== RUN   TestUnknownParserBoundarySafetyRequestsNeverReachWire
+--- PASS: TestUnknownParserBoundarySafetyRequestsNeverReachWire (0.01s)
+=== RUN   TestUnixRPCReplyLossRetriesSameOperationCurrentStateOnceOnWire
+--- PASS: TestUnixRPCReplyLossRetriesSameOperationCurrentStateOnceOnWire (0.07s)
+=== RUN   TestRPCCancelAfterMCUAdmissionKeepsServerTracking
+--- PASS: TestRPCCancelAfterMCUAdmissionKeepsServerTracking (0.04s)
+=== RUN   TestRetiredKeysAndBoundedClientLedgerNeverReexecute
+--- PASS: TestRetiredKeysAndBoundedClientLedgerNeverReexecute (0.01s)
+=== RUN   TestServiceEpochChangesRejectOldMutationBeforeWire
+--- PASS: TestServiceEpochChangesRejectOldMutationBeforeWire (0.01s)
+=== RUN   TestRPCCancelBeforeFirstByteWithdrawsWithoutWire
+--- PASS: TestRPCCancelBeforeFirstByteWithdrawsWithoutWire (0.01s)
+=== RUN   TestLegacyFirmwareFocusUnavailableKeepsMountWorking
+--- PASS: TestLegacyFirmwareFocusUnavailableKeepsMountWorking (0.01s)
+=== RUN   TestFocusFiniteReplyLossDedupAndAutoOffDoNotReenergize
+--- PASS: TestFocusFiniteReplyLossDedupAndAutoOffDoNotReenergize (0.89s)
+=== RUN   TestFocusReferenceBoundAndAuthorizedConfiguration
+--- PASS: TestFocusReferenceBoundAndAuthorizedConfiguration (2.42s)
+=== RUN   TestFocusLeaseOwnershipExpiryDoesNotCancelTrackingOrGuide
+--- PASS: TestFocusLeaseOwnershipExpiryDoesNotCancelTrackingOrGuide (0.60s)
+=== RUN   TestFocusAndMountStopDomainsStayIndependent
+--- PASS: TestFocusAndMountStopDomainsStayIndependent (0.01s)
+=== RUN   TestNormalLeaseReleaseStopsManualThenRestoresOnlyPriorHealthyRAIntent
+--- PASS: TestNormalLeaseReleaseStopsManualThenRestoresOnlyPriorHealthyRAIntent (0.01s)
+=== RUN   TestLeaseExpiryAfterClientClosesRestoresTrackingAndDaemonHeartbeat
+--- PASS: TestLeaseExpiryAfterClientClosesRestoresTrackingAndDaemonHeartbeat (0.90s)
+=== RUN   TestStopAxisRAClearsIntentAndOldReleaseCannotRestore
+--- PASS: TestStopAxisRAClearsIntentAndOldReleaseCannotRestore (0.61s)
+=== RUN   TestQueuedManualMutationIsInvalidatedBeforeSerialDispatch
+--- PASS: TestQueuedManualMutationIsInvalidatedBeforeSerialDispatch (0.01s)
+=== RUN   TestQueuedRestoreCannotReachWireAfterStopAxisRARevokesIntent
+--- PASS: TestQueuedRestoreCannotReachWireAfterStopAxisRARevokesIntent (0.01s)
+=== RUN   TestReleaseRevokesQueuedManualRateWhileUrgentWorkerIsBlocked
+--- PASS: TestReleaseRevokesQueuedManualRateWhileUrgentWorkerIsBlocked (0.01s)
+=== RUN   TestLateRestoreCannotReachWireAfterStopTracking
+--- PASS: TestLateRestoreCannotReachWireAfterStopTracking (0.01s)
+=== RUN   TestUnconfirmedManualStopCannotGrantFreshLease
+--- PASS: TestUnconfirmedManualStopCannotGrantFreshLease (0.01s)
+=== RUN   TestPendingFocusFiniteRejectsSecondFiniteAndRateWithoutQueue
+--- PASS: TestPendingFocusFiniteRejectsSecondFiniteAndRateWithoutQueue (0.05s)
+=== RUN   TestStopMountDoesNotCancelUnsentFocusAdmission
+=== RUN   TestStopMountDoesNotCancelUnsentFocusAdmission/RATE
+=== RUN   TestStopMountDoesNotCancelUnsentFocusAdmission/MOVE
+--- PASS: TestStopMountDoesNotCancelUnsentFocusAdmission (0.39s)
+    --- PASS: TestStopMountDoesNotCancelUnsentFocusAdmission/RATE (0.35s)
+    --- PASS: TestStopMountDoesNotCancelUnsentFocusAdmission/MOVE (0.04s)
+=== RUN   TestSafetyQueueOverflowCoalescesPersistentESTOP
+--- PASS: TestSafetyQueueOverflowCoalescesPersistentESTOP (0.01s)
+=== RUN   TestLateAcceptedCallbacksCannotResurrectUnknownOperations
+=== RUN   TestLateAcceptedCallbacksCannotResurrectUnknownOperations/SET_RATE
+=== RUN   TestLateAcceptedCallbacksCannotResurrectUnknownOperations/MOVE_RELATIVE
+--- PASS: TestLateAcceptedCallbacksCannotResurrectUnknownOperations (0.03s)
+    --- PASS: TestLateAcceptedCallbacksCannotResurrectUnknownOperations/SET_RATE (0.02s)
+    --- PASS: TestLateAcceptedCallbacksCannotResurrectUnknownOperations/MOVE_RELATIVE (0.02s)
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_TRACKING
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_MOUNT
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_ALL
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/EMERGENCY_STOP
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/DISARM
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/disconnect_immediately_after_start
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/MCU_BOOT
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/UNCERTAIN
+--- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent (0.04s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_TRACKING (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_MOUNT (0.00s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_ALL (0.00s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/EMERGENCY_STOP (0.00s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/DISARM (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/disconnect_immediately_after_start (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/MCU_BOOT (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/UNCERTAIN (0.01s)
+=== RUN   TestTrackingRequiresARMSeparatesAcceptedFromReachedAndLabelsSimulation
+--- PASS: TestTrackingRequiresARMSeparatesAcceptedFromReachedAndLabelsSimulation (0.01s)
+=== RUN   TestUnpreparedDECGuideReportsNotReadyWithoutImplicitEnable
+--- PASS: TestUnpreparedDECGuideReportsNotReadyWithoutImplicitEnable (0.01s)
+=== RUN   TestStopTrackingStopsOnlyRAKeepsENABLEAndDECOperation
+--- PASS: TestStopTrackingStopsOnlyRAKeepsENABLEAndDECOperation (0.01s)
+=== RUN   TestAxisStopIntentDistinguishesRAAndDEC
+--- PASS: TestAxisStopIntentDistinguishesRAAndDEC (0.01s)
+=== RUN   TestUncertainFocusAdmissionRetainsIdentityAndInvalidatesAllIntent
+--- PASS: TestUncertainFocusAdmissionRetainsIdentityAndInvalidatesAllIntent (0.01s)
+=== RUN   TestProductionSerialGRPCCancelAfterFullWriteBeforeACKRetainsOperation
+--- PASS: TestProductionSerialGRPCCancelAfterFullWriteBeforeACKRetainsOperation (0.00s)
+=== RUN   TestProductionSerialFirmwareRejectionAndCancellationAreNotSuccess
+=== RUN   TestProductionSerialFirmwareRejectionAndCancellationAreNotSuccess/ERR_NOT_READY
+=== RUN   TestProductionSerialFirmwareRejectionAndCancellationAreNotSuccess/CANCELLED
+--- PASS: TestProductionSerialFirmwareRejectionAndCancellationAreNotSuccess (0.01s)
+    --- PASS: TestProductionSerialFirmwareRejectionAndCancellationAreNotSuccess/ERR_NOT_READY (0.01s)
+    --- PASS: TestProductionSerialFirmwareRejectionAndCancellationAreNotSuccess/CANCELLED (0.01s)
+PASS
+ok  	mount-service/internal/acceptance	6.272s
+=== RUN   TestRetryUsesIdenticalPersistedEnvelopeAndCurrentOperation
+--- PASS: TestRetryUsesIdenticalPersistedEnvelopeAndCurrentOperation (0.06s)
+=== RUN   TestServiceRestartNeverRefreshesEpochOrReplaysWithNewID
+--- PASS: TestServiceRestartNeverRefreshesEpochOrReplaysWithNewID (0.05s)
+=== RUN   TestExplicitRetryConflictIsNotConvertedToNewCommand
+--- PASS: TestExplicitRetryConflictIsNotConvertedToNewCommand (0.00s)
+=== RUN   TestStorePermissionsSymlinksAndCounterExhaustion
+--- PASS: TestStorePermissionsSymlinksAndCounterExhaustion (0.00s)
+=== RUN   TestConcurrentProcessesNeverReuseRequestIDs
+--- PASS: TestConcurrentProcessesNeverReuseRequestIDs (0.03s)
+=== RUN   TestRejectTCPAndNonPrivateSocket
+--- PASS: TestRejectTCPAndNonPrivateSocket (0.00s)
+=== RUN   TestBoundedGRPCResponseAndInvalidReceipt
+--- PASS: TestBoundedGRPCResponseAndInvalidReceipt (0.01s)
+PASS
+ok  	mount-service/internal/client	0.158s
+?   	mount-service/internal/config	[no test files]
+=== RUN   TestLeaseAuthorityIsPrivateMonotonicDeadline
+--- PASS: TestLeaseAuthorityIsPrivateMonotonicDeadline (0.00s)
+PASS
+ok  	mount-service/internal/control	0.007s
+?   	mount-service/internal/device	[no test files]
+=== RUN   TestLedgerNeverEvictsClientHighwater
+--- PASS: TestLedgerNeverEvictsClientHighwater (0.00s)
+=== RUN   TestDuplicateReturnsCurrentStateAndConflicts
+--- PASS: TestDuplicateReturnsCurrentStateAndConflicts (0.00s)
+=== RUN   TestRestartAndActiveCapacity
+--- PASS: TestRestartAndActiveCapacity (0.00s)
+PASS
+ok  	mount-service/internal/operations	0.006s
+=== RUN   TestSimulatorStartupMotionAndNoAutoArm
+--- PASS: TestSimulatorStartupMotionAndNoAutoArm (0.08s)
+=== RUN   TestRPCCancelAfterFirstBytesDoesNotCancelAdmissionOrOperation
+--- PASS: TestRPCCancelAfterFirstBytesDoesNotCancelAdmissionOrOperation (0.06s)
+=== RUN   TestPartialWriteStopsAllTXUntilGuaranteedParserReset
+--- PASS: TestPartialWriteStopsAllTXUntilGuaranteedParserReset (1.05s)
+=== RUN   TestRetryIdenticalIDAndBytesNeverRepeatsRelativeMove
+--- PASS: TestRetryIdenticalIDAndBytesNeverRepeatsRelativeMove (0.26s)
+=== RUN   TestConfirmedFirmwareGuardAndIdentityNoPing
+--- PASS: TestConfirmedFirmwareGuardAndIdentityNoPing (0.15s)
+=== RUN   TestSnapshotCopiesAndHeartbeatUnderPolling
+--- PASS: TestSnapshotCopiesAndHeartbeatUnderPolling (0.45s)
+=== RUN   TestCodecAndParserRejectMalformed
+--- PASS: TestCodecAndParserRejectMalformed (0.00s)
+=== RUN   TestInvalidReadCountsNeverPanic
+--- PASS: TestInvalidReadCountsNeverPanic (0.00s)
+=== RUN   TestNegativeWriteAfterPrefixRemainsIrreversiblyPartial
+--- PASS: TestNegativeWriteAfterPrefixRemainsIrreversiblyPartial (0.05s)
+=== RUN   TestFirmwareRejectionIsNotSuccessfulAdmissionOrUnknown
+--- PASS: TestFirmwareRejectionIsNotSuccessfulAdmissionOrUnknown (0.00s)
+=== RUN   TestUnsafeActualWatchdogBudgetNeverBecomesReady
+--- PASS: TestUnsafeActualWatchdogBudgetNeverBecomesReady (0.01s)
+=== RUN   TestLostTerminalIsUnknownNotCompleted
+--- PASS: TestLostTerminalIsUnknownNotCompleted (0.18s)
+=== RUN   TestStaleRetryBecomesUnknownNeverNewRequestMove
+--- PASS: TestStaleRetryBecomesUnknownNeverNewRequestMove (0.09s)
+=== RUN   TestUrgentStopSupersedesUnsentMovementAtKnownBoundary
+--- PASS: TestUrgentStopSupersedesUnsentMovementAtKnownBoundary (0.01s)
+=== RUN   TestFocusProfilesAndConditionalReference
+--- PASS: TestFocusProfilesAndConditionalReference (0.00s)
+=== RUN   TestFocusFiniteLifecycleAutoOffAndIndependentStop
+--- PASS: TestFocusFiniteLifecycleAutoOffAndIndependentStop (0.94s)
+=== RUN   TestFocusStrictProfileAndStatusBound
+--- PASS: TestFocusStrictProfileAndStatusBound (0.00s)
+=== RUN   TestLegacyRejectsUnadvertisedFocusTelemetry
+--- PASS: TestLegacyRejectsUnadvertisedFocusTelemetry (0.00s)
+=== RUN   TestUnsolicitedTelemetryDoesNotOccupyRequestWindow
+--- PASS: TestUnsolicitedTelemetryDoesNotOccupyRequestWindow (1.23s)
+=== RUN   TestLinuxPTYExclusiveRawPartialReadWriteRestore
+--- PASS: TestLinuxPTYExclusiveRawPartialReadWriteRestore (0.00s)
+=== RUN   TestLinuxPTYDisconnectNormalizesReadError
+--- PASS: TestLinuxPTYDisconnectNormalizesReadError (0.00s)
+=== RUN   TestRealPTYAdapterClientCancellationAfterWrittenFrame
+--- PASS: TestRealPTYAdapterClientCancellationAfterWrittenFrame (0.12s)
+=== RUN   FuzzFrameBounded
+=== RUN   FuzzFrameBounded/seed#0
+=== RUN   FuzzFrameBounded/seed#1
+=== RUN   FuzzFrameBounded/seed#2
+=== RUN   FuzzFrameBounded/seed#3
+=== RUN   FuzzFrameBounded/seed#4
+--- PASS: FuzzFrameBounded (0.00s)
+    --- PASS: FuzzFrameBounded/seed#0 (0.00s)
+    --- PASS: FuzzFrameBounded/seed#1 (0.00s)
+    --- PASS: FuzzFrameBounded/seed#2 (0.00s)
+    --- PASS: FuzzFrameBounded/seed#3 (0.00s)
+    --- PASS: FuzzFrameBounded/seed#4 (0.00s)
+PASS
+ok  	mount-service/internal/serial	4.700s
+?   	mount-service/internal/service	[no test files]
+
+EXIT: 0
+WALL_SECONDS: 7.296

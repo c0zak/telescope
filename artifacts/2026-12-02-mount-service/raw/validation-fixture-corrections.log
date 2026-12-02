@@ -1,0 +1,18 @@
+COMMAND: ['go', 'test', '-mod=readonly', '-count=1', '-timeout=30s', '-v', './internal/acceptance', '-run', 'Test(UnknownSerialBoundary|UnknownParserBoundary|ReleaseRevokesQueuedManualRate|QueuedManual|QueuedRestore|UnconfirmedManualStop)']
+=== RUN   TestUnknownSerialBoundaryBlocksAllWireAndFreshSessionDoesNotResume
+--- PASS: TestUnknownSerialBoundaryBlocksAllWireAndFreshSessionDoesNotResume (0.01s)
+=== RUN   TestUnknownParserBoundarySafetyRequestsNeverReachWire
+--- PASS: TestUnknownParserBoundarySafetyRequestsNeverReachWire (0.00s)
+=== RUN   TestQueuedManualMutationIsInvalidatedBeforeSerialDispatch
+--- PASS: TestQueuedManualMutationIsInvalidatedBeforeSerialDispatch (0.01s)
+=== RUN   TestQueuedRestoreCannotReachWireAfterStopAxisRARevokesIntent
+--- PASS: TestQueuedRestoreCannotReachWireAfterStopAxisRARevokesIntent (0.01s)
+=== RUN   TestReleaseRevokesQueuedManualRateWhileUrgentWorkerIsBlocked
+--- PASS: TestReleaseRevokesQueuedManualRateWhileUrgentWorkerIsBlocked (0.01s)
+=== RUN   TestUnconfirmedManualStopCannotGrantFreshLease
+--- PASS: TestUnconfirmedManualStopCannotGrantFreshLease (0.01s)
+PASS
+ok  	mount-service/internal/acceptance	0.049s
+
+EXIT: 0
+WALL_SECONDS: 0.616

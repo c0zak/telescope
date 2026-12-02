@@ -1,0 +1,227 @@
+{
+  "recorded_utc": "2026-12-01T22:37:17.502555+00:00",
+  "kind": "post-validation frozen-source snapshot; owner binaries verified before standalone workflow",
+  "aggregate_sha256": "93ab6ddcfde2efc6db92e7da29d29804ce822621b55d5b186ec340545f69e37a",
+  "files": [
+    {
+      "path": "apps/mount-service/api/mount/v1/mount.proto",
+      "size": 5610,
+      "sha256": "26785f6a7d3ded123eace6fcf96abda80af7caf63f8542fff876e86c8b491832"
+    },
+    {
+      "path": "apps/mount-service/bin/mount-service",
+      "size": 15905303,
+      "sha256": "6710993064a0430c623a9e3ecd0f84eb539465b7b3fa9aa8147196e39b25ee68"
+    },
+    {
+      "path": "apps/mount-service/bin/mountctl",
+      "size": 15499016,
+      "sha256": "f12a5c4653113fb892de95ec9a50465f2b7f6cdbbddef0852d8b5d3f00330662"
+    },
+    {
+      "path": "apps/mount-service/cmd/mount-service/main.go",
+      "size": 4543,
+      "sha256": "199375c1e8c089310e05bfd3326b05598dda5869cf7d0df885327ac1ff29345d"
+    },
+    {
+      "path": "apps/mount-service/cmd/mountctl/main.go",
+      "size": 22012,
+      "sha256": "4e219cc09c199592ec4530a27df1b0e29f156b02915d85b19169d79eaa948096"
+    },
+    {
+      "path": "apps/mount-service/cmd/mountctl/main_test.go",
+      "size": 7090,
+      "sha256": "6a8c3bb0bf6a8c141c65adb818344d752261289a253f957b5c467fe250aa8cf9"
+    },
+    {
+      "path": "apps/mount-service/docs/config.hardware.example.json",
+      "size": 690,
+      "sha256": "b6c3186aacb321f5f89096f07fc8121ff3d23c03a0377f3c2f7d6541c724b942"
+    },
+    {
+      "path": "apps/mount-service/docs/config.simulated.json",
+      "size": 689,
+      "sha256": "e11f481ee41f4402deec3de0c9a7dca6294891679adf46a253b85ec1946c3e47"
+    },
+    {
+      "path": "apps/mount-service/gen/mount/v1/mount.pb.go",
+      "size": 71829,
+      "sha256": "e46fbfde01f503c2fc732c588d354c950611a33084373589ed27d9fd25e6e063"
+    },
+    {
+      "path": "apps/mount-service/gen/mount/v1/mount_grpc.pb.go",
+      "size": 18753,
+      "sha256": "e85458a2dc583911625dd053548cb7b612ecbcee39317d745e0cd3a099d44d69"
+    },
+    {
+      "path": "apps/mount-service/go.mod",
+      "size": 332,
+      "sha256": "22e10d93075039b73ff863abf1f83c144e578e92bb8aa84ebff438271f2b1509"
+    },
+    {
+      "path": "apps/mount-service/go.sum",
+      "size": 3122,
+      "sha256": "e34b4ddb3ea9d54efdaea326b5837f32b8e60f72b1dac34a9df14a8115cd4e12"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/bounds_stream_test.go",
+      "size": 6055,
+      "sha256": "9897bedbb5b8815346ec5a653e610cd565558a21006698f949bd23da8784915f"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/configuration_test.go",
+      "size": 6123,
+      "sha256": "9b6047b58debe07566dded8ed10825e94d95f52371172fe76dd0ee4225292e72"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/fixture_test.go",
+      "size": 18012,
+      "sha256": "7784d2a7dcae4feb5342772a3031937da50f7b882740eff081f233995ed3655b"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/identity_test.go",
+      "size": 7449,
+      "sha256": "41f97cc0f0ac2ded52613bed15f276a95bf0819c8ebd2a92373908bfb60a069c"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/lease_test.go",
+      "size": 11312,
+      "sha256": "c3d3cd5c5b8e86d71029d06cb596b4e2fd3fbb4f461f3b6e8d8163488f552d04"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/safety_races_test.go",
+      "size": 4516,
+      "sha256": "268bbc3bd6b74b461dde8db6f7cf2a3aa958932645d006c2e870c63e34fd9693"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/tracking_test.go",
+      "size": 3952,
+      "sha256": "a48579802395aad5decc61cbcb6f7b433fb116fefa5224a0340235542e3405ee"
+    },
+    {
+      "path": "apps/mount-service/internal/acceptance/wire_integration_test.go",
+      "size": 9836,
+      "sha256": "7458ac426f3b8d219f410f5214d65cad0bfd78e2f1b1a4b54be8ad3bd3867ee2"
+    },
+    {
+      "path": "apps/mount-service/internal/client/client.go",
+      "size": 6437,
+      "sha256": "51376a1ee7f20f3cac4fb3e27847e2067c04b2871e21f315d833b658db89c52e"
+    },
+    {
+      "path": "apps/mount-service/internal/client/client_test.go",
+      "size": 11291,
+      "sha256": "8608855fd70318927abd871f1b690e1b7c672dbf9c9efb12e5a8f19473189968"
+    },
+    {
+      "path": "apps/mount-service/internal/client/identity.go",
+      "size": 6337,
+      "sha256": "09a2408e86b1740ef59198261de472284c93db70cfed1ced86771604b3f14519"
+    },
+    {
+      "path": "apps/mount-service/internal/config/config.go",
+      "size": 3450,
+      "sha256": "967c00aee8fa95a9220e8f419ff048f1ac8b732ff39ac8f08509b26a055ef148"
+    },
+    {
+      "path": "apps/mount-service/internal/control/actions.go",
+      "size": 13177,
+      "sha256": "11a1d35be26696244dd61a27d7021834d2517310f85087c6cfbec55bd91ed2e4"
+    },
+    {
+      "path": "apps/mount-service/internal/control/audit.go",
+      "size": 624,
+      "sha256": "075f0acae7f53b4afef57e6f236150d7474fdbb00b8c338a3b806da2198ea260"
+    },
+    {
+      "path": "apps/mount-service/internal/control/background.go",
+      "size": 4889,
+      "sha256": "0740268dfaca5ac45c7bb844b70c34e7733bfef707489ea3e906cf20c898a87f"
+    },
+    {
+      "path": "apps/mount-service/internal/control/controller.go",
+      "size": 17737,
+      "sha256": "2e42faa6cbb1ddeb82b00516bd6255e3e4a5e5da43dfc17b8d1e5aa140edee9f"
+    },
+    {
+      "path": "apps/mount-service/internal/control/lease_clock_test.go",
+      "size": 971,
+      "sha256": "4484c6592c90622cdc8ceaab0a162663ab6fe5ee3fbf4dc52adbb0e389e93892"
+    },
+    {
+      "path": "apps/mount-service/internal/control/safety.go",
+      "size": 1994,
+      "sha256": "6be406f376aceca26e85731db86f98f765aebf0de4eecc175cc3edc73558ec07"
+    },
+    {
+      "path": "apps/mount-service/internal/control/views.go",
+      "size": 5310,
+      "sha256": "13ad3d5286b5209489233f53bfd27a42b5a8168e43b3e51cdf25b008296c3630"
+    },
+    {
+      "path": "apps/mount-service/internal/device/device.go",
+      "size": 4209,
+      "sha256": "7e2a0beb23133e0a6e63d7bb1cc9d7e12f38b6acfc3692acc386cead55ee00dc"
+    },
+    {
+      "path": "apps/mount-service/internal/operations/registry.go",
+      "size": 5707,
+      "sha256": "0bb1c936d6dfd667e20574752090ddfea260f85bdbc1e46bd3fa5dcd59949ca8"
+    },
+    {
+      "path": "apps/mount-service/internal/operations/registry_test.go",
+      "size": 2330,
+      "sha256": "5fab3336ad50bb84e4a8099ba1b71c851f71971577b8aa2b511442ec227215c1"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/adapter.go",
+      "size": 34523,
+      "sha256": "e11ca4e3b4e6255692285df5ffc191278ec9f22a48094f71035b229be90caf69"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/adapter_test.go",
+      "size": 11808,
+      "sha256": "0e2687dcaaf5c94fa3de575c271c668930751c8b55dd8d054bf0ca2ca35e6f23"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/codec.go",
+      "size": 9347,
+      "sha256": "9cb3301aa4df83dd79f87454b97e048b110f686075f5fbb7abc7bd2db0028bd3"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/failures_test.go",
+      "size": 8441,
+      "sha256": "371837407a481e56305eeff99f91e7f02174021bbe94fb62a4cf41b3d14b69b3"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/simulator.go",
+      "size": 15302,
+      "sha256": "157ed5f36e0d2d083bec7fea3dabaf7b5781aba0ff5130dd7e55f9eda35b47f0"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/telemetry_test.go",
+      "size": 755,
+      "sha256": "92ab0d7d1de321d225e2ed0c68ac3396b4c78bbd79c9ad5474ef3fd99ae187a8"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/tty_linux.go",
+      "size": 6091,
+      "sha256": "b29cdffa1cb3b88c87b2a226a9d336fd3c7ee95635d93d44e22e7143714c120e"
+    },
+    {
+      "path": "apps/mount-service/internal/serial/tty_linux_test.go",
+      "size": 5840,
+      "sha256": "4d73d63a58a6bc056b446e96198c033600d26d4f62a53c4b331755ec2407d40a"
+    },
+    {
+      "path": "apps/mount-service/internal/service/listener.go",
+      "size": 2673,
+      "sha256": "7928793793c68f368896a1d505b2378f08cf827b7d14d94bc6206684afffb7df"
+    },
+    {
+      "path": "apps/mount-service/internal/service/server.go",
+      "size": 2247,
+      "sha256": "42deed490d29fdd1f0aaac34e21dd79b2d85e0cc39546d361bbbf0ebe0916aad"
+    }
+  ]
+}

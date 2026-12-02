@@ -1,0 +1,58 @@
+{
+  "freeze_id": "wasd-0.1.0-dev-fyne2.8.3-f366cb9dcd5c",
+  "source_sha256": "f366cb9dcd5ce4f84d04cbbf182f621ecd857234f9904368c6e3a0e3337c4f39",
+  "source_unchanged_after_build": true,
+  "started_utc": "2026-12-02T08:59:55.946070+00:00",
+  "finished_utc": "2026-12-02T09:01:57.515760+00:00",
+  "build_command": [
+    "go",
+    "build",
+    "-trimpath",
+    "-mod=readonly",
+    "-tags",
+    "x11",
+    "-ldflags",
+    "-X main.version=0.1.0-dev",
+    "-o",
+    "bin/wasd",
+    "./cmd/wasd"
+  ],
+  "environment": {
+    "CGO_ENABLED": "1",
+    "GOOS": "linux",
+    "GOARCH": "amd64",
+    "GOAMD64": "v1",
+    "GOTOOLCHAIN": "local",
+    "GOPROXY": "off",
+    "GOWORK": "off"
+  },
+  "binary": "/home/codex/telescope/apps/wasd/bin/wasd",
+  "bytes": 38019280,
+  "sha256": "98938b116f8fa618cd9a8b4f2dc6e4b4a9c864f20c99972b2aeaf8abe0eca863",
+  "build_exit": 0,
+  "abi_audit_exit": 0,
+  "safe_cli": [
+    {
+      "argv": [
+        "/home/codex/telescope/apps/wasd/bin/wasd",
+        "--help"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Usage of /home/codex/telescope/apps/wasd/bin/wasd:\n  -config string\n    \tlocal preferences JSON (default: user config/eq3-wasd/preferences.json)\n  -socket string\n    \tprivate Mount Service Unix socket override\n  -version\n    \tprint version and exit\n",
+      "display_variables_removed": true
+    },
+    {
+      "argv": [
+        "/home/codex/telescope/apps/wasd/bin/wasd",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "eq3-wasd 0.1.0-dev\n",
+      "stderr": "",
+      "display_variables_removed": true
+    }
+  ],
+  "safe_cli_created_files": [],
+  "source_unchanged_after_audit": true
+}

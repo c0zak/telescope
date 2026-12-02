@@ -1,0 +1,34 @@
+{
+  "build-final-identity.json": {
+    "bytes": 1660,
+    "sha256": "7915b7312fda8df26d8a280375967f69571a109a240e697bd7f1631bfb473e79"
+  },
+  "build-source-frozen-manifest.json": {
+    "bytes": 4979,
+    "sha256": "1e2bfaf619fc736df275dc4ba926c4b994ae00f56cb0e6b80493741207698c76"
+  },
+  "build-current-manifest.json": {
+    "bytes": 7392,
+    "sha256": "3a103252df738941ca7a9bcdf9c459c92c387cc12aded4f90c9d0afc925cb93a"
+  },
+  "build-978e4e43c76e-manifest.json": {
+    "bytes": 7392,
+    "sha256": "3a103252df738941ca7a9bcdf9c459c92c387cc12aded4f90c9d0afc925cb93a"
+  },
+  "build-978e4e43c76e-help.txt": {
+    "bytes": 266,
+    "sha256": "918cb5bf1ebfbf3e916b65cdf0849dc6c59cdc5351b726fe201aabcc705ed592"
+  },
+  "build-978e4e43c76e-version.txt": {
+    "bytes": 36,
+    "sha256": "239462f74ca4c3ac38fc55b175b208bef572f623fac9e1976482d528bc23f168"
+  },
+  "target-stage-result.json": {
+    "bytes": 4273,
+    "sha256": "2c21edea10262b89ea7ebf1fd1f6874bf3a6ace14cbbe84882d10abf371e8105"
+  },
+  "target-stage-config.safe-unreachable.json": {
+    "bytes": 438,
+    "sha256": "014a16a6973e7f8f70310133f4e249015b6e0764d34d065ac945dc2277dd2d5c"
+  }
+}

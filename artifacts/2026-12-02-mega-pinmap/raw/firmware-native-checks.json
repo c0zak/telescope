@@ -1,0 +1,77 @@
+[
+  {
+    "command": [
+      "g++",
+      "-std=c++11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Ifirmware/EQ3Controller",
+      "firmware/tests/mega_board.cpp",
+      "-o",
+      "firmware/.build/mega-pinmap-native/mega_board"
+    ],
+    "run": [
+      "firmware/.build/mega-pinmap-native/mega_board"
+    ],
+    "exit": 0,
+    "seconds": 0.08356978208757937
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Ifirmware/EQ3Controller",
+      "firmware/tests/native.cpp",
+      "firmware/EQ3Controller/Motion.cpp",
+      "firmware/EQ3Controller/Focus.cpp",
+      "firmware/EQ3Controller/SerialProtocol.cpp",
+      "-o",
+      "firmware/.build/mega-pinmap-native/native"
+    ],
+    "run": [
+      "firmware/.build/mega-pinmap-native/native"
+    ],
+    "exit": 0,
+    "seconds": 10.442100757965818
+  },
+  {
+    "command": [
+      "g++",
+      "-std=c++11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Ifirmware/EQ3Controller",
+      "firmware/tests/focus.cpp",
+      "firmware/EQ3Controller/Motion.cpp",
+      "firmware/EQ3Controller/Focus.cpp",
+      "firmware/EQ3Controller/SerialProtocol.cpp",
+      "-o",
+      "firmware/.build/mega-pinmap-native/focus"
+    ],
+    "run": [
+      "firmware/.build/mega-pinmap-native/focus"
+    ],
+    "exit": 0,
+    "seconds": 1.5034717118833214
+  }
+]

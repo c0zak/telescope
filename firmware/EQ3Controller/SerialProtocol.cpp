@@ -8,6 +8,11 @@
 #define pgm_read_byte(p) (*(p))
 #endif
 
+#ifdef __AVR__
+#define TOKEN_CMP(s, literal) strcmp_P(s, PSTR(literal))
+#else
+#define TOKEN_CMP(s, literal) strcmp(s, literal)
+#endif
 namespace eq3 {
 const char *SerialProtocol::errorText(Error e) {
   switch (e) {
@@ -42,7 +47,7 @@ SerialProtocol::SerialProtocol(Motion &motion) : motion_(motion), session_(0),
   txLength_(0), rxLength_(0), cursor_(0), discard_(false), frameOverflow_(false), pendingLine_(false), pendingSafety_(false),
   inputError_(Error::None), lastFault_(Error::None) {
   memset(records_, 0, sizeof records_);
-  text(PSTR("EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.0.0\n"));
+  text(PSTR("EVENT 0 0 BOOT EQ3Controller proto=1 fw=" EQ3_FW_VERSION "\n"));
 }
 void SerialProtocol::startFrame() {
   txPosition_ = txLength_ = 0;
@@ -122,7 +127,7 @@ bool SerialProtocol::signedValue(const char *s, int64_t &n) {
   return true;
 }
 uint8_t SerialProtocol::axis(const char *name) {
-  return !strcmp(name, "RA") ? 0 : !strcmp(name, "DEC") ? 1 : 255;
+  return !TOKEN_CMP(name, "RA") ? 0 : !TOKEN_CMP(name, "DEC") ? 1 : !TOKEN_CMP(name, "FOCUS") ? 2 : 255;
 }
 SerialProtocol::Record *SerialProtocol::find(uint32_t id) {
   for (uint8_t i = 0; i != CacheEntries; ++i)
@@ -153,115 +158,145 @@ void SerialProtocol::globalStatus(uint32_t id) {
 }
 void SerialProtocol::axisStatus(uint32_t id, uint8_t i) {
   AxisView a = motion_.view(i);
-  prefix(PSTR("STATUS"), id); text(i ? PSTR(" DEC") : PSTR(" RA"));
+  prefix(PSTR("STATUS"), id); text(i == 2 ? PSTR(" FOCUS") : i ? PSTR(" DEC") : PSTR(" RA"));
   text(PSTR(" en=")); number(a.enabled);
   text(PSTR(" mode=")); text(a.mode == Mode::Idle ? PSTR("IDLE") :
                            a.mode == Mode::Move ? PSTR("MOVE") : PSTR("RATE"));
   text(PSTR(" pos=")); signedNumber(a.position);
   text(PSTR(" base=")); signedNumber(a.base);
-  text(PSTR(" corr=")); signedNumber(a.correction);
+  if (i != 2) { text(PSTR(" corr=")); signedNumber(a.correction); }
   text(PSTR(" rate=")); signedNumber(a.rate);
   text(PSTR(" target=")); signedNumber(a.target);
   text(PSTR(" left="));
   number(a.mode != Mode::Move ? 0 : a.target >= a.position ?
          uint64_t(a.target) - uint64_t(a.position) :
          uint64_t(a.position) - uint64_t(a.target));
-  text(PSTR(" pulse_ms=")); number(a.pulseLeftMs);
+  if (i != 2) { text(PSTR(" pulse_ms=")); number(a.pulseLeftMs); }
   text(PSTR(" max=")); number(a.maxRate);
   text(PSTR(" acc=")); number(a.acceleration);
-  text(PSTR(" limits=")); number(a.limits); put('\n');
+  text(PSTR(" limits=")); number(a.limits);
+  if (i == 2) {
+    text(PSTR(" energized=")); number(motion_.focusEnergized());
+    text(PSTR(" phase=")); number(motion_.focusPhase());
+    text(PSTR(" ref=")); number(motion_.focusReferenced());
+    text(PSTR(" ready=")); number(motion_.focusReady());
+  }
+  put('\n');
+}
+void SerialProtocol::focusConfig(uint32_t id) {
+  Motion::FocusConfig c = motion_.focusConfig();
+  ack(id); prefix(PSTR("DONE"), id);
+  text(PSTR(" FOCUS_CONFIG hold=")); text(c.hold ? PSTR("HOLD") : PSTR("AUTO_OFF"));
+  text(PSTR(" off_ms=")); number(c.offMs);
+  text(PSTR(" settle_ms=")); number(c.settleMs);
+  text(PSTR(" max_move=")); number(c.maxMove); put('\n');
 }
 Error SerialProtocol::execute(char **t, uint8_t n, Record &r) {
   const char *v = t[2];
   uint8_t a = n > 3 ? axis(t[3]) : 255;
   uint32_t u = 0, duration = 0;
   int64_t s = 0, high = 0;
-  if (!strcmp(v, "INFO") && n == 3) {
+  if (!TOKEN_CMP(v, "INFO") && n == 3) {
     ack(r.id); prefix(PSTR("DONE"), r.id);
-    text(PSTR(" INFO proto=1 fw=1.0.0 board=UNO\n"));
-  } else if (!strcmp(v, "CAPS") && n == 3) {
+    text(PSTR(" INFO proto=1 fw=" EQ3_FW_VERSION " board=" EQ3_BOARD_ID "\n"));
+  } else if (!TOKEN_CMP(v, "CAPS") && n == 3) {
     ack(r.id); prefix(PSTR("DONE"), r.id);
-    text(PSTR(" CAPS axes=RA,DEC rate=1 move=1 move_to=1 pulse=1 ramp=1 stop=1 estop=1 focus=0 heaters=0 eeprom=0 hw_wdt=0 window=1\n"));
-  } else if (!strcmp(v, "STATUS") && (n == 3 || n == 4)) {
+    text(PSTR(" CAPS axes=RA,DEC,FOCUS rate=1 move=1 move_to=1 pulse=1 ramp=1 stop=1 estop=1 focus=1 heaters=0 eeprom=0 hw_wdt=0 window=1\n"));
+  } else if (!TOKEN_CMP(v, "STATUS") && (n == 3 || n == 4)) {
     if (n == 4 && a == 255) return Error::Unsupported;
     ack(r.id);
     if (n == 3) globalStatus(r.id); else axisStatus(r.id, a);
-  } else if (!strcmp(v, "PING") && n == 3) {
+  } else if (!TOKEN_CMP(v, "PING") && n == 3) {
     motion_.heartbeat(); ack(r.id); prefix(PSTR("DONE"), r.id); text(PSTR(" PONG\n"));
-  } else if (!strcmp(v, "ARM") && n == 3) {
+  } else if (!TOKEN_CMP(v, "ARM") && n == 3) {
     Error e = motion_.arm(); if (e != Error::None) return e;
     ack(r.id); done(r.id);
-  } else if (!strcmp(v, "DISARM") && n == 3) {
+  } else if (!TOKEN_CMP(v, "DISARM") && n == 3) {
     if (!pendingSafety_) motion_.disarm();
     ack(r.id); done(r.id);
-  } else if (!strcmp(v, "ESTOP") && n == 3) {
+  } else if (!TOKEN_CMP(v, "ESTOP") && n == 3) {
     if (!pendingSafety_) motion_.fail(Error::Estop);
     ack(r.id); done(r.id);
-  } else if (!strcmp(v, "FAULT") && n == 4 && !strcmp(t[3], "CLEAR")) {
+  } else if (!TOKEN_CMP(v, "FAULT") && n == 4 && !TOKEN_CMP(t[3], "CLEAR")) {
     Error e = motion_.clearFault(); if (e != Error::None) return e;
     ack(r.id); done(r.id);
-  } else if (!strcmp(v, "STOP") && n == 4) {
-    if (!strcmp(t[3], "ALL") || !strcmp(t[3], "MOUNT")) {
+  } else if (!TOKEN_CMP(v, "STOP") && n == 4) {
+    if (!TOKEN_CMP(t[3], "ALL")) {
       if (!pendingSafety_) motion_.stopAll();
+    } else if (!TOKEN_CMP(t[3], "MOUNT")) {
+      if (!pendingSafety_) { motion_.stop(0); motion_.stop(1); }
     }
     else if (a == 255) return Error::Unsupported;
     else if (!pendingSafety_) motion_.stop(a);
     ack(r.id); done(r.id);
-  } else if ((!strcmp(v, "ENABLE") || !strcmp(v, "DISABLE")) && n == 4) {
+  } else if ((!TOKEN_CMP(v, "ENABLE") || !TOKEN_CMP(v, "DISABLE")) && n == 4) {
     if (a == 255) return Error::Unsupported;
-    Error e = motion_.enable(a, !strcmp(v, "ENABLE"));
+    Error e = motion_.enable(a, !TOKEN_CMP(v, "ENABLE"));
     if (e != Error::None) return e;
     ack(r.id); done(r.id);
-  } else if (!strcmp(v, "ZERO") && (n == 4 || n == 5)) {
+  } else if (!TOKEN_CMP(v, "REFERENCE") && n == 5 && a == 2 && !TOKEN_CMP(t[4], "CLEAR")) {
+    Error e = motion_.clearFocusReference(); if (e != Error::None) return e;
+    ack(r.id); done(r.id);
+  } else if (!TOKEN_CMP(v, "ZERO") && (n == 4 || n == 5)) {
     if (a == 255) return Error::Unsupported;
     if (n == 5 && !signedValue(t[4], s)) return Error::Range;
     Error e = motion_.zero(a, s); if (e != Error::None) return e;
     ack(r.id); done(r.id);
-  } else if (!strcmp(v, "RATE") && n == 5) {
+  } else if (!TOKEN_CMP(v, "RATE") && n == 5) {
     if (a == 255) return Error::Unsupported;
     if (!signedValue(t[4], s) || s < INT32_MIN || s > INT32_MAX) return Error::Range;
     Error e = motion_.rate(a, int32_t(s)); if (e != Error::None) return e;
     ack(r.id); done(r.id);
-  } else if ((!strcmp(v, "MOVE") || !strcmp(v, "MOVE_TO")) && n == 6) {
+  } else if ((!TOKEN_CMP(v, "MOVE") || !TOKEN_CMP(v, "MOVE_TO")) && n == 6) {
     if (a == 255) return Error::Unsupported;
     if (!signedValue(t[4], s) || !unsignedValue(t[5], u)) return Error::Range;
-    Error e = motion_.move(a, s, u, !strcmp(v, "MOVE_TO"), r.id);
+    Error e = motion_.move(a, s, u, !TOKEN_CMP(v, "MOVE_TO"), r.id);
     if (e != Error::None) return e;
     r.state = motion_.view(a).moveResult;
     ack(r.id, r.state == Result::Running);
     if (r.state != Result::Running) done(r.id);
-  } else if (!strcmp(v, "PULSE") && n == 6) {
+  } else if (!TOKEN_CMP(v, "PULSE") && n == 6) {
     if (a == 255) return Error::Unsupported;
     if (!signedValue(t[4], s) || s < INT32_MIN || s > INT32_MAX ||
         !unsignedValue(t[5], duration)) return Error::Range;
     Error e = motion_.pulse(a, int32_t(s), duration, r.id);
     if (e != Error::None) return e;
     r.state = Result::Running; ack(r.id, true);
-  } else if (!strcmp(v, "CONFIG") && n >= 4) {
+  } else if (!TOKEN_CMP(v, "CONFIG") && n >= 4) {
     Error e = Error::None;
-    if (n == 4 && !strcmp(t[3], "GET")) {
+    if (n == 4 && !TOKEN_CMP(t[3], "GET")) {
       ack(r.id); prefix(PSTR("DONE"), r.id);
       text(PSTR(" CONFIG heartbeat_ms=")); number(motion_.heartbeatMs());
       text(PSTR(" telemetry_ms=")); number(telemetryMs_); put('\n');
       return Error::None;
     }
-    if (n < 6 || strcmp(t[3], "SET")) return Error::Syntax;
-    if (n == 6 && !strcmp(t[4], "HEARTBEAT")) {
+    if (n == 5 && !TOKEN_CMP(t[3], "GET") && !TOKEN_CMP(t[4], "FOCUS")) {
+      focusConfig(r.id); return Error::None;
+    }
+    if (n < 6 || TOKEN_CMP(t[3], "SET")) return Error::Syntax;
+    if (n == 6 && !TOKEN_CMP(t[4], "HEARTBEAT")) {
       if (!unsignedValue(t[5], u)) return Error::Range;
       e = motion_.setHeartbeat(u);
-    } else if (n == 6 && !strcmp(t[4], "TELEMETRY")) {
+    } else if (n == 6 && !TOKEN_CMP(t[4], "TELEMETRY")) {
       if (!unsignedValue(t[5], u) || (u && (u < 250 || u > 60000))) return Error::Range;
       telemetryMs_ = u; telemetryAt_ = motion_.now();
     } else if ((n == 7 || n == 8) && (a = axis(t[5])) != 255) {
-      if (n == 7 && !strcmp(t[4], "MAX_RATE")) {
+      if (n == 7 && a == 2 && !TOKEN_CMP(t[4], "HOLD")) {
+        if (TOKEN_CMP(t[6], "AUTO_OFF") && TOKEN_CMP(t[6], "HOLD")) return Error::Range;
+        e = motion_.setFocusConfig(0, !TOKEN_CMP(t[6], "HOLD"));
+      } else if (n == 7 && a == 2 &&
+                 (!TOKEN_CMP(t[4], "OFF_DELAY") || !TOKEN_CMP(t[4], "SETTLE") || !TOKEN_CMP(t[4], "MAX_MOVE"))) {
+        if (!unsignedValue(t[6], u)) return Error::Range;
+        e = motion_.setFocusConfig(!TOKEN_CMP(t[4], "OFF_DELAY") ? 1 : !TOKEN_CMP(t[4], "SETTLE") ? 2 : 3, u);
+      } else if (n == 7 && !TOKEN_CMP(t[4], "MAX_RATE")) {
         if (!unsignedValue(t[6], u)) return Error::Range;
         e = motion_.setMaxRate(a, u);
-      } else if (n == 7 && !strcmp(t[4], "ACCEL")) {
+      } else if (n == 7 && !TOKEN_CMP(t[4], "ACCEL")) {
         if (!unsignedValue(t[6], u)) return Error::Range;
         e = motion_.setAcceleration(a, u);
-      } else if (n == 7 && !strcmp(t[4], "LIMITS") && !strcmp(t[6], "OFF")) {
+      } else if (n == 7 && !TOKEN_CMP(t[4], "LIMITS") && !TOKEN_CMP(t[6], "OFF")) {
         e = motion_.setLimits(a, false, 0, 0);
-      } else if (n == 8 && !strcmp(t[4], "LIMITS")) {
+      } else if (n == 8 && !TOKEN_CMP(t[4], "LIMITS")) {
         if (!signedValue(t[6], s) || !signedValue(t[7], high)) return Error::Range;
         e = motion_.setLimits(a, true, s, high);
       } else return Error::Syntax;
@@ -304,7 +339,7 @@ void SerialProtocol::line() {
   startFrame();
   if (!valid) { error(session, id, Error::Syntax); return; }
   sync(); // preserve terminal result before a new operation reuses an axis slot
-  const bool hello = !strcmp(p, "HELLO 1");
+  const bool hello = !TOKEN_CMP(p, "HELLO 1");
   if (session == session_ && !motion_.linked()) {
     error(session, id, Error::Session); return;
   }
@@ -355,8 +390,8 @@ void SerialProtocol::line() {
   Error e;
   if (hello) {
     motion_.heartbeat(); ack(id); prefix(PSTR("DONE"), id);
-    text(PSTR(" HELLO proto=1 fw=1.0.0\n")); e = Error::None;
-  } else if (count >= 3 && !strcmp(tokens[2], "HELLO")) e = Error::Version;
+    text(PSTR(" HELLO proto=1 fw=" EQ3_FW_VERSION "\n")); e = Error::None;
+  } else if (count >= 3 && !TOKEN_CMP(tokens[2], "HELLO")) e = Error::Version;
   else e = count >= 3 ? execute(tokens, count, *r) : Error::Syntax;
   if (e != Error::None) {
     r->state = Result::Failed; r->error = e;
@@ -384,13 +419,15 @@ bool SerialProtocol::applySafety(const char *command) {
   p = command;
   if (!word(p, "STOP")) return false;
   const char *axisName = p;
-  if ((word(p, "ALL") || word(p, "MOUNT")) && !*p) {
-    motion_.stopAll(); return true;
-  }
+  if (word(p, "ALL") && !*p) { motion_.stopAll(); return true; }
+  p = axisName;
+  if (word(p, "MOUNT") && !*p) { motion_.stop(0); motion_.stop(1); return true; }
   p = axisName;
   if (word(p, "RA") && !*p) { motion_.stop(0); return true; }
   p = axisName;
   if (word(p, "DEC") && !*p) { motion_.stop(1); return true; }
+  p = axisName;
+  if (word(p, "FOCUS") && !*p) { motion_.stop(2); return true; }
   return false;
 }
 void SerialProtocol::feed(char c) {
@@ -426,7 +463,7 @@ void SerialProtocol::rxOverflow() {
   discard_ = true; pendingLine_ = pendingSafety_ = false; rxLength_ = 0;
 }
 void SerialProtocol::sync() {
-  for (uint8_t a = 0; a != 2; ++a) {
+  for (uint8_t a = 0; a != 3; ++a) {
     AxisView v = motion_.view(a);
     for (uint8_t k = 0; k != CacheEntries; ++k) {
       Record &r = records_[k];

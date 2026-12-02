@@ -1,0 +1,3 @@
+firmware/EQ3Controller/BoardConfig.h:1:9: warning: #pragma once in main file
+    1 | #pragma once
+      |         ^~~~

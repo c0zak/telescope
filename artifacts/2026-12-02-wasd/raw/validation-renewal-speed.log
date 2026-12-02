@@ -1,0 +1,14 @@
+COMMAND: ['go', 'test', '-mod=readonly', './internal/acceptance', '-run', 'TestDelayedRenewal', '-count=1', '-v', '-timeout=30s']
+=== RUN   TestDelayedRenewalSurvivesSpeedChangeOnSameLease
+=== RUN   TestDelayedRenewalSurvivesSpeedChangeOnSameLease/shift
+=== RUN   TestDelayedRenewalSurvivesSpeedChangeOnSameLease/speed
+=== RUN   TestDelayedRenewalSurvivesSpeedChangeOnSameLease/plus
+--- PASS: TestDelayedRenewalSurvivesSpeedChangeOnSameLease (0.38s)
+    --- PASS: TestDelayedRenewalSurvivesSpeedChangeOnSameLease/shift (0.12s)
+    --- PASS: TestDelayedRenewalSurvivesSpeedChangeOnSameLease/speed (0.14s)
+    --- PASS: TestDelayedRenewalSurvivesSpeedChangeOnSameLease/plus (0.12s)
+PASS
+ok  	wasd/internal/acceptance	0.383s
+
+EXIT: 0
+WALL_SECONDS: 0.958

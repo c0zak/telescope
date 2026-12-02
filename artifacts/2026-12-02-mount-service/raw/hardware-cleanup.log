@@ -1,0 +1,12 @@
+2026-12-02T10:52:02+03:00
+lsof: WARNING: can't stat() overlay file system /var/lib/docker/rootfs/overlayfs/6e32d44884b000a9154282b7508dfb5444688af5cae1fb2f82900abd7f42d505
+      Output information may be incomplete.
+lsof: WARNING: can't stat() nsfs file system /run/docker/netns/32d2907e7f74
+      Output information may be incomplete.
+lsof: WARNING: can't stat() tracefs file system /sys/kernel/debug/tracing
+      Output information may be incomplete.
+total 8
+drwx------ 2 vmotchenko vmotchenko 4096 Dec  2 10:51 .
+drwx------ 4 vmotchenko vmotchenko 4096 Dec  2 10:51 ..
+-rw------- 1 vmotchenko vmotchenko    0 Dec  2 10:51 mount.sock.lock
+-- No entries --

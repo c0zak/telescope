@@ -105,3 +105,143 @@ A PULSE that reverses a nonzero current rate uses the existing deceleration-thro
 Host request-response timeout should be at least500 ms; this is a v1 host budget, not a proven worst-case bound. AVR simulation observed a full STATUS during two-axis finite braking taking173.524 ms on the release ELF (131.925 ms on an earlier candidate), while STEP generation and urgent STOP remained independent of TX. Default heartbeat1000 ms is recommended; heartbeat500 ms is the minimum configurable value. Keep PING traffic timely and obey window1 instead of interpreting100-ms response silence as a wedged controller.
 
 The link timeout disables both drivers inside Timer1, cancels operations, clears ARM, latches LINK_LOST and invalidates the session. A foreground stall while armed similarly faults after100 ms even if Timer1 still runs. Hardware MCU watchdog is disabled in this build until bootloader compatibility is established; CAPS reports hw_wdt=0. ISR overrun detected by a pending Timer1 compare at ISR exit latches TIMING. Actual ISR cycles, Serial-load timing, memory/stack headroom and physical timing verification are reported separately; chosen tick/pulse widths are not a claim of measured hardware jitter.
+
+## Additive FOCUS profile — firmware 1.1.0, protocol 1
+
+The new release reports `fw=1.1.0` in the exact BOOT/HELLO/INFO identities.
+CAPS changes only `axes=RA,DEC,FOCUS` and `focus=1`. The updated host explicitly
+supports both pinned profiles 1.0.0/focus0 and 1.1.0/focus1; old binaries with new
+firmware are not supported. RA/DEC syntax, units, IDs and behavior remain intact.
+
+FOCUS operations: ENABLE/DISABLE/RATE/MOVE/MOVE_TO/STOP/ZERO/STATUS FOCUS use
+the existing syntax. Units are **electrical halfsteps**, rate halfstep mHz,
+acceleration halfstep mHz/s; no mechanical mm/encoder claim. PULSE FOCUS returns
+UNSUPPORTED. STOP MOUNT affects RA/DEC only; STOP ALL includes FOCUS.
+
+`REFERENCE FOCUS CLEAR` explicitly invalidates the operator reference only while
+idle (BUSY while moving). `ZERO FOCUS [signed64]` sets the conditional position and
+reference while idle. MOVE_TO before position-set returns NOT_CONFIGURED. Reset
+and link loss clear reference; normal coil auto-off preserves both counter and
+software reference, without proving mechanical position. There is no homing.
+
+FOCUS terminal STATUS uses the existing common fields **except corr/pulse_ms**,
+and adds `energized=0|1 phase=0..7 ref=0|1 ready=0|1`. Example:
+
+```text
+STATUS 12345 9 FOCUS en=0 mode=IDLE pos=0 base=0 rate=0 target=0 left=0 max=200000 acc=200000 limits=0 energized=0 phase=0 ref=0 ready=0
+```
+
+Settings have a separate query to keep each response bounded to255 bytes:
+
+```text
+12345 10 CONFIG GET FOCUS
+ACK 12345 10
+DONE 12345 10 FOCUS_CONFIG hold=AUTO_OFF off_ms=500 settle_ms=20 max_move=20
+```
+
+`CONFIG SET HOLD FOCUS AUTO_OFF|HOLD`, `CONFIG SET OFF_DELAY FOCUS <0..60000ms>`,
+`CONFIG SET SETTLE FOCUS <1..60000ms>`, `CONFIG SET MAX_MOVE FOCUS <1..4294967295>`
+are allowed only disarmed, as are existing MAX_RATE/ACCEL/LIMITS setters.
+Max finite default20 limits **absolute displacement** for MOVE and MOVE_TO, not
+the coordinate value. Preset100 requires an explicit confirmed bound increase.
+All configuration is RAM-only, reset restores defaults.
+
+Defaults100 normal /20 fine /200 maximum halfsteps/s and acceleration200
+halfsteps/s² are provisional, not measured motor limits. Normal/fine UI speeds
+are host preferences; actual controller max/acc are200000 mHz and200000 mHz/s.
+Accepted nonzero motion restores the last phase, waits20ms readiness, then
+ramps. Restore itself is not counted. ENABLE only grants logical permission;
+queries, duplicate requests and zero-distance moves never energize coils or
+restart the idle timer. Each adjacent applied phase transition counts exactly
+one signed halfstep. No steps are emitted after finite DONE. Reversal ramps
+through zero, preserving the electrical phase index.
+
+Ordinary STOP immediately cancels phase generation and uses the configured idle
+coil policy: AUTO_OFF500ms or HOLD. `enabled` remains true after ordinary idle
+auto-off while `energized` becomes false; a new accepted motion cancels the old
+timer. DISABLE/DISARM/ESTOP/all faults/link loss force all four FOCUS outputs LOW,
+independently of hold policy. Safety applies despite busy TX using the same
+bounded pending transport line; no future motion queue is introduced.
+
+Hardware: IN1=D2, IN2=D3, IN3=D4, IN4=D7, output mask0x9c. Every PORTD write must
+preserve D0/D1/D5/D6; A0–A5 remain untouched. Timer1 remains128us; coil outputs
+use the specified eight-phase sequence in WASD_FOCUS.md. Resource/timing bounds
+for this new release require new local native/AVR validation, not reuse of old
+RA/DEC numbers. All work in this phase is SYNTHETIC; no physical upload/test GO.
+
+## Mega2560 board profile — firmware 1.2.0, protocol 1
+
+Primary target: Arduino Mega2560 Rev3, ATmega2560,16MHz. New exact identities:
+
+```text
+EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.0
+DONE 12345 1 HELLO proto=1 fw=1.2.0
+DONE 12345 2 INFO proto=1 fw=1.2.0 board=MEGA2560
+```
+
+ACK rules and CAPS match1.1.0, including FOCUS. Updated host separately accepts
+pinned Uno1.0.0/UNO, Uno1.1.0/UNO and Mega1.2.0/MEGA2560 profiles. This is not a
+loose arbitrary-board/version accept. HELLO+INFO remain mandatory before PING.
+`SYSTEM outputs` retains its six **logical** STEP/DIR/EN bits (36disabled), not a
+raw Mega PORTB register. FOCUS phase encoding likewise remains logical.
+
+External Arduino labels are unchanged:
+
+| Signal | Arduino label | ATmega2560 bit |
+|---|---|---|
+| RA STEP/DIR/EN |D8/D9/D10 |PH5/PH6/PB4 |
+| DEC STEP/DIR/EN |D11/D12/D13 |PB5/PB6/PB7 |
+| FOCUS IN1/IN2/IN3/IN4 |D2/D3/D4/D7 |PE4/PE5/PG5/PH4 |
+
+BoardIO uses masked PORTB/PORTH/PORTE/PORTG writes, setting safe latches before
+DDR. It writes the driver-enable port first; emergency paths set both EN HIGH
+and clear all four coil bits, preserving unrelated GPIO and UART0 pins. The
+four coils occupy three physical ports, so writes are sequential instructions,
+not one atomic whole-coil port write; simulated phase accounting samples stable
+GPIO after the ISR's complete update and retains raw port-write traces.
+
+UART0 uses `USART0_RX_vect`; Timer1 CTC stays128us, Timer0 untouched. Only reviewed
+ATmega2560/16MHz and preserved ATmega328P/16MHz mappings compile; other AVR MCUs
+are explicitly rejected. The preserved Uno branch advertises its1.1.0 identity,
+not the Mega1.2.0 identity. No Mega1280 profile is implemented.
+
+FOCUS/RA/DEC movement, counters, limits, reference, holding, dedup/session and
+safety semantics do not change with this board port. Buffer sizes/wire bounds
+are retained. More SRAM/Flash does not raise CPU clock or prove timing: new
+actual-Mega ELF/ISR/stack/UART/phase validation is required. This migration stage
+is LOCAL/SYNTHETIC only; no physical upload/reset/Serial/SSH test authorization.
+
+## Mega2560 remapped pins — firmware 1.2.1, protocol 1 (current)
+
+The operator replaced the unuploaded1.2.0 electrical pin layout. Current exact
+BOOT/HELLO firmware identity is1.2.1, INFO is `fw=1.2.1 board=MEGA2560`. Protocol1,
+CAPS, logical outputs and motion/reference/holding semantics do not change.
+Supported current host matrix: Uno1.0.0/UNO, Uno1.1.0/UNO, Mega1.2.1/MEGA2560.
+**Mega1.2.0 is rejected**, because accepting that unuploaded old-wiring profile
+would hide an electrical pin mismatch. Historical1.2.0 artifacts remain intact.
+
+| Signal | Current Mega Arduino label | MCU bit |
+|---|---|---|
+| RA STEP/DIR/EN |D22/D23/D24 |PA0/PA1/PA2 |
+| DEC STEP/DIR/EN |D25/D26/D27 |PA3/PA4/PA5 |
+| FOCUS IN1/IN2/IN3/IN4 |D37/D36/D35/D34 |PC0/PC1/PC2/PC3 |
+
+Only PORTA low6bits and PORTC low4bits are configured/written. Preserve PA6/7,
+PC4..7, all former B/H/E/G GPIO, UART0 D0/D1, D13 LED and analog A0..A5/PF.
+The six mount signals now change in one PORTA update; all four coils change in
+one PORTC update. Safe latches precede DDRA/DDRC. Emergency paths set both EN
+HIGH and all four coil bits LOW on these new ports. The preserved Uno1.1 branch
+is unchanged. Timer1/USART0/clock and all buffer bounds remain the same.
+
+The preceding1.2.0 pin table is historical, not a wiring instruction for1.2.1.
+Current build/regression/resource results belong to a new exact ELF/HEX. No
+physical upload/reset/Serial/SSH or wiring test is authorized by this change.
+
+Mega1.2.1 also permanently reserves **D42=PL7** as an independent constant logic
+HIGH. A Mega-only six-instruction `.init3` application hook sets its PORTL latch HIGH **before** enabling
+DDRL output, after CRT stack setup and before data/bss initialization or C++ constructors. Board setup does not rewrite it. ARM/DISARM/STOP/ESTOP/faults and all actuator writes leave PORTL/DDRL
+untouched thereafter; other PL bits are preserved. No command toggles this pin,
+and it is not motor power or a motor ENABLE. D28/PA6 remains unused/preserved.
+This HIGH is guaranteed by firmware only after its initialization; reset and
+bootloader intervals are outside that software guarantee (an external pull-up
+would be required if the signal must also be HIGH then).

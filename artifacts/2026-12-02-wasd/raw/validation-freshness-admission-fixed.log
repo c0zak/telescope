@@ -1,0 +1,21 @@
+COMMAND: ['go', 'test', '-mod=readonly', './internal/acceptance', '-run', 'TestDelayedPrepared|TestCachedTelemetry|TestDelayedRaPreparation', '-count=1', '-v', '-timeout=30s']
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/focus
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/keyup
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/stop
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/ENABLE_AXIS/focus
+--- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute (0.58s)
+    --- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/focus (0.13s)
+    --- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/keyup (0.12s)
+    --- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/stop (0.15s)
+    --- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/ENABLE_AXIS/focus (0.18s)
+=== RUN   TestCachedTelemetryExpiresWhileNextReadIsBlocked
+--- PASS: TestCachedTelemetryExpiresWhileNextReadIsBlocked (1.48s)
+=== RUN   TestDelayedRaPreparationDoesNotMakeDecOrRaRequestStale
+    freshness_admission_test.go:168: RA admitted request=6 owner=9968f47b-2380-468d-8b94-69c8ed621931/ra; independent DEC renewal request=7 owner=9968f47b-2380-468d-8b94-69c8ed621931/dec
+--- PASS: TestDelayedRaPreparationDoesNotMakeDecOrRaRequestStale (0.21s)
+PASS
+ok  	wasd/internal/acceptance	2.277s
+
+EXIT: 0
+WALL_SECONDS: 2.772

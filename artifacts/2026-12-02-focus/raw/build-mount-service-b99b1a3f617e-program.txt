@@ -1,0 +1,22 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x47c7c0
+There are 6 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000400040 0x0000000000400040 0x000150 0x000150 R   0x1000
+  NOTE           0x000f78 0x0000000000400f78 0x0000000000400f78 0x000064 0x000064 R   0x4
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x4b23b1 0x4b23b1 R E 0x1000
+  LOAD           0x4b3000 0x00000000008b3000 0x00000000008b3000 0x533100 0x533100 R   0x1000
+  LOAD           0x9e7000 0x0000000000de7000 0x0000000000de7000 0x069960 0x09aff0 RW  0x1000
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x8
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .note.go.buildid 
+   02     .text .note.gnu.build-id .note.go.buildid 
+   03     .rodata .typelink .itablink .gosymtab .gopclntab 
+   04     .go.buildinfo .go.fipsinfo .noptrdata .data .bss .noptrbss 
+   05     

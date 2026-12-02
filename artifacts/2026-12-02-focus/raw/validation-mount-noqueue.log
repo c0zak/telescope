@@ -1,0 +1,8 @@
+COMMAND: ['go', 'test', '-mod=readonly', './internal/acceptance', '-run', 'TestPendingFocusFinite', '-count=1', '-v', '-timeout=20s']
+=== RUN   TestPendingFocusFiniteRejectsSecondFiniteAndRateWithoutQueue
+--- PASS: TestPendingFocusFiniteRejectsSecondFiniteAndRateWithoutQueue (0.06s)
+PASS
+ok  	mount-service/internal/acceptance	0.064s
+
+EXIT: 0
+WALL_SECONDS: 0.989

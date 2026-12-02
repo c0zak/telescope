@@ -1,0 +1,83 @@
+[
+  {
+    "compile_command": [
+      "g++",
+      "-std=c++11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Ifirmware/EQ3Controller",
+      "firmware/tests/mega_board.cpp",
+      "-o",
+      "firmware/.build/mega-native/mega_board"
+    ],
+    "compile_exit": 0,
+    "run_command": [
+      "firmware/.build/mega-native/mega_board"
+    ],
+    "run_exit": 0,
+    "log": "firmware-native-mega_board.log",
+    "executable_sha256": "7e3d395d6e99ad63801caf89e224ffcff1b08bafb78c6b3980f239ca92ac5460"
+  },
+  {
+    "compile_command": [
+      "g++",
+      "-std=c++11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Ifirmware/EQ3Controller",
+      "firmware/tests/native.cpp",
+      "firmware/EQ3Controller/Motion.cpp",
+      "firmware/EQ3Controller/Focus.cpp",
+      "firmware/EQ3Controller/SerialProtocol.cpp",
+      "-o",
+      "firmware/.build/mega-native/native"
+    ],
+    "compile_exit": 0,
+    "run_command": [
+      "firmware/.build/mega-native/native"
+    ],
+    "run_exit": 0,
+    "log": "firmware-native-native.log",
+    "executable_sha256": "bc54f47a85e3e4896b88254cb7005ad4a0f09367892e017ae9bd669c6c023b85"
+  },
+  {
+    "compile_command": [
+      "g++",
+      "-std=c++11",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Ifirmware/EQ3Controller",
+      "firmware/tests/focus.cpp",
+      "firmware/EQ3Controller/Motion.cpp",
+      "firmware/EQ3Controller/Focus.cpp",
+      "firmware/EQ3Controller/SerialProtocol.cpp",
+      "-o",
+      "firmware/.build/mega-native/focus"
+    ],
+    "compile_exit": 0,
+    "run_command": [
+      "firmware/.build/mega-native/focus"
+    ],
+    "run_exit": 0,
+    "log": "firmware-native-focus.log",
+    "executable_sha256": "0ae0ff7218f8b92cbf230aa768d5fefe7e9b5661d53057eeede144ee4d115ff7"
+  }
+]

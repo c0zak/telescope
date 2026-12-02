@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/home/vmotchenko/.local/venvs/esptool/bin/esptool",
+    "version"
+  ],
+  "exit": 0,
+  "stdout": "esptool v5.7.0\n5.7.0\n",
+  "stderr": ""
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/codex/telescope/.local-tools/arduino/bin/arduino-cli",
+    "--config-file",
+    "/home/codex/telescope/.local-tools/arduino/arduino-cli.yaml",
+    "compile",
+    "--fqbn",
+    "arduino:avr:mega:cpu=atmega2560",
+    "--warnings",
+    "all",
+    "--build-path",
+    "/home/codex/telescope/firmware/.build/mega-pinmap-1.2.1",
+    "/home/codex/telescope/firmware/EQ3Controller"
+  ],
+  "exit": 0
+}

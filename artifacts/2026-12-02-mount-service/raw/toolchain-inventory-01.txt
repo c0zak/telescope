@@ -1,0 +1,5 @@
+go env GOPATH GOMODCACHE GOTOOLCHAIN GOPROXY
+/home/codex/go
+/home/codex/go/pkg/mod
+auto
+https://proxy.golang.org,direct

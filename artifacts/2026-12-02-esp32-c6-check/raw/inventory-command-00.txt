@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "hostname"
+  ],
+  "exit": 0,
+  "stdout": "motchenko-nix\n",
+  "stderr": ""
+}

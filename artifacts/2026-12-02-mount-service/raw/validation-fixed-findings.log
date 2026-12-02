@@ -1,0 +1,10 @@
+COMMAND: ['go', 'test', '-mod=readonly', '-count=1', '-timeout=40s', '-v', './internal/acceptance', '-run', 'Test(ActivePending|SafetyQueue|AllStopSafetyAndLinkEventsClearTrackingIntent/disconnect_immediately_after_start)']
+=== RUN   TestActivePendingOperationsArePinnedAtBoundedCapacity
+--- PASS: TestActivePendingOperationsArePinnedAtBoundedCapacity (0.38s)
+=== RUN   TestSafetyQueueOverflowCoalescesPersistentESTOP
+--- PASS: TestSafetyQueueOverflowCoalescesPersistentESTOP (0.01s)
+PASS
+ok  	mount-service/internal/acceptance	0.398s
+
+EXIT: 0
+WALL_SECONDS: 1.099

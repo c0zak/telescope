@@ -1,0 +1,192 @@
+COMMAND: ['go', 'test', '-tags', 'x11', '-mod=readonly', '-count=1', '-v', '-timeout=120s', './...']
+MODULE: wasd
+ENV: GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOSUMDB=off
+?   	wasd/cmd/wasd	[no test files]
+?   	wasd/cmd/wasd-toolkit-probe	[no test files]
+=== RUN   TestStartupReadOnlyExplicitPreparationAndIndependentAxes
+--- PASS: TestStartupReadOnlyExplicitPreparationAndIndependentAxes (0.26s)
+=== RUN   TestIndependentShiftsAndRateLimits
+--- PASS: TestIndependentShiftsAndRateLimits (0.18s)
+=== RUN   TestLateAcquireAfterKeyUpIsReleasedWithoutRate
+=== RUN   TestLateAcquireAfterKeyUpIsReleasedWithoutRate/keyup
+=== RUN   TestLateAcquireAfterKeyUpIsReleasedWithoutRate/focus-loss
+--- PASS: TestLateAcquireAfterKeyUpIsReleasedWithoutRate (0.16s)
+    --- PASS: TestLateAcquireAfterKeyUpIsReleasedWithoutRate/keyup (0.05s)
+    --- PASS: TestLateAcquireAfterKeyUpIsReleasedWithoutRate/focus-loss (0.10s)
+=== RUN   TestStopHeldRepeatAndFocusCannotReviveMotion
+--- PASS: TestStopHeldRepeatAndFocusCannotReviveMotion (0.38s)
+=== RUN   TestStaleTelemetryClearsManualRenewalAndRequiresNewPermission
+--- PASS: TestStaleTelemetryClearsManualRenewalAndRequiresNewPermission (0.51s)
+=== RUN   TestUnknownLimitsNeverUseFallbackAndEpochNeverReplays
+--- PASS: TestUnknownLimitsNeverUseFallbackAndEpochNeverReplays (0.61s)
+=== RUN   TestDecOnlyAndCloseDoNotCancelServiceTracking
+--- PASS: TestDecOnlyAndCloseDoNotCancelServiceTracking (0.06s)
+=== RUN   TestLatestStateBoundedAndStopBypassesBlockedAcquire
+--- PASS: TestLatestStateBoundedAndStopBypassesBlockedAcquire (0.43s)
+=== RUN   TestQueuedEstopCannotBeDisplacedByTrackingOff
+--- PASS: TestQueuedEstopCannotBeDisplacedByTrackingOff (0.05s)
+=== RUN   TestLateRaAcquireCleanupAfterTrackingOffPreservesDecLease
+--- PASS: TestLateRaAcquireCleanupAfterTrackingOffPreservesDecLease (0.32s)
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount
+    crosslayer_focus_test.go:246: test-only current-source CGO0 Mount SHA256=4a2d70c83924ef340b154b677545637a25c2ea55743040546367803b9bba3891; every launch explicitly --simulate
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/SpaceStopsOnlyMountWhileFocusHeld
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/StopFocusPreservesHeldMountAndTracking
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/FiniteDoneReleasesLeaseAndQEPreemptsOwnedFinite
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/KeyUpBeforeStopReplyNeverQueuesRate
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_focus-loss
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_close
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/FocusLossAndCloseDoNotCancelAnotherOwner
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/PriorityStopFocusBeforeOrdinaryMoveReply
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/PriorityOwnedReleaseBeforeOrdinaryReplyPreservesNewOwner
+--- PASS: TestFocusWASDAgainstCurrentSyntheticMount (12.65s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/SpaceStopsOnlyMountWhileFocusHeld (1.13s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/StopFocusPreservesHeldMountAndTracking (1.22s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/FiniteDoneReleasesLeaseAndQEPreemptsOwnedFinite (1.78s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/KeyUpBeforeStopReplyNeverQueuesRate (1.46s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_focus-loss (1.12s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_close (1.17s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/FocusLossAndCloseDoNotCancelAnotherOwner (1.11s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/PriorityStopFocusBeforeOrdinaryMoveReply (1.51s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/PriorityOwnedReleaseBeforeOrdinaryReplyPreservesNewOwner (1.66s)
+=== RUN   TestLegacyFocusControlsCannotAffectWorkingMountInput
+--- PASS: TestLegacyFocusControlsCannotAffectWorkingMountInput (0.42s)
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/focus
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/keyup
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/stop
+=== RUN   TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/ENABLE_AXIS/focus
+--- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute (0.86s)
+    --- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/focus (0.29s)
+    --- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/keyup (0.12s)
+    --- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/SET_RATE/stop (0.12s)
+    --- PASS: TestDelayedPreparedMotionAndEnableAreRevalidatedBeforeExecute/ENABLE_AXIS/focus (0.32s)
+=== RUN   TestCachedTelemetryExpiresWhileNextReadIsBlocked
+--- PASS: TestCachedTelemetryExpiresWhileNextReadIsBlocked (1.55s)
+=== RUN   TestDelayedRaPreparationDoesNotMakeDecOrRaRequestStale
+    freshness_admission_test.go:168: RA admitted request=6 owner=38caff79-aaf9-448e-b1f6-9b2ab59c156c/ra; independent DEC renewal request=7 owner=38caff79-aaf9-448e-b1f6-9b2ab59c156c/dec
+--- PASS: TestDelayedRaPreparationDoesNotMakeDecOrRaRequestStale (0.13s)
+=== RUN   TestDelayedRenewalSurvivesSpeedChangeOnSameLease
+=== RUN   TestDelayedRenewalSurvivesSpeedChangeOnSameLease/shift
+=== RUN   TestDelayedRenewalSurvivesSpeedChangeOnSameLease/speed
+=== RUN   TestDelayedRenewalSurvivesSpeedChangeOnSameLease/plus
+--- PASS: TestDelayedRenewalSurvivesSpeedChangeOnSameLease (0.85s)
+    --- PASS: TestDelayedRenewalSurvivesSpeedChangeOnSameLease/shift (0.33s)
+    --- PASS: TestDelayedRenewalSurvivesSpeedChangeOnSameLease/speed (0.21s)
+    --- PASS: TestDelayedRenewalSurvivesSpeedChangeOnSameLease/plus (0.31s)
+=== RUN   TestExplicitOperatorButtonsDoNotRequirePadFocus
+--- PASS: TestExplicitOperatorButtonsDoNotRequirePadFocus (0.13s)
+=== RUN   TestEstopFaultBlocksArmWithoutAutomaticFaultClear
+--- PASS: TestEstopFaultBlocksArmWithoutAutomaticFaultClear (0.19s)
+=== RUN   TestPendingExplicitArmStillRevokedByStopGeneration
+--- PASS: TestPendingExplicitArmStillRevokedByStopGeneration (0.16s)
+=== RUN   TestPreferencesCannotRestoreExecutionOrOverrideHardware
+=== RUN   TestPreferencesCannotRestoreExecutionOrOverrideHardware/armed
+=== RUN   TestPreferencesCannotRestoreExecutionOrOverrideHardware/manual_allowed
+=== RUN   TestPreferencesCannotRestoreExecutionOrOverrideHardware/lease_token
+=== RUN   TestPreferencesCannotRestoreExecutionOrOverrideHardware/pressed
+=== RUN   TestPreferencesCannotRestoreExecutionOrOverrideHardware/max_rate_mhz
+=== RUN   TestPreferencesCannotRestoreExecutionOrOverrideHardware/acceleration_mhz_per_s
+=== RUN   TestPreferencesCannotRestoreExecutionOrOverrideHardware/tracking_intent
+--- PASS: TestPreferencesCannotRestoreExecutionOrOverrideHardware (0.00s)
+    --- PASS: TestPreferencesCannotRestoreExecutionOrOverrideHardware/armed (0.00s)
+    --- PASS: TestPreferencesCannotRestoreExecutionOrOverrideHardware/manual_allowed (0.00s)
+    --- PASS: TestPreferencesCannotRestoreExecutionOrOverrideHardware/lease_token (0.00s)
+    --- PASS: TestPreferencesCannotRestoreExecutionOrOverrideHardware/pressed (0.00s)
+    --- PASS: TestPreferencesCannotRestoreExecutionOrOverrideHardware/max_rate_mhz (0.00s)
+    --- PASS: TestPreferencesCannotRestoreExecutionOrOverrideHardware/acceleration_mhz_per_s (0.00s)
+    --- PASS: TestPreferencesCannotRestoreExecutionOrOverrideHardware/tracking_intent (0.00s)
+=== RUN   TestShippedPreferencesExampleLoadsThroughActualConfigParser
+--- PASS: TestShippedPreferencesExampleLoadsThroughActualConfigParser (0.00s)
+=== RUN   TestProductionClientAgainstStandaloneSimulatedMount
+    simulator_test.go:33: SIM daemon executable SHA256=6675b2df346cc78b0d76bbee6b834375b0895051398e920660d2496dccf8f858
+    simulator_test.go:129: Both live axis leases renewed while real Mount telemetry/operation streams were active; no false manual revocation
+    simulator_test.go:157: SIMULATED ONLY: production WASD backend/client -> private Unix gRPC -> standalone Mount daemon -> production serial actor/in-memory byte simulator; normal release and GUI-client close preserved service tracking
+--- PASS: TestProductionClientAgainstStandaloneSimulatedMount (1.76s)
+=== RUN   TestBothStreamsTriggerAuthoritativeReadWithoutWaitingForPoll
+--- PASS: TestBothStreamsTriggerAuthoritativeReadWithoutWaitingForPoll (0.34s)
+=== RUN   TestStreamGapEpochAndErrorRevokeManualWithoutReplay
+=== RUN   TestStreamGapEpochAndErrorRevokeManualWithoutReplay/gap
+=== RUN   TestStreamGapEpochAndErrorRevokeManualWithoutReplay/epoch
+=== RUN   TestStreamGapEpochAndErrorRevokeManualWithoutReplay/error
+--- PASS: TestStreamGapEpochAndErrorRevokeManualWithoutReplay (1.64s)
+    --- PASS: TestStreamGapEpochAndErrorRevokeManualWithoutReplay/gap (0.51s)
+    --- PASS: TestStreamGapEpochAndErrorRevokeManualWithoutReplay/epoch (0.56s)
+    --- PASS: TestStreamGapEpochAndErrorRevokeManualWithoutReplay/error (0.56s)
+=== RUN   TestCoalescedTransientUnsafeStatusStillRevokesActiveManual
+--- PASS: TestCoalescedTransientUnsafeStatusStillRevokesActiveManual (0.59s)
+PASS
+ok  	wasd/internal/acceptance	24.231s
+=== RUN   TestIdentityPersistsAndLiveDispatcherCannotShareIt
+--- PASS: TestIdentityPersistsAndLiveDispatcherCannotShareIt (0.00s)
+=== RUN   TestLeaseOwnerAndSafetyLanes
+--- PASS: TestLeaseOwnerAndSafetyLanes (0.00s)
+=== RUN   TestStreamSafetyTransitionBeforeCoalescing
+=== RUN   TestStreamSafetyTransitionBeforeCoalescing/axis-disable
+=== RUN   TestStreamSafetyTransitionBeforeCoalescing/axis-stale
+=== RUN   TestStreamSafetyTransitionBeforeCoalescing/disarm
+=== RUN   TestStreamSafetyTransitionBeforeCoalescing/session
+=== RUN   TestStreamSafetyTransitionBeforeCoalescing/fault
+=== RUN   TestStreamSafetyTransitionBeforeCoalescing/disconnect
+--- PASS: TestStreamSafetyTransitionBeforeCoalescing (0.00s)
+    --- PASS: TestStreamSafetyTransitionBeforeCoalescing/axis-disable (0.00s)
+    --- PASS: TestStreamSafetyTransitionBeforeCoalescing/axis-stale (0.00s)
+    --- PASS: TestStreamSafetyTransitionBeforeCoalescing/disarm (0.00s)
+    --- PASS: TestStreamSafetyTransitionBeforeCoalescing/session (0.00s)
+    --- PASS: TestStreamSafetyTransitionBeforeCoalescing/fault (0.00s)
+    --- PASS: TestStreamSafetyTransitionBeforeCoalescing/disconnect (0.00s)
+PASS
+ok  	wasd/internal/client	0.006s
+?   	wasd/internal/config	[no test files]
+?   	wasd/internal/control	[no test files]
+=== RUN   TestFocusAvailabilityBoundsAndExplicitConfig
+--- PASS: TestFocusAvailabilityBoundsAndExplicitConfig (0.03s)
+=== RUN   TestQEPhysicalKeysAndLossQuarantine
+--- PASS: TestQEPhysicalKeysAndLossQuarantine (0.01s)
+=== RUN   TestScopedButtonsRetainCommonPadAndIndependentChannels
+--- PASS: TestScopedButtonsRetainCommonPadAndIndependentChannels (0.04s)
+=== RUN   TestFocusConfigChoiceExplicitlySuspendsAndPreservesSpaceSafety
+--- PASS: TestFocusConfigChoiceExplicitlySuspendsAndPreservesSpaceSafety (0.01s)
+=== RUN   TestSpaceInEntryAndButtonStopsWithoutActivationOrDuplicate
+--- PASS: TestSpaceInEntryAndButtonStopsWithoutActivationOrDuplicate (0.01s)
+=== RUN   TestExplicitDialogGuardPrecedesShowAndDoesNotReenable
+--- PASS: TestExplicitDialogGuardPrecedesShowAndDoesNotReenable (0.01s)
+=== RUN   TestUnknownLimitsBlockManualButNeverSafety
+--- PASS: TestUnknownLimitsBlockManualButNeverSafety (0.01s)
+=== RUN   TestPhysicalKeysShiftAndSyntheticReleaseQuarantine
+--- PASS: TestPhysicalKeysShiftAndSyntheticReleaseQuarantine (0.01s)
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/entry-LeftShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/entry-RightShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/button-LeftShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/button-RightShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/check-LeftShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/check-RightShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/slider-LeftShift
+=== RUN   TestModifierReleaseOnOtherControlsDoesNotStickPrecision/slider-RightShift
+--- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision (0.08s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/entry-LeftShift (0.01s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/entry-RightShift (0.01s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/button-LeftShift (0.01s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/button-RightShift (0.01s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/check-LeftShift (0.01s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/check-RightShift (0.01s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/slider-LeftShift (0.01s)
+    --- PASS: TestModifierReleaseOnOtherControlsDoesNotStickPrecision/slider-RightShift (0.01s)
+=== RUN   TestSafetyRowStaysVisibleWhenSettingsScroll
+--- PASS: TestSafetyRowStaysVisibleWhenSettingsScroll (0.01s)
+=== RUN   TestAllowClickRetainsPadFocusUntilReadyAndEntryReleases
+--- PASS: TestAllowClickRetainsPadFocusUntilReadyAndEntryReleases (0.02s)
+=== RUN   TestControllerFaultTakesPriorityOverStaleFocusMessage
+--- PASS: TestControllerFaultTakesPriorityOverStaleFocusMessage (0.01s)
+=== RUN   TestInitialPadBeforeForegroundDoesNotReportRealWindowLoss
+--- PASS: TestInitialPadBeforeForegroundDoesNotReportRealWindowLoss (0.02s)
+=== RUN   TestActualARMButtonWithPadFocusLostDispatchesExactlyOnce
+--- PASS: TestActualARMButtonWithPadFocusLostDispatchesExactlyOnce (0.02s)
+=== RUN   TestOptionalScreenshot
+    window_test.go:496: optional screenshot destination not set
+--- SKIP: TestOptionalScreenshot (0.00s)
+PASS
+ok  	wasd/internal/ui	0.293s
+
+EXIT: 0
+WALL_SECONDS: 24.78

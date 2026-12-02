@@ -27,7 +27,7 @@ Camera Service и разделение видеопотоков уже реал�
 
 Перед началом работы изучить:
 
-- PROTOCOL.md — фактический контракт реализованной прошивки.
+- [firmware/docs/PROTOCOL.md](firmware/docs/PROTOCOL.md) — фактический контракт реализованной прошивки.
 - Исходный код EQ3Controller.
 - EQ3_drive_test_protocol_v1.5.md, если присутствует в репозитории.
 - Существующие Go-сервисы и структуру проекта.
@@ -95,13 +95,15 @@ PROTOCOL.md и фактическая реализация прошивки яв
 - Журналирование: структурированные логи.
 - Запуск демона: systemd.
 
-По умолчанию API должен быть доступен только локальным приложениям через localhost либо Unix socket.
+В согласованной реализации API доступен только локальным приложениям через приватный Unix domain socket. TCP/localhost listener и удалённый сетевой доступ не реализуются.
 
 Не реализовывать удалённый сетевой доступ, распределённую архитектуру, облачные компоненты, аутентификацию удалённых пользователей и поддержку одноплатных компьютеров.
 
 Не использовать внешние базы данных, брокеры сообщений, Docker, Redis и аналогичную инфраструктуру без необходимости.
 
 Сборка и автоматические тесты не должны требовать подключения физической Arduino.
+
+Демон исполняется на jumper (Ubuntu24.04 amd64). Локально собираются pure-Go CGO_ENABLED=0 binaries демона и mountctl; Go/protoc/генераторы/компиляторы и новые runtime-пакеты на jumper для запуска не требуются. Генераторы устанавливаются только на машине разработки. Unit-файл systemd предоставляется как артефакт; это не утверждение об установке/enable сервиса на target.
 
 ## 5. Конфигурация монтировки
 
@@ -153,7 +155,7 @@ PROTOCOL.md и фактическая реализация прошивки яв
 - Направление: положительное.
 - Продолжительность звёздных суток: 86164.0905 секунды.
 
-Частота и направление ведения должны быть конфигурируемыми.
+Частота и направление ведения должны быть конфигурируемыми. Runtime-изменение tracking rate предоставляется типизированной операцией API без автоматического ARM/записи файла. При активном tracking без manual lease она применяет guarded RATE, при manual pause меняет только target нормального восстановления.
 
 ## 6. Serial Transport
 
@@ -196,6 +198,13 @@ USB VID/PID текущей Arduino Uno: 2341:0043.
 - Не прошивать Arduino из Mount Service.
 
 При сомнительной идентификации устройства прекращать взаимодействие и сообщать ошибку.
+
+### Неизвестная граница Serial parser
+
+Различать полный известный запрос с потерянным ответом, partial write и неизвестную границу входного parser MCU. Если граница UNKNOWN, остановить **весь TX**, включая PING/STOP/ESTOP; не дописывать LF и не пытаться "дозавершить" неизвестную строку. Сообщить UNCERTAIN и полагаться на watchdog контроллера, не заявляя подтверждённую физическую остановку.
+
+Восстановление допускается только после гарантированного reset parser MCU (контролируемый reset/DTR), новой Serial session, HELLO/INFO identity и STATUS-readback. Не восстанавливать ARM, tracking intent, скорости или опасные настройки автоматически. Диагностические/аварийные запросы допустимы только при известных границах parser/transport и соблюдении admission window. Повторять MOVE/MOVE_TO/PULSE с новым Serial ID ради неизвестного результата запрещено.
+
 
 ## 7. Serial-протокол
 
@@ -442,11 +451,14 @@ Heartbeat должен обслуживаться независимо от кл
 
 Отмена RPC не означает отмену уже принятой Arduino операции.
 
+Client RPC timeout/cancellation сам по себе не переводит отслеживаемую сервером операцию в UNCERTAIN. Операция может продолжаться и иметь известный текущий статус; клиент читает её по тому же operation ID либо повторяет тот же idempotency key. Это отличается от Serial timeout/partial I/O, где результат действительно может стать неопределённым. Контекст клиентского RPC не является lifetime принятой MCU-операции.
+
+
 Физическое движение отменяется соответствующей командой STOP либо иной документированной операцией.
 
 ## 12. Публичный gRPC API
 
-Разработать компактную версионируемую спецификацию Protocol Buffers.
+Разработать компактную версионируемую спецификацию Protocol Buffers. Реализованный surface:[mount.proto](apps/mount-service/api/mount/v1/mount.proto); согласованная логическая семантика:[API.md](apps/mount-service/docs/API.md), [решения](artifacts/2026-12-02-mount-service/decisions.md).
 
 Публичный API должен быть пригоден для реализации клиентов на Go и будущего INDI-драйвера.
 
@@ -493,6 +505,11 @@ Heartbeat должен обслуживаться независимо от кл
 
 StartTracking должен явно устанавливать сконфигурированную базовую скорость RA.
 
+StartTracking требует валидную MCU session, отсутствие fault, уже выполненный явный ARM, отсутствие finite RA и активной manual lease на RA. Разрешено автоматически ENABLE RA, дождаться settle interval, затем отправить RATE со сконфигурированной частотой. Автоматический ARM запрещён. DEC для guide готовится отдельно; неподготовленная DEC возвращает NOT_READY. Подтверждение target rate/принятия команды не объявлять достижением этой скорости с учётом acceleration.
+
+StopTracking выполняет STOP только RA, отменяет её correction и tracking intent, сохраняет RA ENABLE и не затрагивает DEC/будущие каналы. Tracking intent хранится отдельно от фактической текущей частоты RA и не восстанавливается после StopTracking, **StopAxis(RA)**, StopMount, StopAll, ESTOP, DISARM, link loss, MCU reset, service restart или UNCERTAIN. StopAxis(DEC) сам по себе не очищает RA tracking intent.
+
+
 PulseGuide должен поддерживать знаковую коррекцию частоты и длительность в миллисекундах.
 
 По возможности также предусмотреть удобное представление коррекции через угловую скорость или коэффициент звёздного ведения. Пересчёт выполнять централизованно, с контролем диапазонов.
@@ -500,6 +517,15 @@ PulseGuide должен поддерживать знаковую коррекц
 Названия RPC являются предлагаемыми.
 
 Допускается упрощение API при сохранении необходимой семантики.
+
+### Согласованный envelope всех mutations
+
+Каждая изменяющая операция, включая безопасность, конфигурацию и ручную lease, требует стабильный client instance ID, client_request_id и expected_service_instance UUID. Read-only API сообщает текущий UUID сервиса. После restart UUID меняется; mutation со старым expected UUID отклоняется до исполнения. Автоматически повторять неизвестную старую mutation как новую после restart нельзя.
+
+В пределах service epoch одинаковые client ID/request ID/body возвращают **тот же operation ID и его текущее состояние**, а не первоначальный снимок ответа; новый Serial request ID не создаётся. Изменённое содержимое с тем же ключом — conflict. Client request IDs монотонны; устаревший retired ID после вытеснения cache — STALE, не новый запуск. Cache ограничен, active operations pinned; client ledger/high-watermark уже зарегистрированных клиентов сохраняется до конца service epoch. Новый client может регистрироваться неявно в пределах bounded capacity; переполнение не позволяет забыть старый ledger и повторно зарегистрировать тот же ID "с нуля". База данных не используется, exactly-once между restart не заявляется.
+
+Предлагаемые логические имена операций не обязывают создавать отдельный RPC на каждое действие. Допустим компактный типизированный Execute с protobuf enum и отдельными query/operation/subscription RPC при сохранении всей этой семантики. Произвольный raw Serial passthrough запрещён.
+
 
 ### Асинхронные операции
 
@@ -551,7 +577,9 @@ MOVE, MOVE_TO и PULSE должны возвращать идентификат�
 
 Не возобновлять ведение после аварийной остановки или потери связи с Arduino.
 
-Штатное завершение ручного движения и возвращение к ранее активному ведению должно иметь явно определённую семантику.
+Manual lease имеет token/generation. Key-up, Release, истечение lease и соответствующий STOP инвалидируют generation **до Serial dispatch**; старые queued keypress/SetRate не могут исполниться после этого. Проверки только на входе RPC недостаточно: валидность проверяется непосредственно перед отправкой. Это относится также к queued restore tracking и повторным RPC.
+
+При нормальном Release/expiry сначала остановить ручное движение, затем восстановить ранее активный RA tracking intent только при здоровой сессии и если intent не был отменён перечисленными Stop/safety/link событиями. DEC возвращается в idle. Это разрешённое возвращение к незатронутому intent после ручного управления, а не авто-recovery после fault/reconnect. Закрытие обычного клиента не гасит tracking, heartbeat остаётся обязанностью демона.
 
 Не реализовывать сложную систему пользователей, ролей и распределённых блокировок.
 
@@ -741,6 +769,11 @@ CAPS сообщает:
 
 Не считать настройки из локального файла фактически применёнными к контроллеру до подтверждения.
 
+Для каждого значения различать DESIRED, CONFIRMED и UNKNOWN с provenance/current SessionEpoch. После новой MCU session ранее подтверждённые значения теряют актуальность; данные не заполняются желаемыми значениями файла под видом readback. Доступные поля подтверждаются фактическими CONFIG GET/STATUS.
+
+Полные low/high программных limits прошивка не возвращает: CONFIRMED bounds могут происходить только из успешно подтверждённого SET в этой же SessionEpoch; один STATUS flag limits=1 не подтверждает числа. Под успешным SET понимается полный требуемый protocol response, не одиночный ACK там, где далее ожидается DONE. После reset/reconnect прежние bounds UNKNOWN, пока они не подтверждены новым разрешённым SET. Опасные настройки не применяются автоматически без явной операторской авторизации.
+
+
 Не повышать автоматически ограничения скорости сверх испытанных значений.
 
 Применение настроек, требующих disarmed, выполнять только в соответствующем состоянии и с явным подтверждением оператора там, где это необходимо для безопасности.
@@ -868,6 +901,14 @@ Watchdog Arduino остаётся дополнительным механизм�
 25. Медленный подписчик телеметрии.
 26. Неподдерживаемые каналы.
 27. Корректное завершение сервиса.
+28. Одинаковая mutation: тот же operation ID, текущее состояние, без нового Serial ID; changed body conflict; retired ID STALE.
+29. Stale expected_service_instance после restart отвергается до исполнения, client ledger не сбрасывается при cache eviction.
+30. Key-up/Release/expiry инвалидируют queued manual commands и queued restore до Serial dispatch.
+31. Нормальный manual release/expiry восстанавливает только неотменённый healthy RA intent; StopAxis(RA) его очищает, StopAxis(DEC) — нет.
+32. StartTracking не ARM-ит, допускает ENABLE RA/settle, различает accepted target и достигнутую rate; StopTracking не останавливает DEC.
+33. Client RPC timeout не создаёт UNCERTAIN у отслеживаемой операции; partial/unknown Serial boundary останавливает весь TX без LF/PING до MCU-parser reset.
+34. DESIRED/CONFIRMED/UNKNOWN, SessionEpoch и отсутствующий readback bounds не подменяются локальным конфигом.
+
 
 Проверять конкурентный доступ к состоянию и отсутствие гонок данных.
 
@@ -886,6 +927,8 @@ Watchdog Arduino остаётся дополнительным механизм�
 Не подключаться автоматически к физической Arduino и не запускать реальные движения без разрешения оператора.
 
 Для первого физического теста предусмотреть только безопасное подключение, проверку INFO/CAPS/STATUS, а затем короткие перемещения по явным командам оператора.
+
+Текущее распоряжение оператора: на ночь Arduino/камера отключаются, продолжать только реализацию и SYNTHETIC local tests. Никаких новых hardware/SSH/deploy/Serial/reset действий сейчас. Утренний stationary этап — только после возвращения и явного подтверждения оператора; координатор распределяет разрешённое исполнение; время суток/расписание не являются разрешением. Подготовить bounded HELLO→INFO→CAPS/STATUS план без ARM/motion; дальнейшие движения требуют отдельной координации с присутствующим оператором. Software-задача не приостановлена.
 
 ## 22. Результат работы
 
@@ -928,3 +971,21 @@ Watchdog Arduino остаётся дополнительным механизм�
 Не заниматься преждевременной оптимизацией и поддержкой гипотетических аппаратных платформ.
 
 Основная задача — получить надёжный работающий сервис управления уже существующей монтировкой, поверх которого можно сразу реализовать WASD и приступить к оптическим измерениям.
+
+## Уточнение текущего этапа FOCUS1.1
+
+Исходный release поддерживал только RA/DEC. Последующая отдельно утверждённая [WASD_FOCUS.md](WASD_FOCUS.md) добавляет Axis.FOCUS=3 и CLEAR_FOCUS_REFERENCE=24 без перенумерации старых protobuf IDs. Новое ПО поддерживает profiles firmware1.0.0/focus0 и1.1.0/focus1 при protocol1; старые выпущенные binaries с новой firmware не поддерживаются. FOCUS lease/finite/stops/reference/units: [actual API mapping](artifacts/2026-12-02-focus/API.md), [канон](artifacts/2026-12-02-focus/decisions.md). Предыдущие hardware результаты не подтверждают FOCUS. Сейчас периферия отключена, только SYNTHETIC, никаких target/Serial/flash действий до нового явного GO.
+
+
+## Последующий Mega2560Rev3 port — текущий target
+
+Последующий утверждённый Mega release: Mount/mountctl1.2.0 распознают только exact profiles1.0.0/UNO/focus0,1.1.0/UNO/focus1,1.2.0/MEGA2560/focus1 при protocol1. BOOT/HELLO без board field; exactINFO/board доPING, CAPSдоReady. Default synthetic simulator теперь Mega1.2; API/FOCUS/RADEC semantics не меняются. WASD0.2.1 — metadata only. [Actual mapping](artifacts/2026-12-02-mega/API.md), [канон](artifacts/2026-12-02-mega/decisions.md). Mega device path неизвестен; target/Serial/upload/hardware не разрешены.
+
+Текущий Mega local preparation result: [tests/build/resource/review PASS](artifacts/2026-12-02-mega/README.md), только SYNTHETIC/NOT uploaded. Firmware source/ELF и host binaries готовы локально; hardware/wiring/Mega USB identity ещё не проверялись.
+
+
+## Новая authoritative pinmap1.2.1 — текущий electrical profile
+
+Пользователь заменил labels: RA STEP/DIR/EN=D22/D23/D24(PA0/1/2), DEC=D25/D26/D27(PA3/4/5), FOCUS IN1..4=D37/D36/D35/D34(PC0/1/2/3). Independent D42/PL7 — logical HIGH после early latch-before-DDR, без API/питания/ENABLE и без runtime ARM/ESTOP/fault switching; reset/bootloader HIGH не гарантирован. D28 свободен. D13 не motor output, D0/D1 остаются UART; D5/D6 и Arduino A0–A5 свободны. Это не выполненное переподключение.
+
+Firmware/Mount/mountctl1.2.1, WASD0.2.2. Новый host принимает Uno1.0/1.1 и Mega1.2.1; старый never-uploaded Mega1.2.0 с прежними pins rejected до PING. [Канон](artifacts/2026-12-02-mega-pinmap/decisions.md), [wiring](artifacts/2026-12-02-mega-pinmap/wiring.md). Все текущие действия LOCAL/SYNTHETIC; no SSH/device/reset/upload/hardware до отдельного нового GO. Старые Mega/FOCUS artifacts/raw immutable.

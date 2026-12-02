@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "getfacl",
+    "-p",
+    "/dev/ttyACM0"
+  ],
+  "exit": 0,
+  "stdout": "# file: /dev/ttyACM0\n# owner: root\n# group: dialout\nuser::rw-\ngroup::rw-\nother::---\n\n",
+  "stderr": ""
+}

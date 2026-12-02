@@ -1,0 +1,129 @@
+syntax = "proto3";
+package mount.v1;
+option go_package = "mount-service/gen/mount/v1;mountv1";
+
+// Every mutating action, including PULSE and lease renewal, uses this one
+// idempotency boundary. The service UUID changes on restart. A stable client UUID
+// and strictly increasing request ID are independent of gRPC connections.
+service Mount {
+  rpc GetInfo(Empty) returns (InfoResponse);
+  rpc GetCapabilities(Empty) returns (InfoResponse);
+  rpc GetStatus(Empty) returns (StatusResponse);
+  rpc GetAxisStatus(AxisRequest) returns (AxisState);
+  rpc GetConfiguration(Empty) returns (Configuration);
+  rpc Execute(Mutation) returns (Operation);
+  rpc GetOperation(OperationRequest) returns (Operation);
+  rpc WaitOperation(OperationRequest) returns (Operation);
+  rpc SubscribeTelemetry(SubscribeRequest) returns (stream Event);
+  rpc SubscribeEvents(SubscribeRequest) returns (stream Event);
+}
+message Empty {}
+enum Axis { AXIS_UNSPECIFIED = 0; RA = 1; DEC = 2; FOCUS = 3; }
+enum Scope { SCOPE_UNSPECIFIED = 0; AXIS = 1; MOUNT = 2; ALL = 3; }
+enum Action {
+  ACTION_UNSPECIFIED = 0;
+  ARM = 1; DISARM = 2; ENABLE_AXIS = 3; DISABLE_AXIS = 4;
+  SET_RATE = 5; MOVE_RELATIVE = 6; MOVE_TO = 7; PULSE_GUIDE = 8;
+  STOP_AXIS = 9; STOP_MOUNT = 10; STOP_ALL = 11; EMERGENCY_STOP = 12;
+  SET_POSITION = 13; CLEAR_FAULT = 14; SET_AXIS_CONFIGURATION = 15;
+  SET_HEARTBEAT = 16; SET_TELEMETRY = 17;
+  START_TRACKING = 18; STOP_TRACKING = 19;
+  ACQUIRE_LEASE = 20; RENEW_LEASE = 21; RELEASE_LEASE = 22;
+  SET_TRACKING_RATE = 23;
+ CLEAR_FOCUS_REFERENCE = 24;
+}
+enum OperationState { OPERATION_UNSPECIFIED = 0; PENDING = 1; RUNNING = 2; COMPLETED = 3; CANCELLED = 4; FAILED = 5; UNKNOWN = 6; }
+enum Source { SOURCE_UNSPECIFIED = 0; DESIRED = 1; CONFIRMED = 2; SOURCE_UNKNOWN = 3; }
+message Mutation {
+  string expected_service_instance_id = 1;
+  string client_instance_id = 2;
+  uint64 client_request_id = 3;
+  Action action = 4;
+  Axis axis = 5;
+  sint64 rate_mhz = 6;
+  sint64 delta_steps = 7;
+  sint64 position_steps = 8;
+  uint32 duration_ms = 9;
+  AxisConfiguration axis_configuration = 10;
+  uint32 value = 11;
+  string lease_token = 12;
+  uint64 lease_generation = 13;
+  uint32 lease_ttl_ms = 14;
+  // Explicit operator intent for safety/config changes. This is not remote auth;
+  // access control is the private local Unix socket.
+  bool operator_authorized = 15;
+}
+message AxisConfiguration {
+  bool set_max_rate = 1; uint32 max_rate_mhz = 2;
+  bool set_acceleration = 3; uint32 acceleration_mhz_per_s = 4;
+  bool set_limits = 5; bool limits_enabled = 6;
+  sint64 low_steps = 7; sint64 high_steps = 8;
+ bool set_focus_hold_mode = 9; string focus_hold_mode = 10;
+ bool set_focus_off_delay = 11; uint32 focus_off_delay_ms = 12;
+ bool set_focus_settle = 13; uint32 focus_settle_ms = 14;
+ bool set_focus_max_finite = 15; uint32 focus_max_finite_steps = 16;
+}
+message Lease {
+  Axis axis = 1; string owner_client_instance_id = 2; string token = 3;
+  uint64 generation = 4; int64 expires_at_unix_nano = 5;
+}
+message Operation {
+  string service_instance_id = 1; string id = 2; string client_instance_id = 3;
+  uint64 client_request_id = 4; Action action = 5; Axis axis = 6;
+  OperationState state = 7; string error_code = 8; string message = 9;
+  uint32 wire_session = 10; uint32 wire_request = 11;
+  int64 created_at_unix_nano = 12; int64 updated_at_unix_nano = 13;
+  Lease lease = 14;
+}
+message OperationRequest { string service_instance_id = 1; string operation_id = 2; }
+message AxisRequest { Axis axis = 1; }
+message InfoResponse {
+  string service_instance_id = 1; string firmware = 2; uint32 protocol = 3;
+  string board = 4; repeated Axis axes = 5; map<string,bool> capabilities = 6;
+  bool simulated = 7;
+}
+message AxisState {
+  Axis axis = 1; bool enabled = 2; string mode = 3; sint64 position_steps = 4;
+  sint64 base_mhz = 5; sint64 correction_mhz = 6; sint64 rate_mhz = 7;
+  sint64 target_steps = 8; uint64 remaining_steps = 9; uint32 pulse_remaining_ms = 10;
+  uint32 max_rate_mhz = 11; uint32 acceleration_mhz_per_s = 12;
+  bool limits_enabled = 13; int64 received_at_unix_nano = 14; bool stale = 15;
+  string active_operation_id = 16;
+ bool energized = 17; uint32 phase = 18; bool position_referenced = 19;
+ bool ready = 20; string hold_mode = 21; uint32 auto_off_delay_ms = 22;
+ uint32 settle_ms = 23; uint32 max_finite_steps = 24;
+}
+message TrackingState {
+  bool intent = 1; bool paused_by_manual = 2; bool target_rate_accepted = 3;
+  bool target_rate_reached = 4; sint64 configured_rate_mhz = 5;
+}
+message StatusResponse {
+  string service_instance_id = 1; string link_state = 2; uint32 session = 3;
+  bool armed = 4; bool linked = 5; string fault = 6; uint32 outputs = 7;
+  int64 last_heartbeat_unix_nano = 8; int64 received_at_unix_nano = 9;
+  bool stale = 10; repeated AxisState axes = 11; TrackingState tracking = 12;
+  repeated Lease leases = 13; string last_error = 14; uint64 event_sequence = 15;
+  bool simulated = 16;
+}
+message ObservedInteger { sint64 value = 1; Source source = 2; uint32 session = 3; int64 confirmed_at_unix_nano = 4; }
+message AxisConfigurationView {
+  Axis axis = 1; AxisConfiguration desired = 2;
+  ObservedInteger max_rate_mhz = 3; ObservedInteger acceleration_mhz_per_s = 4;
+  bool limits_enabled = 5; bool bounds_known = 6;
+  ObservedInteger low_steps = 7; ObservedInteger high_steps = 8;
+  double steps_per_degree = 9; bool preliminary_gearing = 10;
+ string focus_hold_mode = 11; Source focus_config_source = 12;
+ ObservedInteger focus_off_delay_ms = 13; ObservedInteger focus_settle_ms = 14;
+ ObservedInteger focus_max_finite_steps = 15;
+}
+message Configuration {
+  string service_instance_id = 1; repeated AxisConfigurationView axes = 2;
+  ObservedInteger heartbeat_ms = 3; ObservedInteger telemetry_ms = 4;
+  uint32 desired_heartbeat_ms = 5; uint32 heartbeat_interval_ms = 6;
+  uint32 request_timeout_ms = 7; sint64 tracking_rate_mhz = 8;
+  double guide_factor = 9;
+}
+message SubscribeRequest { uint64 after_sequence = 1; }
+// Events are bounded/latest delivery. A sequence gap asks the client to resync
+// GetStatus/GetOperation; it must never be treated as proof of completion.
+message Event { uint64 sequence = 1; string service_instance_id = 2; string kind = 3; StatusResponse status = 4; Operation operation = 5; string message = 6; }

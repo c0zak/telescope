@@ -1,0 +1,4 @@
+STDOUT:
+mount-service 1.2.0
+
+STDERR:

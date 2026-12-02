@@ -1,0 +1,18 @@
+{
+  "socket": "/run/user/1000/mount-service/sim-mount.sock",
+  "identity_file": "/home/REPLACE_ME/.cache/eq3-wasd/identity.json",
+  "invert_ra": false,
+  "invert_dec": false,
+  "rate_ra_mhz": 100000,
+  "rate_dec_mhz": 50000,
+  "precision_factor": 0.2,
+  "speed_step": 1.25,
+  "rpc_deadline_ms": 1500,
+  "poll_interval_ms": 200,
+  "stale_after_ms": 3000,
+  "lease_ttl_ms": 2000,
+  "renew_every_ms": 400,
+  "rate_focus_mhz": 100000,
+  "precision_focus_rate_mhz": 20000,
+  "invert_focus": false
+}

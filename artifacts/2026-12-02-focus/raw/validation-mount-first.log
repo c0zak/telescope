@@ -1,0 +1,10 @@
+COMMAND: ['go', 'test', '-mod=readonly', './internal/acceptance', '-run', 'Focus', '-count=1', '-v', '-timeout=90s']
+ENV: GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off
+# mount-service/internal/acceptance_test [mount-service/internal/acceptance.test]
+internal/acceptance/compatibility_focus_test.go:22:14: undefined: pb.File_mount_v1_mount_proto
+internal/acceptance/compatibility_focus_test.go:51:13: undefined: pb.File_mount_v1_mount_proto
+FAIL	mount-service/internal/acceptance [build failed]
+FAIL
+
+EXIT: 1
+WALL_SECONDS: 0.37

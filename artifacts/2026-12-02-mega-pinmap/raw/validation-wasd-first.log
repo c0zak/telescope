@@ -1,0 +1,28 @@
+COMMAND: ['go', 'test', '-mod=readonly', './internal/acceptance', '-run', 'TestFocusWASDAgainstCurrentSyntheticMount', '-count=1', '-v', '-timeout=90s']
+ENV: GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOSUMDB=off; child current-source build CGO_ENABLED=0
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount
+    crosslayer_focus_test.go:246: test-only current-source CGO0 Mount SHA256=3504ff2bd04be83d2aa03eefecbac13d262845684c765f024414dd44b0732993; every launch explicitly --simulate
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/SpaceStopsOnlyMountWhileFocusHeld
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/StopFocusPreservesHeldMountAndTracking
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/FiniteDoneReleasesLeaseAndQEPreemptsOwnedFinite
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/KeyUpBeforeStopReplyNeverQueuesRate
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_focus-loss
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_close
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/FocusLossAndCloseDoNotCancelAnotherOwner
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/PriorityStopFocusBeforeOrdinaryMoveReply
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/PriorityOwnedReleaseBeforeOrdinaryReplyPreservesNewOwner
+--- PASS: TestFocusWASDAgainstCurrentSyntheticMount (11.72s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/SpaceStopsOnlyMountWhileFocusHeld (1.13s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/StopFocusPreservesHeldMountAndTracking (1.27s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/FiniteDoneReleasesLeaseAndQEPreemptsOwnedFinite (1.78s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/KeyUpBeforeStopReplyNeverQueuesRate (1.26s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_focus-loss (1.13s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_close (1.13s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/FocusLossAndCloseDoNotCancelAnotherOwner (1.10s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/PriorityStopFocusBeforeOrdinaryMoveReply (1.21s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/PriorityOwnedReleaseBeforeOrdinaryReplyPreservesNewOwner (1.21s)
+PASS
+ok  	wasd/internal/acceptance	11.726s
+
+EXIT: 0
+WALL_SECONDS: 12.243

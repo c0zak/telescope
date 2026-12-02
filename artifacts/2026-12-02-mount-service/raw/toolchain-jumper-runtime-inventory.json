@@ -1,0 +1,138 @@
+{
+  "timestamp": "2026-12-02T00:53:40.697989+03:00",
+  "actions": [
+    {
+      "argv": [
+        "hostname"
+      ],
+      "exit": 0,
+      "stdout": "motchenko-nix\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "id"
+      ],
+      "exit": 0,
+      "stdout": "uid=1000(vmotchenko) gid=1000(vmotchenko) groups=1000(vmotchenko),4(adm),20(dialout),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),984(docker)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uname",
+        "-m"
+      ],
+      "exit": 0,
+      "stdout": "x86_64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "getconf",
+        "GNU_LIBC_VERSION"
+      ],
+      "exit": 0,
+      "stdout": "glibc 2.39\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "systemd 255 (255.4-1ubuntu8.19)\n+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "--user",
+        "is-system-running"
+      ],
+      "exit": 0,
+      "stdout": "running\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "systemctl",
+        "--user",
+        "list-unit-files",
+        "--no-pager",
+        "*eq3*",
+        "*mount-service*"
+      ],
+      "exit": 1,
+      "stdout": "UNIT FILE STATE PRESET\n\n0 unit files listed.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "udevadm",
+        "info",
+        "--query=property",
+        "--name=/dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_557353232353515050C1-if00"
+      ],
+      "exit": 0,
+      "stdout": "DEVPATH=/devices/pci0000:00/0000:00:14.0/usb3/3-5/3-5.1/3-5.1.1/3-5.1.1.3/3-5.1.1.3:1.0/tty/ttyACM0\nDEVNAME=/dev/ttyACM0\nMAJOR=166\nMINOR=0\nSUBSYSTEM=tty\nUSEC_INITIALIZED=1727610796447\nID_BUS=usb\nID_MODEL=0043\nID_MODEL_ENC=0043\nID_MODEL_ID=0043\nID_SERIAL=Arduino__www.arduino.cc__0043_557353232353515050C1\nID_SERIAL_SHORT=557353232353515050C1\nID_VENDOR=Arduino__www.arduino.cc_\nID_VENDOR_ENC=Arduino\\x20\\x28www.arduino.cc\\x29\nID_VENDOR_ID=2341\nID_REVISION=0001\nID_TYPE=generic\nID_USB_MODEL=0043\nID_USB_MODEL_ENC=0043\nID_USB_MODEL_ID=0043\nID_USB_SERIAL=Arduino__www.arduino.cc__0043_557353232353515050C1\nID_USB_SERIAL_SHORT=557353232353515050C1\nID_USB_VENDOR=Arduino__www.arduino.cc_\nID_USB_VENDOR_ENC=Arduino\\x20\\x28www.arduino.cc\\x29\nID_USB_VENDOR_ID=2341\nID_USB_REVISION=0001\nID_USB_TYPE=generic\nID_USB_INTERFACES=:020201:0a0000:\nID_USB_INTERFACE_NUM=00\nID_USB_DRIVER=cdc_acm\nID_USB_CLASS_FROM_DATABASE=Communications\nID_VENDOR_FROM_DATABASE=Arduino SA\nID_MODEL_FROM_DATABASE=Uno R3 (CDC ACM)\nID_PATH_WITH_USB_REVISION=pci-0000:00:14.0-usbv2-0:5.1.1.3:1.0\nID_PATH=pci-0000:00:14.0-usb-0:5.1.1.3:1.0\nID_PATH_TAG=pci-0000_00_14_0-usb-0_5_1_1_3_1_0\nID_MM_CANDIDATE=1\nDEVLINKS=/dev/serial/by-path/pci-0000:00:14.0-usbv2-0:5.1.1.3:1.0 /dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_557353232353515050C1-if00 /dev/serial/by-path/pci-0000:00:14.0-usb-0:5.1.1.3:1.0\nTAGS=:systemd:\nCURRENT_TAGS=:systemd:\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "fuser",
+        "-v",
+        "/dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_557353232353515050C1-if00"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lsof",
+        "-t",
+        "--",
+        "/dev/serial/by-id/usb-Arduino__www.arduino.cc__0043_557353232353515050C1-if00"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "find",
+        "/run/user/1000",
+        "-maxdepth",
+        "2",
+        "-type",
+        "s",
+        "-iname",
+        "*mount*",
+        "-print"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "existing_service_processes": [],
+  "/run/user/1000": {
+    "mode": "0o700",
+    "uid": 1000,
+    "gid": 1000,
+    "is_socket": false
+  },
+  "/run/user/1000/bus": {
+    "mode": "0o666",
+    "uid": 1000,
+    "gid": 1000,
+    "is_socket": true
+  },
+  "/run/user/1000/eq3-mount": {
+    "exists": false
+  },
+  "/run/user/1000/mount-service": {
+    "exists": false
+  }
+}

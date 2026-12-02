@@ -1,0 +1,18 @@
+ldd /tmp/eq3-wasd-focus-fix-6m_kos4i/wasd
+EXIT=0
+STDOUT:
+	linux-vdso.so.1 (0x0000788f502ce000)
+	libGL.so.1 => /lib/x86_64-linux-gnu/libGL.so.1 (0x0000788f5021e000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000788f50135000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000788f4fe00000)
+	libGLdispatch.so.0 => /lib/x86_64-linux-gnu/libGLdispatch.so.0 (0x0000788f5007d000)
+	libGLX.so.0 => /lib/x86_64-linux-gnu/libGLX.so.0 (0x0000788f5004a000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000788f502d0000)
+	libX11.so.6 => /lib/x86_64-linux-gnu/libX11.so.6 (0x0000788f4fcc2000)
+	libxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x0000788f5001f000)
+	libXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x0000788f50019000)
+	libXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x0000788f4fcba000)
+	libbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x0000788f4fca4000)
+	libmd.so.0 => /lib/x86_64-linux-gnu/libmd.so.0 (0x0000788f4fc95000)
+
+STDERR:

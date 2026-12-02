@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "fuser",
+    "-v",
+    "/dev/ttyACM0"
+  ],
+  "exit": 1,
+  "stdout": "",
+  "stderr": ""
+}

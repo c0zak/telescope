@@ -1,0 +1,6 @@
+{
+  "inventory_sha256": "ca6b850137901c8f052ec2822272bb0b019ce09fd36d11fdc2164d4e6b1aa0f3",
+  "serial_opened": false,
+  "port": "/dev/serial/by-id/usb-FTDI_USB__-__Serial-if00-port0",
+  "state": "inventory-only, pending wiring/reset clarification"
+}

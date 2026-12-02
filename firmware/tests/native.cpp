@@ -127,9 +127,9 @@ void motionTests() {
 }
 void protocolTests() {
   Motion m; SerialProtocol p(m); auto banner=drain(p);
-  assert(banner=="EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.0.0\n");
-  assert(send(p,"55 1 HELLO 1")=="ACK 55 1\nDONE 55 1 HELLO proto=1 fw=1.0.0\n");
-  assert(send(p,"55 2 INFO").find("INFO proto=1 fw=1.0.0 board=UNO")!=std::string::npos);
+  assert(banner=="EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.1\n");
+  assert(send(p,"55 1 HELLO 1")=="ACK 55 1\nDONE 55 1 HELLO proto=1 fw=1.2.1\n");
+  assert(send(p,"55 2 INFO").find("INFO proto=1 fw=1.2.1 board=MEGA2560")!=std::string::npos);
   assert(send(p,"55 3 STATUS RA").find("pos=0 base=0 corr=0 rate=0")!=std::string::npos);
   assert(send(p,"55 4 ARM").find("DONE")!=std::string::npos);
   send(p,"55 5 ENABLE RA");
@@ -267,7 +267,7 @@ void protocolBoundaryTests() {
   assert(line.find("pos=-9223372036854775808")!=std::string::npos);
   assert(line.size()<=TxBytes && m.fault()==Error::None);
   assert(send(p,"4294967295 4 ZERO RA 9223372036854775807").find("DONE")!=std::string::npos);
-  assert(send(p,"4294967295 5 MOVE FOCUS 1 1").find("UNSUPPORTED")!=std::string::npos);
+  assert(send(p,"4294967295 5 MOVE HEATER 1 1").find("UNSUPPORTED")!=std::string::npos);
   assert(send(p,"4294967295 6 CONFIG SET HEARTBEAT 10000").find("DONE")!=std::string::npos);
   send(p,"4294967295 7 ARM");send(p,"4294967295 8 ENABLE RA");
   assert(send(p,"4294967295 9 MOVE_TO RA -9223372036854775808 625000").find("RUNNING")!=std::string::npos);

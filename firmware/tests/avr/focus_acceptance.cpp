@@ -1,0 +1,304 @@
+// Actual compiled AVR ELF simulation only. This executable never opens hardware ports.
+#include "../../EQ3Controller/Config.h"
+#include <sim_avr.h>
+#include <sim_elf.h>
+#include <sim_io.h>
+#include <sim_irq.h>
+#include <sim_interrupts.h>
+#include <avr_ioport.h>
+#include <avr_uart.h>
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <functional>
+#include <map>
+#include <sstream>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace fs=std::filesystem;
+static void check(bool value,const std::string& message){if(!value)throw std::runtime_error(message);}
+struct Edge{uint64_t cycle;unsigned pin;bool high;};
+struct Line{uint64_t cycle,start;bool raHighAtStart;std::string value;};
+struct StopCall{uint64_t cycle;unsigned axis;bool stepHigh;};
+struct IrqSample{uint64_t start,duration,entryLatency;};
+struct Sim{
+ std::vector<std::pair<uint64_t,uint8_t>> focusEdges;
+ uint8_t focusMask=0;int lastFocus=-1;int64_t focusPosition=0;uint64_t focusTransitions=0,focusWake=0,focusMinReady=UINT64_MAX;bool focusInvalid=false;
+ static void focusNotify(avr_irq_t*,uint32_t value,void* p){
+  auto& s=*static_cast<Sim*>(p);uint8_t mask=value&0x9c;
+  if(mask==s.focusMask)return;
+  s.focusEdges.push_back({s.now(),mask});
+  if(mask){const uint8_t sequence[8]={4,12,8,24,16,144,128,132};int index=-1;for(int i=0;i<8;++i)if(sequence[i]==mask)index=i;
+   if(index<0)s.focusInvalid=true;
+   if(!s.focusMask){s.focusWake=s.now();if(s.lastFocus>=0&&s.lastFocus!=index)s.focusInvalid=true;}
+   else if(index>=0&&s.lastFocus>=0){int delta=(index-s.lastFocus+8)%8;if(delta==1)++s.focusPosition;else if(delta==7)--s.focusPosition;else s.focusInvalid=true;++s.focusTransitions;s.focusMinReady=std::min(s.focusMinReady,s.now()-s.focusWake);}
+   s.lastFocus=index;
+  }
+  s.focusMask=mask;
+ }
+ avr_t* avr=nullptr;elf_firmware_t fw{};avr_irq_t* input=nullptr;
+ struct Hook{Sim* self;unsigned pin;};std::array<Hook,6> hooks{};
+ std::array<bool,6> pins{};std::array<bool,6> known{};
+ std::vector<Edge> edges;std::vector<Line> lines;std::vector<std::pair<uint64_t,std::string>> transmissions;std::vector<StopCall> stopCalls;uint32_t stopAddress=UINT32_MAX;std::vector<IrqSample> irqSamples;std::map<std::string,double> metrics;std::string partial;std::string prefix;
+ uint64_t partialStart=0,pendingCycle=0;bool partialRaHigh=false,trackStack=false;uint16_t minSP=2303;int64_t signedPosition[2]={0,0};
+ uint64_t irqStart=0,irqCount=0,irqTotal=0,irqMax=0,irqMin=UINT64_MAX;bool irqActive=false;
+ uint32_t sid=12345,rid=0;uint64_t lastLF=0;unsigned udrAccesses=0,bootstrapCount=0,udreSet=0,udreClear=0;bool udreKnown=false,udreState=false;
+ explicit Sim(const std::string& elf,const std::string& out):prefix(out){
+  check(elf_read_firmware(elf.c_str(),&fw)==0,"ELF load failed");
+  avr=avr_make_mcu_by_name("atmega328p");check(avr,"missing ATmega328P model");
+  check(avr_init(avr)==0,"avr_init failed");avr->frequency=16000000;
+  avr_load_firmware(avr,&fw);avr->frequency=16000000;
+  for(uint32_t i=0;i<fw.symbolcount;++i)if(std::string(fw.symbol[i]->symbol)=="_ZN3eq36Motion4stopEh")stopAddress=fw.symbol[i]->addr;
+  uint32_t flags=0;avr_ioctl(avr,AVR_IOCTL_UART_SET_FLAGS('0'),&flags);
+  for(unsigned i=0;i<6;++i){hooks[i]={this,i};auto* irq=avr_io_getirq(avr,AVR_IOCTL_IOPORT_GETIRQ('B'),i);check(irq,"PORTB IRQ missing");avr_irq_register_notify(irq,pinNotify,&hooks[i]);}
+  avr_irq_register_notify(avr_io_getirq(avr,AVR_IOCTL_IOPORT_GETIRQ('D'),IOPORT_IRQ_REG_PORT),focusNotify,this);
+  auto* output=avr_io_getirq(avr,AVR_IOCTL_UART_GETIRQ('0'),UART_IRQ_OUTPUT);
+  avr_irq_register_notify(avr_iomem_getirq(avr,0xC6,"UDR0-observe",AVR_IOMEM_IRQ_ALL),udrNotify,this);
+  avr_irq_register_notify(avr_iomem_getirq(avr,0xC0,"UDRE0-observe",5),udreNotify,this);
+  input=avr_io_getirq(avr,AVR_IOCTL_UART_GETIRQ('0'),UART_IRQ_INPUT);check(input&&output,"UART0 IRQ missing");avr_irq_register_notify(output,uartNotify,this);
+  auto* timer=avr_get_interrupt_irq(avr,11);check(timer,"Timer1 COMPA IRQ missing");avr_irq_register_notify(timer+AVR_INT_IRQ_RUNNING,timerNotify,this);avr_irq_register_notify(timer+AVR_INT_IRQ_PENDING,pendingNotify,this);
+ }
+ ~Sim(){dump();if(avr){avr_terminate(avr);}}
+ static void udreNotify(avr_irq_t*,uint32_t value,void* p){auto& s=*static_cast<Sim*>(p);bool set=value&1;if(!s.udreKnown||set!=s.udreState){if(set)++s.udreSet;else++s.udreClear;s.udreState=set;s.udreKnown=true;}}
+ static void udrNotify(avr_irq_t*,uint32_t,void* p){++static_cast<Sim*>(p)->udrAccesses;}
+ static void pendingNotify(avr_irq_t*,uint32_t value,void* p){if(value){auto& s=*static_cast<Sim*>(p);s.pendingCycle=s.avr->cycle;}}
+ static void pinNotify(avr_irq_t*,uint32_t value,void* p){auto& h=*static_cast<Hook*>(p);auto& s=*h.self;bool high=value&1;if(!s.known[h.pin]||s.pins[h.pin]!=high){s.edges.push_back({s.avr->cycle,h.pin,high});s.known[h.pin]=true;s.pins[h.pin]=high;if(high&&(h.pin==0||h.pin==3)){unsigned a=h.pin==0?0:1;s.signedPosition[a]+=s.pins[a?4:1]?1:-1;}}}
+ static void uartNotify(avr_irq_t*,uint32_t value,void* p){auto& s=*static_cast<Sim*>(p);char c=char(value&255);if(s.partial.empty()){s.partialStart=s.avr->cycle;s.partialRaHigh=s.pins[0];}if(c=='\n'){s.lines.push_back({s.avr->cycle,s.partialStart,s.partialRaHigh,s.partial});std::cout<<"UART "<<s.avr->cycle<<" "<<s.partial<<"\n";s.partial.clear();}else if(c!='\r')s.partial+=c;}
+ static void timerNotify(avr_irq_t*,uint32_t value,void* p){auto& s=*static_cast<Sim*>(p);if(value){s.irqStart=s.avr->cycle;s.irqActive=true;}else if(s.irqActive){uint64_t d=s.avr->cycle-s.irqStart;s.irqActive=false;++s.irqCount;s.irqTotal+=d;s.irqMax=std::max(s.irqMax,d);s.irqMin=std::min(s.irqMin,d);s.irqSamples.push_back({s.irqStart,d,s.irqStart>=s.pendingCycle?s.irqStart-s.pendingCycle:0});}}
+ void bootstrap(){check(bootstrapCount==0,"bootstrap already applied");check((avr->data[0xC1]&0x08)!=0,"TXEN not configured");check(udrAccesses==0&&lines.empty()&&partial.empty(),"bootstrap must precede all UDR accesses");check((avr->data[0xC0]&0x20)==0,"bootstrap not needed: UDRE already set");avr->data[0xC0]|=0x20;++bootstrapCount;std::cout<<"SIMAVR_UDRE_BOOTSTRAP count=1 cycle="<<now()<<" before_first_UDR=1\n";}
+ avr_uart_t* uart(){for(auto* p=avr->io_port;p;p=p->next)if(p->irq_ioctl_get==AVR_IOCTL_UART_GETIRQ('0'))return reinterpret_cast<avr_uart_t*>(p);throw std::runtime_error("UART model object not found");}
+ uint64_t now()const{return avr->cycle;}
+ void cycles(uint64_t n){uint64_t end=now()+n;while(now()<end){if(avr->pc==stopAddress){unsigned axis=avr->data[22];stopCalls.push_back({now(),axis,pins[axis==1?3:0]});}int state=avr_run(avr);uint16_t sp=uint16_t(avr->data[0x5D])|(uint16_t(avr->data[0x5E])<<8);if(trackStack&&sp>=0x100&&sp<=2303)minSP=std::min(minSP,sp);check(state!=cpu_Crashed&&state!=cpu_Done,"CPU stopped/crashed");}}
+ void us(uint64_t n){cycles(n*16);}
+ void until(std::function<bool()> ready,uint64_t timeoutUs,const std::string& why){uint64_t end=now()+timeoutUs*16;while(!ready()&&now()<end)cycles(128);check(ready(),why);}
+ void send(const std::string& text){transmissions.push_back({now(),text});for(char c:text){if(c=='\n')lastLF=now();avr_raise_irq(input,uint8_t(c));cycles(1400);}}
+ std::string command(const std::string& verb,bool allowError=false){uint32_t id=++rid;size_t start=lines.size();std::string key=std::to_string(sid)+" "+std::to_string(id);send(key+" "+verb+"\n");std::string response;
+  until([&]{for(size_t i=start;i<lines.size();++i){const auto& l=lines[i].value;if(l.rfind("DONE "+key,0)==0||l.rfind("STATUS "+key+" ",0)==0||l.rfind("ERR "+key+" ",0)==0||l=="ACK "+key+" RUNNING"){response=l;return true;}}return false;},500000,"no response to "+verb);
+  double latency=double(now()-lastLF)/16;metrics["max_command_terminal_from_LF_injection_us"]=std::max(metrics["max_command_terminal_from_LF_injection_us"],latency);if(verb.rfind("STATUS",0)==0)metrics["max_STATUS_terminal_from_LF_injection_us"]=std::max(metrics["max_STATUS_terminal_from_LF_injection_us"],latency);std::cout<<"RESPONSE_LATENCY_US "<<latency<<" REQUEST "<<key<<" "<<verb<<"\n";
+  if(!allowError) { check(response.rfind("ERR ",0)!=0,"command failed: "+response); }
+  return response;
+ }
+ size_t rises(unsigned pin)const{size_t count=0;for(auto e:edges)if(e.pin==pin&&e.high)++count;return count;}
+ void dump(){
+  metrics["FOCUS_halfstep_transitions"]=double(focusTransitions);metrics["FOCUS_signed_phase_position"]=double(focusPosition);
+  metrics["FOCUS_invalid_phase"]=focusInvalid;metrics["FOCUS_final_output_mask"]=focusMask;
+  if(focusMinReady!=UINT64_MAX)metrics["FOCUS_min_restore_to_transition_us"]=double(focusMinReady)/16;
+  {std::ofstream f(prefix+"-focus-phases.csv");f<<"cycle,time_us,PORTD_focus_mask\n";for(auto e:focusEdges)f<<e.first<<","<<double(e.first)/16<<","<<unsigned(e.second)<<"\n";}
+  fs::path p(prefix);if(p.has_parent_path())fs::create_directories(p.parent_path());std::ofstream gpio(prefix+"-edges.csv");gpio<<"cycle,time_us,pin,value\n";for(auto e:edges)gpio<<e.cycle<<","<<double(e.cycle)/16<<",PB"<<e.pin<<","<<e.high<<"\n";std::ofstream sent(prefix+"-tx.log");for(auto t:transmissions){sent<<t.first<<" ";for(char c:t.second){if(c=='\n')sent<<"\\n";else if(c=='\r')sent<<"\\r";else sent<<c;}sent<<"\n";}std::ofstream uart(prefix+"-uart.log");for(auto l:lines)uart<<l.cycle<<" "<<l.value<<"\n";std::ofstream frames(prefix+"-uart-frames.csv");frames<<"last_byte_cycle,first_byte_cycle,RA_HIGH_at_first_byte,line\n";for(auto l:lines)frames<<l.cycle<<","<<l.start<<","<<l.raHighAtStart<<","<<l.value<<"\n";if(!partial.empty())uart<<"PARTIAL "<<partial<<"\n";std::ofstream summary(prefix+"-metrics.txt");summary<<"SIM frequency=16000000 app_reset_vector=0 bootloader=not_included\ncycles="<<now()<<" timer1_isr_count="<<irqCount<<" min_cycles="<<(irqCount?irqMin:0)<<" max_cycles="<<irqMax<<" mean_cycles="<<(irqCount?double(irqTotal)/irqCount:0)<<" tick_budget_cycles="<<(eq3::TickUs*16)<<"\nra_rising_edges="<<rises(0)<<" dec_rising_edges="<<rises(3)<<" final_portb=";unsigned pb=0;for(unsigned i=0;i<6;++i)if(pins[i])pb|=1U<<i;summary<<pb<<"\n";for(const auto& m:metrics)summary<<m.first<<"="<<m.second<<"\n";summary<<"min_observed_SP="<<minSP<<" observed_stack_bytes="<<(2303-minSP)<<" static_SRAM="<<(fw.datasize+fw.bsssize)<<" observed_stack_to_static_margin="<<(int(minSP)-int(256+fw.datasize+fw.bsssize))<<"\n";std::ofstream irqfile(prefix+"-irq.csv");irqfile<<"start_cycle,duration_cycles,pending_to_entry_cycles\n";for(auto q:irqSamples)irqfile<<q.start<<","<<q.duration<<","<<q.entryLatency<<"\n";summary<<"bootstrap_count="<<bootstrapCount<<" udr_accesses="<<udrAccesses<<" natural_UDRE_observed_set="<<udreSet<<" natural_UDRE_observed_clear="<<udreClear<<"\n";summary<<"UCSR0A="<<unsigned(avr->data[0xC0])<<" UCSR0B="<<unsigned(avr->data[0xC1])<<" UBRR0L="<<unsigned(avr->data[0xC4])<<" PC="<<avr->pc<<"\n";std::cout<<"METRIC prefix="<<prefix<<" cycles="<<now()<<" isr_count="<<irqCount<<" isr_max="<<irqMax<<" isr_min="<<(irqCount?irqMin:0)<<" ra="<<rises(0)<<" dec="<<rises(3)<<" PB="<<pb<<"\n";}
+};
+static int64_t field(const std::string& line,const std::string& key){auto p=line.find(" "+key+"=");check(p!=std::string::npos,"missing field "+key+" in "+line);return std::stoll(line.substr(p+key.size()+2));}
+static bool contains(const std::string& line,const std::string& text){return line.find(text)!=std::string::npos;}
+static void safePins(const Sim& s){check(s.pins[2]&&s.pins[5]&&!s.pins[0]&&!s.pins[3],"outputs not STEPLOW/ENHIGH");}
+static void boot(Sim& s,bool patch=true){
+ s.us(20000);safePins(s);check(s.rises(0)==0&&s.rises(3)==0,"STEP before session/ARM");
+ if(patch){s.bootstrap();s.us(10000);}
+ s.trackStack=true;
+ check(contains(s.command("HELLO 1"),"HELLO proto=1"),"HELLO identity");
+ check(contains(s.command("INFO"),"fw=1.1.0 board=UNO"),"INFO identity");
+ check(contains(s.command("CAPS"),"focus=1 heaters=0 eeprom=0 hw_wdt=0"),"CAPS unsupported channels");
+ auto status=s.command("STATUS");check(contains(status,"armed=0 linked=1 fault=NONE"),"unsafe startup status: "+status);
+ check(field(status,"outputs")==36,"unexpected startup PORTB");
+ s.command("STATUS RA");s.command("STATUS DEC");check(s.rises(0)==0&&s.rises(3)==0,"query produced STEP");
+}
+static void armBoth(Sim& s){s.command("ARM");s.command("ENABLE RA");s.command("ENABLE DEC");}
+static void compareCounters(Sim& s){s.us(10000);check(field(s.command("STATUS RA"),"pos")==s.signedPosition[0],"RA reported position != GPIO signed edges");check(field(s.command("STATUS DEC"),"pos")==s.signedPosition[1],"DEC reported position != GPIO signed edges");}
+static void timing(Sim& s){
+ check(s.bootstrapCount==1,"UART model bootstrap count must be exactly one");check(s.udreSet>20&&s.udreClear>20,"natural UDRE transitions not observed after bootstrap");
+ check(s.irqCount>0,"Timer1 ISR not observed");check(s.irqMax<eq3::TickUs*16,"Timer1 ISR exceeds configured tick budget");
+ uint64_t maxEntry=0;for(auto q:s.irqSamples)maxEntry=std::max(maxEntry,q.entryLatency);s.metrics["max_pending_to_Timer1_entry_cycles"]=double(maxEntry);
+ for(unsigned a=0;a<2;++a){unsigned st=a?3:0,dir=a?4:1,en=a?5:2;uint64_t rise=0,fall=0,lastDir=0,lastEnable=0;bool enabled=false;uint64_t minHigh=UINT64_MAX,maxHigh=0,minLow=UINT64_MAX,minDirSetup=UINT64_MAX,minDirHold=UINT64_MAX,minEnable=UINT64_MAX;
+  for(auto e:s.edges){
+   if(e.pin==en){enabled=!e.high;if(enabled)lastEnable=e.cycle;}
+   if(e.pin==dir){if(rise&&e.cycle>rise)minDirHold=std::min(minDirHold,e.cycle-rise);lastDir=e.cycle;}
+   if(e.pin!=st)continue;
+   if(e.high){check(enabled,"STEP rose while driver disabled");if(fall)minLow=std::min(minLow,e.cycle-fall);if(lastDir)minDirSetup=std::min(minDirSetup,e.cycle-lastDir);if(lastEnable)minEnable=std::min(minEnable,e.cycle-lastEnable);rise=e.cycle;}
+   else if(rise){minHigh=std::min(minHigh,e.cycle-rise);maxHigh=std::max(maxHigh,e.cycle-rise);fall=e.cycle;}
+  }
+  std::string n=a?"DEC_":"RA_";
+  if(minHigh!=UINT64_MAX){s.metrics[n+"min_HIGH_us"]=double(minHigh)/16;s.metrics[n+"max_HIGH_us"]=double(maxHigh)/16;check(minHigh>=eq3::TickUs*16,"STEP HIGH shorter than one configured tick");check(maxHigh<=eq3::TickUs*16*(eq3::HighTicks+1),"STEP HIGH excessively delayed");}
+  if(minLow!=UINT64_MAX){s.metrics[n+"min_LOW_us"]=double(minLow)/16;check(minLow>=eq3::TickUs*16,"STEP LOW shorter than one configured tick");}
+  if(minDirSetup!=UINT64_MAX){s.metrics[n+"min_DIR_setup_us"]=double(minDirSetup)/16;check(minDirSetup>=eq3::TickUs*16,"DIR setup too short");}
+  if(minDirHold!=UINT64_MAX){s.metrics[n+"min_DIR_hold_from_rise_us"]=double(minDirHold)/16;check(minDirHold>=eq3::TickUs*16,"DIR hold too short");}
+  if(minEnable!=UINT64_MAX){s.metrics[n+"min_ENABLE_setup_us"]=double(minEnable)/16;check(minEnable>=eq3::TickUs*16*(eq3::EnableTicks-1),"ENABLE setup too short");}
+ }
+}
+static void smoke(Sim& s){boot(s);timing(s);}
+static void caseFinite(Sim& s){
+ boot(s);s.command("CONFIG SET ACCEL RA 2000000");s.command("CONFIG SET ACCEL DEC 2000000");armBoth(s);
+ size_t ra=s.rises(0),dec=s.rises(3);s.command("MOVE RA 25 100000");uint32_t r=s.rid;s.command("MOVE DEC -19 80000");uint32_t d=s.rid;
+ auto done=[&](uint32_t id){std::string t="DONE "+std::to_string(s.sid)+" "+std::to_string(id);for(auto l:s.lines)if(l.value==t)return true;return false;};
+ s.until([&]{return done(r)&&done(d);},700000,"finite dual completion");s.us(10000);
+ check(s.rises(0)-ra==25,"RA finite rising-edge count");check(s.rises(3)-dec==19,"DEC finite rising-edge count");check(s.signedPosition[0]==25&&s.signedPosition[1]==-19,"finite direction counts");compareCounters(s);
+ s.command("MOVE_TO RA 0 100000");r=s.rid;s.command("MOVE_TO DEC 0 80000");d=s.rid;
+ s.until([&]{return done(r)&&done(d);},700000,"reverse finite completion");s.us(10000);check(s.rises(0)-ra==50&&s.rises(3)-dec==38,"reverse finite exact edges");check(s.signedPosition[0]==0&&s.signedPosition[1]==0,"round trip GPIO counts");compareCounters(s);s.command("DISARM");s.us(1000);safePins(s);timing(s);
+}
+static void stress(Sim& s){
+ boot(s);armBoth(s);s.command("PULSE RA 625000 700");s.command("PULSE DEC -312500 700");s.us(30000);
+ uint64_t first=s.now(),end=first+250000*16;unsigned requests=0;
+ while(s.now()<end){s.command(requests%4==0?"PING":requests%4==1?"STATUS RA":requests%4==2?"STATUS DEC":"STATUS");++requests;}
+ s.metrics["UART_stress_stop_and_wait_requests"]=requests;s.metrics["UART_stress_window_us"]=double(s.now()-first)/16;
+ for(unsigned a=0;a<2;++a){std::vector<uint64_t> r;for(auto e:s.edges)if(e.pin==(a?3:0)&&e.high&&e.cycle>=first)r.push_back(e.cycle);check(r.size()>30,"not enough plateau edges");double hz=double(r.size()-1)*16000000/(r.back()-r.front());s.metrics[a?"DEC_observed_plateau_Hz":"RA_observed_plateau_Hz"]=hz;double target=a?312.5:625;check(std::fabs(hz-target)<target*.02,"plateau rate mismatch");}
+ s.command("STOP MOUNT");s.us(20000);compareCounters(s);auto status=s.command("STATUS");check(contains(status,"fault=NONE"),"fault during serial/max-rate stress");s.metrics["reported_late_halfus"]=double(field(status,"late_halfus"));s.command("DISARM");s.us(1000);safePins(s);timing(s);
+}
+static void stopDuringPulse(Sim& s){
+ boot(s);armBoth(s);s.command("PULSE RA 625000 900");s.command("PULSE DEC 312500 900");s.us(30000);
+ uint32_t id=++s.rid;std::string key=std::to_string(s.sid)+" "+std::to_string(id);s.send(key+" STOP RA");
+ s.metrics["uart_model_cycles_per_byte"]=double(s.uart()->cycles_per_byte);
+ s.us(4000); // Drain the simulated receiver queue before aligning the final LF.
+ size_t before=s.rises(0);
+ s.until([&]{return s.rises(0)>before;},3000,"STOP fixture awaiting RA rising edge");
+ std::vector<uint64_t> edgeTimes;for(auto e:s.edges)if(e.pin==0&&e.high)edgeTimes.push_back(e.cycle);
+ check(edgeTimes.size()>2,"STOP alignment needs plateau edges");
+ uint64_t previousPeriod=edgeTimes.back()-edgeTimes[edgeTimes.size()-2];
+ uint64_t nextPeriod=previousPeriod<25600?26624:24576;
+ // Target the observed production Motion::stop function, not its later serial ACK.
+ // Response formatting occurs after the stop and can take longer than a HIGH pulse.
+ s.cycles(nextPeriod-15872); // current flash-token parser alignment measured via PC hook; target HIGH, verified by real PC hook below
+ s.metrics["STOP_newline_injected_while_RA_HIGH"]=s.pins[0]?1:0;
+ s.metrics["STOP_LF_injection_cycle"]=double(s.now());
+ s.send("\n");
+ size_t dec=s.rises(3);s.us(20000);bool ackHigh=false;for(auto l:s.lines)if(l.value=="ACK "+key)ackHigh=l.raHighAtStart;
+ s.metrics["STOP_ACK_first_UART_byte_RA_high"]=ackHigh?1:0;bool acceptedHigh=false;for(auto call:s.stopCalls)if(call.axis==0){s.metrics["STOP_function_entry_cycle"]=double(call.cycle);s.metrics["STOP_function_entry_delay_from_LF_injection_us"]=double(call.cycle-s.lastLF)/16;if(call.stepHigh)acceptedHigh=true;}s.metrics["STOP_actual_function_entry_RA_HIGH"]=acceptedHigh?1:0;check(acceptedHigh,"STOP function entry did not occur during HIGH; inspect alignment fixture");
+ for(auto call:s.stopCalls)if(call.axis==0&&call.stepHigh){uint64_t rise=0,fall=0;for(auto e:s.edges)if(e.pin==0){if(e.high&&e.cycle<=call.cycle)rise=e.cycle;if(!e.high&&e.cycle>call.cycle){fall=e.cycle;break;}}check(rise&&fall&&fall>rise,"STOP pulse trace incomplete");s.metrics["STOP_in_flight_pulse_HIGH_us"]=double(fall-rise)/16;check(fall-rise>=eq3::TickUs*16,"STOP shortened in-flight STEP HIGH");}
+ size_t ra=s.rises(0);s.us(10000);check(s.rises(0)==ra,"RA resumed after STOP");check(s.rises(3)>dec,"STOP RA interrupted independent DEC");check(!s.pins[2],"STOP unexpectedly removed RA hold");
+ s.command("STOP MOUNT");s.us(20000);compareCounters(s);s.command("DISARM");s.us(1000);safePins(s);timing(s);
+}
+static void estop(Sim& s){
+ boot(s);armBoth(s);s.command("PULSE RA 625000 900");s.command("PULSE DEC -312500 900");s.us(20000);
+ s.command("ESTOP");uint64_t origin=s.lastLF;s.us(1000);safePins(s);size_t ra=s.rises(0),dec=s.rises(3);s.us(10000);check(s.rises(0)==ra&&s.rises(3)==dec,"post-ESTOP spontaneous resume");
+ for(auto e:s.edges)if((e.pin==2||e.pin==5)&&e.high&&e.cycle>=origin)s.metrics[e.pin==2?"ESTOP_RA_disable_from_LF_injection_us":"ESTOP_DEC_disable_from_LF_injection_us"]=double(e.cycle-origin)/16;
+ check(contains(s.command("STATUS"),"armed=0 linked=1 fault=ESTOP"),"ESTOP latch/session");check(contains(s.command("RATE RA 1000",true),"NOT_ARMED"),"ESTOP did not require ARM");s.command("FAULT CLEAR");check(contains(s.command("RATE RA 1000",true),"NOT_ARMED"),"clear implicitly armed");s.us(10000);check(s.rises(0)==ra&&s.rises(3)==dec,"clearing fault resumed old motion");s.command("ARM");s.command("ENABLE RA");s.command("PULSE RA 100000 30");s.us(60000);check(s.rises(0)>ra,"fresh ARM did not permit a new ESTOP-recovery move");s.command("DISARM");s.us(1000);compareCounters(s);timing(s);
+}
+static void heartbeat(Sim& s){
+ boot(s);check(contains(s.command("CONFIG SET HEARTBEAT 100",true),"RANGE"),"heartbeat below500ms accepted");s.command("CONFIG SET HEARTBEAT 500");armBoth(s);s.command("PULSE RA 625000 900");s.command("PULSE DEC -312500 900");s.command("PING");uint64_t origin=s.lastLF;s.us(560000);safePins(s);
+ size_t ra=s.rises(0),dec=s.rises(3);check(ra>0&&dec>0,"heartbeat test never moved");s.us(10000);check(s.rises(0)==ra&&s.rises(3)==dec,"link-loss resumed motion");
+ for(auto e:s.edges)if((e.pin==2||e.pin==5)&&e.high&&e.cycle>=origin){double dt=double(e.cycle-origin)/16;s.metrics[e.pin==2?"LINK_LOST_RA_disable_from_PING_LF_injection_us":"LINK_LOST_DEC_disable_from_PING_LF_injection_us"]=dt;check(dt>=499000&&dt<502000,"heartbeat disable latency");}
+ check(contains(s.command("RATE RA 1000",true),"SESSION"),"link-loss kept old session");s.sid=54321;s.rid=0;s.command("HELLO 1");check(contains(s.command("STATUS"),"fault=LINK_LOST"),"fresh HELLO silently cleared link fault");s.command("FAULT CLEAR");check(contains(s.command("RATE RA 1000",true),"NOT_ARMED"),"link recovery auto-armed");s.us(10000);check(s.rises(0)==ra&&s.rises(3)==dec,"new session restored stale operation");s.command("ARM");s.command("ENABLE RA");s.command("PING");s.command("PULSE RA 100000 30");s.us(60000);check(s.rises(0)>ra,"fresh ARM did not permit new link-recovery move");s.command("DISARM");s.us(1000);timing(s);
+}
+static void negative(Sim& s){
+ boot(s);check(contains(s.command("MOVE RA 1 1000",true),"NOT_ARMED"),"unarmed MOVE accepted");check(contains(s.command("BOGUS",true),"SYNTAX"),"malformed command not rejected");check(contains(s.command("STATUS HEATER",true),"UNSUPPORTED"),"future channel not explicit");armBoth(s);s.command("PULSE RA 625000 900");s.us(20000);
+ s.send(std::to_string(s.sid)+" "+std::to_string(++s.rid)+" "+std::string(120,'X')+"\n");s.us(10000);safePins(s);check(contains(s.command("STATUS"),"fault=RX_OVERFLOW"),"overlong input did not latch RX_OVERFLOW");s.us(1000);timing(s);
+}
+static void rxError(Sim& s){
+ boot(s);armBoth(s);s.command("PULSE RA 625000 900");s.command("PULSE DEC 312500 900");s.us(20000);avr_raise_irq(s.input,UART_INPUT_FE|uint8_t('X'));s.us(10000);safePins(s);s.send("\n");s.us(5000);check(contains(s.command("STATUS"),"fault=RX_OVERFLOW"),"UART framing error did not fail closed");timing(s);
+}
+static void reset(Sim& s){
+ boot(s);armBoth(s);s.command("PULSE RA 625000 900");s.command("PULSE DEC -312500 900");s.us(20000);check(s.rises(0)>0&&s.rises(3)>0,"reset test never moved");timing(s);uint64_t resetCycle=s.now();s.trackStack=false;avr_reset(s.avr);s.us(20000);safePins(s);size_t r=s.rises(0),d=s.rises(3);s.us(10000);check(s.rises(0)==r&&s.rises(3)==d,"application reset resumed operations");s.metrics["MCU_reset_at_cycle"]=double(resetCycle);s.metrics["UART_bootstraps_per_first_boot_only"]=s.bootstrapCount;
+}
+
+static void zeroMove(Sim& s){
+ boot(s);armBoth(s);size_t ra=s.rises(0),dec=s.rises(3);
+ s.command("MOVE RA 0 625000");s.command("MOVE_TO DEC 0 312500");s.us(100000);
+ check(s.rises(0)==ra&&s.rises(3)==dec,"zero-distance MOVE produced later unbounded STEP");
+ compareCounters(s);s.command("DISARM");s.us(1000);safePins(s);timing(s);
+}
+static void finiteStress(Sim& s){
+ boot(s);s.command("CONFIG SET ACCEL RA 2000000");s.command("CONFIG SET ACCEL DEC 2000000");armBoth(s);s.command("PING");
+ s.command("MOVE RA 120 400000");uint32_t r=s.rid;s.command("MOVE DEC -80 250000");uint32_t d=s.rid;
+ auto done=[&](uint32_t id){std::string t="DONE "+std::to_string(s.sid)+" "+std::to_string(id);for(auto l:s.lines)if(l.value==t)return true;return false;};
+ uint64_t deadline=s.now()+900000*16;unsigned queries=0;
+ while(!(done(r)&&done(d))&&s.now()<deadline){s.command(queries%4==0?"PING":queries%4==1?"STATUS RA":queries%4==2?"STATUS DEC":"STATUS");++queries;}
+ check(done(r)&&done(d),"finite braking under serial stress did not complete");s.us(10000);
+ check(s.rises(0)==120&&s.rises(3)==80,"finite stress exact GPIO target");compareCounters(s);
+ check(contains(s.command("STATUS"),"fault=NONE"),"finite stress latched fault");s.metrics["finite_stress_queries"]=queries;
+ s.command("DISARM");s.us(1000);safePins(s);timing(s);
+}
+static void numericStatus(Sim& s){
+ boot(s);s.sid=UINT32_MAX;s.rid=UINT32_MAX-15;s.command("HELLO 1");
+ s.command("ZERO RA 9223372036854775807");s.command("ZERO DEC -9223372036854775808");
+ s.command("CONFIG SET MAX_RATE RA 1597444");s.command("CONFIG SET MAX_RATE DEC 1597444");
+ s.command("CONFIG SET ACCEL RA 2000000");s.command("CONFIG SET ACCEL DEC 2000000");
+ s.command("CONFIG SET LIMITS RA -9223372036854775808 9223372036854775807");
+ s.command("CONFIG SET LIMITS DEC -9223372036854775808 9223372036854775807");
+ check(field(s.command("STATUS RA"),"pos")==INT64_MAX,"max signed64 STATUS");
+ check(field(s.command("STATUS DEC"),"pos")==INT64_MIN,"min signed64 STATUS");
+ check(contains(s.command("STATUS"),"fault=NONE"),"numeric status fault");safePins(s);check(s.rises(0)==0&&s.rises(3)==0,"numeric queries moved pins");timing(s);
+}
+static void sessionDedup(Sim& s){
+ boot(s);armBoth(s);s.command("MOVE RA 1000 625000");check(s.rid==10,"session fixture request id");s.us(10000);
+ s.sid=54321;s.rid=0;s.command("HELLO 1");s.command("ARM");s.command("ENABLE DEC");s.rid=9;
+ s.command("PULSE DEC 312500 100");uint64_t begin=s.now();
+ s.us(50000);std::string cancelled="CANCELLED 54321 10";for(auto l:s.lines)check(l.value!=cancelled,"old-axis session ledger cancelled new-session pulse");
+ s.until([&]{for(auto l:s.lines)if(l.value=="DONE 54321 10")return true;return false;},100000,"new session pulse did not finish");
+ s.metrics["new_session_pulse_until_done_us"]=double(s.now()-begin)/16;
+ size_t dec=s.rises(3);s.rid=9;s.command("PULSE DEC 312500 100");s.us(20000);check(s.rises(3)==dec,"duplicate replayed completed pulse");
+ s.rid=9;check(contains(s.command("PULSE DEC 300000 100",true),"ID_CONFLICT"),"different-body duplicate not rejected");
+ s.rid=10;s.command("DISARM");s.us(1000);safePins(s);timing(s);
+}
+
+static void shortPulses(Sim& s){
+ boot(s);armBoth(s);s.us(3000);size_t start=s.rises(3);
+ constexpr unsigned count=100;constexpr uint32_t rate=100000;
+ for(unsigned i=0;i<count;++i){
+  if(i%10==0)s.command("PING");
+  s.command("PULSE DEC -100000 1");uint32_t id=s.rid;std::string terminal="DONE "+std::to_string(s.sid)+" "+std::to_string(id);
+  s.until([&]{for(auto l:s.lines)if(l.value==terminal)return true;return false;},20000,"short PULSE terminal");
+  s.us(eq3::TickUs);
+ }
+ s.us(2000);uint64_t ticks=(1000+eq3::TickUs-1)/eq3::TickUs;
+ uint64_t expected=uint64_t(count)*rate*eq3::TickUs*ticks/1000000000ULL;
+ check(s.rises(3)-start==expected,"short guiding pulses lost phase/rate before planner");
+ check(s.signedPosition[1]==-int64_t(expected),"short pulse GPIO direction count");compareCounters(s);
+ check(contains(s.command("STATUS"),"fault=NONE"),"short pulse latched fault");
+ s.metrics["short_pulse_request_count"]=count;s.metrics["short_pulse_requested_ms"]=1;s.metrics["short_pulse_rate_mHz"]=rate;s.metrics["short_pulse_rounded_ticks"]=double(ticks);s.metrics["short_pulse_expected_GPIO_edges"]=double(expected);
+ s.command("DISARM");s.us(1000);safePins(s);timing(s);
+}
+
+static bool terminalF(const Sim&s,uint32_t id){for(auto l:s.lines)if(l.value=="DONE "+std::to_string(s.sid)+" "+std::to_string(id))return true;return false;}
+static void focusConcurrent(Sim&s){
+ boot(s);armBoth(s);s.command("ENABLE FOCUS");check(!s.focusMask,"ENABLE energized FOCUS");
+ s.command("RATE RA 139046");s.command("RATE DEC -100000");s.command("PING");s.command("MOVE FOCUS 20 100000");uint32_t f=s.rid;
+ s.command("PULSE RA 10000 800");s.command("PULSE DEC -10000 800");
+ uint64_t deadline=s.now()+1200000*16;unsigned n=0;
+ while(!terminalF(s,f)&&s.now()<deadline){s.command("PING");s.command(n++%3==0?"STATUS FOCUS":n%3==1?"STATUS RA":"STATUS DEC");}
+ check(terminalF(s,f),"FOCUS finite did not finish under mount+guide+UART load");check(s.focusTransitions==20&&s.focusPosition==20&&!s.focusInvalid,"phase counted target mismatch");
+ check(s.rises(0)>0&&s.rises(3)>0,"mount stalled with FOCUS");check(field(s.command("STATUS FOCUS"),"pos")==20,"FOCUS STATUS != actual PORTD transitions");
+ s.command("STOP MOUNT");size_t ra=s.rises(0),dec=s.rises(3);s.command("PING");s.us(100000);check(s.rises(0)==ra&&s.rises(3)==dec,"STOP MOUNT failed");
+ s.command("PING");s.us(450000);s.command("PING");check(!s.focusMask&&s.focusTransitions==20,"auto-off/no-extra-afterDONE");
+ s.command("RATE FOCUS 0");s.command("MOVE FOCUS 0 100000");s.command("ZERO FOCUS 20");s.command("MOVE_TO FOCUS 20 100000");s.command("REFERENCE FOCUS CLEAR");s.command("STATUS FOCUS");check(!s.focusMask,"no-op/reference/query energized FOCUS");
+ s.command("MOVE FOCUS -10 20000");f=s.rid;
+ deadline=s.now()+1500000*16;while(!terminalF(s,f)&&s.now()<deadline){s.command("PING");s.command("STATUS FOCUS");}
+ check(terminalF(s,f)&&s.focusPosition==10&&s.focusTransitions==30&&!s.focusInvalid,"reverse exact phases");check(s.focusMinReady>=20000*16,"readiness shorter20ms");
+ s.command("DISARM");s.us(1000);safePins(s);check(!s.focusMask,"DISARM coil release");timing(s);
+}
+static void focusTripleFinite(Sim&s){
+ boot(s);s.command("CONFIG SET ACCEL RA 2000000");s.command("CONFIG SET ACCEL DEC 2000000");armBoth(s);s.command("ENABLE FOCUS");
+ s.command("MOVE RA 120 400000");uint32_t r=s.rid;s.command("MOVE DEC -80 250000");uint32_t d=s.rid;s.command("MOVE FOCUS 20 100000");uint32_t f=s.rid;
+ uint64_t until=s.now()+1500000*16;unsigned q=0;
+ while(!(terminalF(s,r)&&terminalF(s,d)&&terminalF(s,f))&&s.now()<until){s.command("PING");s.command(q++%3==0?"STATUS RA":q%3==1?"STATUS DEC":"STATUS FOCUS");}
+ check(terminalF(s,r)&&terminalF(s,d)&&terminalF(s,f),"triple finite completion");check(s.rises(0)==120&&s.rises(3)==80&&s.focusTransitions==20&&s.focusPosition==20,"triple finite exactGPIO");check(!s.focusInvalid,"triple invalid phase");s.command("DISARM");s.us(1000);check(!s.focusMask,"triple disarm");timing(s);
+}
+static void focusFaults(Sim&s){
+ boot(s);s.command("CONFIG SET HOLD FOCUS HOLD");s.command("ARM");s.command("ENABLE FOCUS");
+ check(contains(s.command("MOVE_TO FOCUS 1 100000",true),"NOT_CONFIGURED"),"unreferencedMOVE_TO accepted");
+ check(contains(s.command("MOVE FOCUS 21 100000",true),"RANGE"),"finite bound21 accepted");check(!s.focusMask,"rejected commands energized");
+ s.command("ZERO FOCUS 0");s.command("MOVE FOCUS 1 100000");uint32_t f=s.rid;
+ while(!terminalF(s,f)){s.command("PING");s.command("STATUS FOCUS");}
+ s.command("PING");s.us(600000);check(s.focusMask&&s.focusTransitions==1,"HOLD policy did notretainphase");s.command("PING");
+ s.command("ESTOP");s.us(1000);check(!s.focusMask,"ESTOP didn'tclearcoils");s.command("FAULT CLEAR");s.command("ARM");s.command("ENABLE FOCUS");s.command("RATE FOCUS 100000");s.command("PING");s.us(1050000);
+ check(!s.focusMask,"linkloss didn'tclearcoils");check(!s.focusInvalid,"faultinvalidphase");timing(s);
+}
+static void focusNumeric(Sim&s){
+ boot(s);s.sid=UINT32_MAX;s.rid=UINT32_MAX-20;s.command("HELLO 1");
+ s.command("CONFIG SET MAX_MOVE FOCUS 4294967295");s.command("CONFIG SET MAX_RATE FOCUS 1597444");s.command("CONFIG SET ACCEL FOCUS 2000000");
+ s.command("CONFIG SET OFF_DELAY FOCUS 60000");s.command("CONFIG SET SETTLE FOCUS 60000");
+ s.command("ZERO FOCUS -9223372036854775808");s.command("ARM");s.command("ENABLE FOCUS");s.command("MOVE FOCUS 4294967295 1597444");
+ auto line=s.command("STATUS FOCUS");check(field(line,"pos")==INT64_MIN,"focussigned64min");check(field(line,"left")==4294967295LL,"focusmaxboundremaining");check(contains(line,"ref=1"),"focusreference");
+ check(line.size()<=255,"FOCUS STATUS line too long");s.command("CONFIG GET FOCUS");s.command("DISARM");s.us(1000);check(!s.focusMask&&!s.focusTransitions,"numeric readiness/no-step");check(s.avr->data[0x27]==0,"A0-A5 DDR changed");check((s.avr->data[0x2a]&0x60)==0,"D5/D6 DDR changed");timing(s);
+}
+int main(int argc,char**argv){
+ if(argc<3){std::cerr<<"Usage: avr-acceptance LOCAL_FIRMWARE.elf OUTPUT_PREFIX [all|smoke|smoke-bootstrap|finite|stress|stop|estop|heartbeat|negative|rx-error|reset|uart-calibration]\nSimulator only; no hardware devices opened.\n";return 2;}
+ std::string mode=argc>3?argv[3]:"all";
+ if(mode=="uart-calibration"){try{Sim s(argv[1],argv[2]);s.us(20000);check(!s.lines.empty()&&s.lines[0].value=="MODEL_OK","simavr UART calibration could not transmit (inspect UCSR0A)");std::cout<<"RESULT PASS uart-calibration\n";return 0;}catch(const std::exception&e){std::cerr<<"RESULT FAIL "<<e.what()<<"\n";return 1;}}
+ if(mode=="smoke"){try{Sim s(argv[1],argv[2]);boot(s,false);timing(s);return 0;}catch(const std::exception&e){std::cerr<<"RESULT FAIL unpatched smoke: "<<e.what()<<"\n";return 1;}}
+ std::vector<std::pair<std::string,std::function<void(Sim&)>>> cases={{"focus-numeric",focusNumeric},{"focus-concurrent",focusConcurrent},{"focus-triple",focusTripleFinite},{"focus-faults",focusFaults},{"smoke-bootstrap",smoke},{"finite",caseFinite},{"stress",stress},{"stop",stopDuringPulse},{"estop",estop},{"heartbeat",heartbeat},{"negative",negative},{"rx-error",rxError},{"reset",reset},{"zero-move",zeroMove},{"finite-stress",finiteStress},{"numeric-status",numericStatus},{"session-dedup",sessionDedup},{"short-pulses",shortPulses}};
+ int failures=0,executed=0;
+ for(auto& c:cases){if(mode!="all"&&mode!=c.first)continue;++executed;try{Sim s(argv[1],std::string(argv[2])+"-"+c.first);c.second(s);std::cout<<"RESULT PASS "<<c.first<<"\n";}catch(const std::exception&e){++failures;std::cerr<<"RESULT FAIL "<<c.first<<" "<<e.what()<<"\n";}}
+ if(!executed){std::cerr<<"Unknown case\n";return 2;}std::cout<<"SUMMARY cases="<<executed<<" failures="<<failures<<" UART_SIM=simavr1.6-with-documented-one-shot-UDRE-bootstrap\n";return failures?1:0;
+}

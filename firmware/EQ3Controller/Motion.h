@@ -54,6 +54,15 @@ class Motion {
   bool linked() const { return linked_; }
   Error fault() const { return fault_; }
   uint8_t outputs() const { return outputs_; }
+  struct FocusConfig { uint32_t maxMove; uint16_t offMs, settleMs; bool hold; };
+  FocusConfig focusConfig() const;
+  Error setFocusConfig(uint8_t kind, uint32_t value); // hold/off/settle/maxMove
+  uint8_t focusOutputs() const { return focusOutputs_; }
+  uint8_t focusPhase() const { return focus_.index; }
+  bool focusEnergized() const { return focus_.energized; }
+  bool focusReferenced() const { return focus_.referenced; }
+  bool focusReady() const;
+  Error clearFocusReference();
   uint32_t heartbeatMs() const { return heartbeatMs_; }
   uint16_t maxTimerLate() const;
   void timerLate(uint16_t halfUs);
@@ -72,6 +81,27 @@ class Motion {
     volatile uint8_t revision;
     uint32_t rampRemainder;
   } axes_[2];
+  struct Focus {
+    volatile int64_t position, target, low, high;
+    volatile int32_t base, rate;
+    volatile uint32_t fraction, increment, maxRate, acceleration, moveId;
+    volatile uint32_t readyEnd, offEnd;
+    uint32_t remainder, maxMove;
+    uint16_t offMs, settleMs;
+    volatile Mode mode;
+    volatile Result result;
+    volatile uint8_t index, revision;
+    volatile bool enabled, energized, referenced, limits, offPending;
+    bool hold, direction;
+  } focus_;
+  volatile uint8_t focusOutputs_;
+  void haltFocus(bool disable);
+  Error rateFocus(int32_t value);
+  Error moveFocus(int64_t value, uint32_t speed, bool absolute, uint32_t request);
+  void controlFocus(uint32_t elapsed);
+  void tickFocus(uint32_t time);
+  void idleFocus();
+  static uint8_t phasePins(uint8_t index);
   volatile uint32_t now_, heartbeatEnd_, foregroundEnd_;
   uint32_t lastPlan_, heartbeatMs_;
   volatile bool armed_, linked_;

@@ -1,0 +1,30 @@
+SIM MCU=atmega2560 frequency=16000000 app_reset_vector=0 bootloader=not_included
+cycles=13579644 timer1_isr_count=6622 min_cycles=390 max_cycles=869 mean_cycles=552.637 tick_budget_cycles=2048
+ra_rising_edges=120 dec_rising_edges=80 final_logical_outputs=38
+DEC_max_HIGH_us=273.562
+DEC_min_DIR_setup_us=264200
+DEC_min_ENABLE_setup_us=61457.1
+DEC_min_HIGH_us=244.375
+DEC_min_LOW_us=3694.44
+FOCUS_final_output_mask=0
+FOCUS_halfstep_transitions=0
+FOCUS_invalid_phase=0
+FOCUS_signed_phase_position=0
+MCU_FLASHEND=262143
+MCU_RAMEND=8703
+MCU_SRAM_START=512
+MCU_address_bytes=3
+RA_max_HIGH_us=267.75
+RA_min_DIR_setup_us=29453.9
+RA_min_ENABLE_setup_us=59794.6
+RA_min_HIGH_us=227.75
+RA_min_LOW_us=2174.69
+Timer1_vector=17
+UART0_RX_vector=25
+finite_stress_queries=10
+max_STATUS_terminal_from_LF_injection_us=134224
+max_command_terminal_from_LF_injection_us=134224
+max_pending_to_Timer1_entry_cycles=656
+min_observed_SP=8285 observed_stack_bytes=418 static_SRAM=1260 observed_stack_to_static_margin=6513
+bootstrap_count=1 udr_accesses=2926 natural_UDRE_observed_set=2365 natural_UDRE_observed_clear=2365
+UCSR0A=98 UCSR0B=152 UBRR0L=16 PC=21970

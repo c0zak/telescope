@@ -1,0 +1,180 @@
+{
+  "freeze_id": "focus-fw1.1.0-mount1.1.0-wasd0.2.0-ab47732cd300",
+  "source_sha256": "ab47732cd300cccc10f95b843a01f61f32aa9bfa695c72b324addb560e5c7751",
+  "source_unchanged_before_build": true,
+  "scope": "LOCAL build/ELF/help/version only; no SSH,target,API,Serial,realGUI",
+  "binaries": {
+    "mount-service": {
+      "path": "/home/codex/telescope/apps/mount-service/bin/mount-service",
+      "version": "1.1.0",
+      "version_stdout": "mount-service 1.1.0",
+      "sha256": "b99b1a3f617e1b0fab072ddb197469a63e389a8460b94eed193e65b7732a640b",
+      "bytes": 15965436,
+      "started_utc": "2026-12-02T12:52:41.862439+00:00",
+      "finished_utc": "2026-12-02T12:52:42.978716+00:00",
+      "build_command": [
+        "go",
+        "build",
+        "-trimpath",
+        "-mod=readonly",
+        "-ldflags",
+        "-X main.version=1.1.0",
+        "-o",
+        "bin/mount-service",
+        "./cmd/mount-service"
+      ],
+      "environment": {
+        "CGO_ENABLED": "0",
+        "GOOS": "linux",
+        "GOARCH": "amd64",
+        "GOAMD64": "v1",
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOWORK": "off"
+      },
+      "build_exit": 0,
+      "elf_profile": "static CGO0/noGLIBC",
+      "safe_cli": [
+        {
+          "argv": [
+            "/home/codex/telescope/apps/mount-service/bin/mount-service",
+            "--help"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "Usage of /home/codex/telescope/apps/mount-service/bin/mount-service:\n  -config string\n    \tJSON configuration file\n  -confirmed-firmware\n    \toperator confirms this explicit device was flashed and verified with EQ3Controller1.0.0\n  -port string\n    \texplicit verified Uno by-id path\n  -simulate\n    \tuse only the in-process synthetic controller; never open a hardware port\n  -socket string\n    \tprivate Unix socket override\n  -trace-serial\n    \tbounded nonblocking debug serial trace\n  -version\n    \tprint version and exit without opening any port\n"
+        },
+        {
+          "argv": [
+            "/home/codex/telescope/apps/mount-service/bin/mount-service",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "mount-service 1.1.0\n",
+          "stderr": ""
+        }
+      ],
+      "safe_cli_created_files": false,
+      "source_unchanged_after_audit": true,
+      "raw_prefix": "build-mount-service-b99b1a3f617e"
+    },
+    "mountctl": {
+      "path": "/home/codex/telescope/apps/mount-service/bin/mountctl",
+      "version": "1.1.0",
+      "version_stdout": "mountctl 1.1.0",
+      "sha256": "83b8cfa69980fc48f0a56534a3501f80965ab33dd0972ff3fbe3ff137d43cc20",
+      "bytes": 15514164,
+      "started_utc": "2026-12-02T12:52:42.982394+00:00",
+      "finished_utc": "2026-12-02T12:52:43.651184+00:00",
+      "build_command": [
+        "go",
+        "build",
+        "-trimpath",
+        "-mod=readonly",
+        "-ldflags",
+        "-X main.version=1.1.0",
+        "-o",
+        "bin/mountctl",
+        "./cmd/mountctl"
+      ],
+      "environment": {
+        "CGO_ENABLED": "0",
+        "GOOS": "linux",
+        "GOARCH": "amd64",
+        "GOAMD64": "v1",
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOWORK": "off"
+      },
+      "build_exit": 0,
+      "elf_profile": "static CGO0/noGLIBC",
+      "safe_cli": [
+        {
+          "argv": [
+            "/home/codex/telescope/apps/mount-service/bin/mountctl",
+            "--help"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "Usage: mountctl [global flags] COMMAND [arguments]\nGlobal flags (before COMMAND):\n  --version              print version and exit without connecting\n  --socket PATH          private Unix RPC socket (default /run/user/UID/mount-service/mount.sock)\n  --timeout 2s           deadline per RPC, never a physical motion timeout\n  --state-file PATH      private persistent client identity/counter (0600; parent 0700)\n  --retries 0            transport retries, 0..3, SAME envelope and epoch\n  --wait                 wait for the returned operation with a separate RPC deadline\n  --service-instance ID  expected service epoch; preserve it when retrying\n  --client-id ID --request-id N --service-instance ID\n                        explicit retry/automation envelope; reuse the ORIGINAL body\n  --lease-token TOKEN --lease-generation N  explicit manual-control lease\n  --authorize-safety-config                explicit operator intent for config writes\nCommands:\n  info | caps | status [ra|dec|focus] | config get | tracking status\n  arm | disarm | estop | fault clear\n  enable|disable ra|dec|focus\n  rate ra|dec|focus --mhz SIGNED\n  move|move-to ra|dec|focus --steps SIGNED --mhz POSITIVE\n  pulse ra|dec --mhz SIGNED --ms N\n  position ra|dec|focus --steps SIGNED | zero ra|dec|focus\n  reference clear focus\n  stop ra|dec|focus|mount|all\n  tracking start|stop | tracking rate --mhz SIGNED\n  lease acquire|renew ra|dec|focus --ttl-ms N | lease release ra|dec|focus\n  config set ra|dec|focus [--max-rate-mhz N] [--accel-mhz-per-s N]\n                   [--limits=true|false --low-steps N --high-steps N]\n  config set focus [--hold-mode AUTO_OFF|HOLD] [--off-delay-ms N]\n                   [--settle-ms N] [--max-finite-steps N] (also max-rate/accel/limits)\n  config set heartbeat|telemetry --ms N\n  operations get|wait ID  (operation ID is an alias for operations get ID)\n  watch [telemetry|events] [--after-sequence N]\nRA/DEC positions are STEP; FOCUS positions are HALF STEPS. Rates use corresponding milli-Hz.\nFOCUS move/move-to require a lease. MOVE_TO requires explicit software reference; no homing.\nDurations are ms; no millimetres or physical in/out are assumed.\nLegacy numeric arguments are accepted for rate/move/move-to/pulse/position.\nNo auto-ARM or direct Serial access. SIMULATED is reported from the service.\nRPC timeout/cancellation does not prove that the controller or motion stopped.\nStop RA clears tracking intent; stop DEC does not. Stop tracking affects RA only.\n"
+        },
+        {
+          "argv": [
+            "/home/codex/telescope/apps/mount-service/bin/mountctl",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "mountctl 1.1.0\n",
+          "stderr": ""
+        }
+      ],
+      "safe_cli_created_files": false,
+      "source_unchanged_after_audit": true,
+      "raw_prefix": "build-mountctl-83b8cfa69980"
+    },
+    "wasd": {
+      "path": "/home/codex/telescope/apps/wasd/bin/wasd",
+      "version": "0.2.0",
+      "version_stdout": "eq3-wasd 0.2.0",
+      "sha256": "39bf50f01da201bfcfd5021b50e91e43990b639844832c66deb6580b6a636ac0",
+      "bytes": 38201752,
+      "started_utc": "2026-12-02T12:52:43.655009+00:00",
+      "finished_utc": "2026-12-02T12:52:46.207322+00:00",
+      "build_command": [
+        "go",
+        "build",
+        "-trimpath",
+        "-mod=readonly",
+        "-tags",
+        "x11",
+        "-ldflags",
+        "-X main.version=0.2.0",
+        "-o",
+        "bin/wasd",
+        "./cmd/wasd"
+      ],
+      "environment": {
+        "CGO_ENABLED": "1",
+        "GOOS": "linux",
+        "GOARCH": "amd64",
+        "GOAMD64": "v1",
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOWORK": "off"
+      },
+      "build_exit": 0,
+      "elf_profile": "dynamic CGO1/Fyne/X11; historical ABI preflight only",
+      "safe_cli": [
+        {
+          "argv": [
+            "/home/codex/telescope/apps/wasd/bin/wasd",
+            "--help"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "Usage of /home/codex/telescope/apps/wasd/bin/wasd:\n  -config string\n    \tlocal preferences JSON (default: user config/eq3-wasd/preferences.json)\n  -socket string\n    \tprivate Mount Service Unix socket override\n  -version\n    \tprint version and exit\n"
+        },
+        {
+          "argv": [
+            "/home/codex/telescope/apps/wasd/bin/wasd",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "eq3-wasd 0.2.0\n",
+          "stderr": ""
+        }
+      ],
+      "safe_cli_created_files": false,
+      "source_unchanged_after_audit": true,
+      "raw_prefix": "build-wasd-39bf50f01da2"
+    }
+  },
+  "source_unchanged_after_all_builds": true,
+  "kepler_firmware_reference": {
+    "version": "1.1.0/proto1",
+    "elf_sha256": "71eb9df9c958c6437d67a237bd71f2870416734c85aa302b11b06cd82d52f79d",
+    "hex_sha256": "0943692afb5dbb366627d00320991ca292b7d735231684174d1acebe7da09db8",
+    "scope": "reference only; no AVR rebuild/upload by this owner"
+  },
+  "finished_utc": "2026-12-02T12:52:46.207812+00:00"
+}

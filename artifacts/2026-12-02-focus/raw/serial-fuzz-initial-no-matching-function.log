@@ -1,0 +1,3 @@
+testing: warning: no fuzz tests to fuzz
+PASS
+ok  	mount-service/internal/serial	0.001s

@@ -1,0 +1,6 @@
+/tmp/eq3-wasd-focus-fix-6m_kos4i/wasd --version
+EXIT=0
+STDOUT:
+eq3-wasd 0.1.1-dev
+
+STDERR:

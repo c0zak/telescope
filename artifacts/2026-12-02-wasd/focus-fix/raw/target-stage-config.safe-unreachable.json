@@ -1,0 +1,15 @@
+{
+  "socket": "/tmp/eq3-wasd-focus-fix-6m_kos4i/synthetic-only-NO-SERVER.sock",
+  "identity_file": "/tmp/eq3-wasd-focus-fix-6m_kos4i/private-client/identity.json",
+  "invert_ra": false,
+  "invert_dec": false,
+  "rate_ra_mhz": 100000,
+  "rate_dec_mhz": 50000,
+  "precision_factor": 0.2,
+  "speed_step": 1.25,
+  "rpc_deadline_ms": 1500,
+  "poll_interval_ms": 200,
+  "stale_after_ms": 3000,
+  "lease_ttl_ms": 2000,
+  "renew_every_ms": 400
+}

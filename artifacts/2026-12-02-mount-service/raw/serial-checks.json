@@ -1,0 +1,68 @@
+{
+  "scope": "synthetic only: in-memory wire controller and owned /dev/ptmx PTYs; no real Arduino/SSH",
+  "checks": [
+    {
+      "name": "native",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./internal/serial"
+      ],
+      "exit_code": 0,
+      "seconds": 3.295,
+      "log": "serial-native.log"
+    },
+    {
+      "name": "fuzz",
+      "command": [
+        "go",
+        "test",
+        "-run=^$",
+        "-fuzz=FuzzFrameBounded",
+        "-fuzztime=3s",
+        "-parallel=2",
+        "./internal/serial"
+      ],
+      "exit_code": 0,
+      "seconds": 8.648,
+      "log": "serial-fuzz.log"
+    },
+    {
+      "name": "race",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "./internal/serial"
+      ],
+      "exit_code": 0,
+      "seconds": 4.999,
+      "log": "serial-race.log"
+    },
+    {
+      "name": "vet",
+      "command": [
+        "go",
+        "vet",
+        "./internal/serial"
+      ],
+      "exit_code": 0,
+      "seconds": 0.14,
+      "log": "serial-vet.log"
+    }
+  ],
+  "source_sha256": {
+    "apps/mount-service/internal/serial/adapter.go": "e11ca4e3b4e6255692285df5ffc191278ec9f22a48094f71035b229be90caf69",
+    "apps/mount-service/internal/serial/adapter_test.go": "0e2687dcaaf5c94fa3de575c271c668930751c8b55dd8d054bf0ca2ca35e6f23",
+    "apps/mount-service/internal/serial/codec.go": "9cb3301aa4df83dd79f87454b97e048b110f686075f5fbb7abc7bd2db0028bd3",
+    "apps/mount-service/internal/serial/failures_test.go": "371837407a481e56305eeff99f91e7f02174021bbe94fb62a4cf41b3d14b69b3",
+    "apps/mount-service/internal/serial/simulator.go": "157ed5f36e0d2d083bec7fea3dabaf7b5781aba0ff5130dd7e55f9eda35b47f0",
+    "apps/mount-service/internal/serial/telemetry_test.go": "92ab0d7d1de321d225e2ed0c68ac3396b4c78bbd79c9ad5474ef3fd99ae187a8",
+    "apps/mount-service/internal/serial/tty_linux.go": "b29cdffa1cb3b88c87b2a226a9d336fd3c7ee95635d93d44e22e7143714c120e",
+    "apps/mount-service/internal/serial/tty_linux_test.go": "4d73d63a58a6bc056b446e96198c033600d26d4f62a53c4b331755ec2407d40a"
+  },
+  "native_test_count": 18
+}

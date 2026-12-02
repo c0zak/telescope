@@ -1,0 +1,46 @@
+{
+  "checked_at_utc": "2026-12-01T22:29:38.918623+00:00",
+  "scope": "local ELF/buildinfo/identity and help/version only; no SSH, target, serial or normal daemon run",
+  "binaries": {
+    "mount-service": {
+      "path": "/home/codex/telescope/apps/mount-service/bin/mount-service",
+      "size_bytes": 15905303,
+      "size_mib": 15.168,
+      "sha256": "6710993064a0430c623a9e3ecd0f84eb539465b7b3fa9aa8147196e39b25ee68",
+      "static_elf_x86_64": true,
+      "cgo_enabled": false,
+      "go_version": "1.24.4",
+      "goos": "linux",
+      "goarch": "amd64",
+      "goamd64": "v1",
+      "trimpath": true,
+      "pt_interp": false,
+      "dt_needed": false,
+      "glibc_symbol_versions_required": false,
+      "help_exit": 0,
+      "version_exit": 0,
+      "version": "mount-service 0.1.0-dev",
+      "temporary_state_files_created": false
+    },
+    "mountctl": {
+      "path": "/home/codex/telescope/apps/mount-service/bin/mountctl",
+      "size_bytes": 15499016,
+      "size_mib": 14.781,
+      "sha256": "f12a5c4653113fb892de95ec9a50465f2b7f6cdbbddef0852d8b5d3f00330662",
+      "static_elf_x86_64": true,
+      "cgo_enabled": false,
+      "go_version": "1.24.4",
+      "goos": "linux",
+      "goarch": "amd64",
+      "goamd64": "v1",
+      "trimpath": true,
+      "pt_interp": false,
+      "dt_needed": false,
+      "glibc_symbol_versions_required": false,
+      "help_exit": 0,
+      "version_exit": null,
+      "version": "not implemented by mountctl",
+      "temporary_state_files_created": false
+    }
+  }
+}

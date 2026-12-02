@@ -1,0 +1,19 @@
+{
+  "head": "d8e7b8e2105bd0b3ecf0f8eb72606496ae48cb3e",
+  "branch": "master",
+  "remotes": "",
+  "worktrees": "/home/codex/telescope  d8e7b8e [master]\n",
+  "tracked_count": 661,
+  "new_nonignored_count": 2110,
+  "modified_count": 12,
+  "excluded_new_count": 264,
+  "excluded_new_bytes": 83218430,
+  "proposed_stage_count_including_pending_docs": 1865,
+  "proposed_stage_existing_bytes": 22643670,
+  "already_tracked_firmware_build_count": 88,
+  "already_tracked_elf_count": 45,
+  "mutation_performed": "Approved .gitignore and explicit first staging; no commit/deletion/remote/hardware",
+  "final_stage_path_count": 1869,
+  "final_stage_input_bytes": 22894872,
+  "candidate_preservation": "two explicit WIP ELF/HEX exceptions plus descriptor"
+}

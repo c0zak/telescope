@@ -1,0 +1,119 @@
+{
+  "info": {
+    "author": "Fredrik Ahlberg (themadinventor), Angus Gratton (projectgus), Espressif Systems",
+    "author_email": null,
+    "bugtrack_url": null,
+    "classifiers": [
+      "Development Status :: 5 - Production/Stable",
+      "Environment :: Console",
+      "Intended Audience :: Developers",
+      "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
+      "Natural Language :: English",
+      "Operating System :: MacOS :: MacOS X",
+      "Operating System :: Microsoft :: Windows",
+      "Operating System :: POSIX",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.7",
+      "Programming Language :: Python :: 3.8",
+      "Programming Language :: Python :: 3.9",
+      "Topic :: Software Development :: Embedded Systems"
+    ],
+    "description": "# esptool.py\n\nA Python-based, open-source, platform-independent utility to communicate with the ROM bootloader in Espressif chips.\n\n[![Test esptool](https://github.com/espressif/esptool/actions/workflows/test_esptool.yml/badge.svg?branch=master)](https://github.com/espressif/esptool/actions/workflows/test_esptool.yml) [![Build esptool](https://github.com/espressif/esptool/actions/workflows/build_esptool.yml/badge.svg?branch=master)](https://github.com/espressif/esptool/actions/workflows/build_esptool.yml)\n\n## Documentation\n\nVisit the [documentation](https://docs.espressif.com/projects/esptool/) or run `esptool.py -h`.\n\n## Contribute\n\nIf you're interested in contributing to esptool.py, please check the [contributions guide](https://docs.espressif.com/projects/esptool/en/latest/contributing.html).\n\n## About\n\nesptool.py was initially created by Fredrik Ahlberg (@[themadinventor](https://github.com/themadinventor/)), and later maintained by Angus Gratton (@[projectgus](https://github.com/projectgus/)). It is now supported by Espressif Systems. It has also received improvements from many members of the community.\n\n## License\n\nThis document and the attached source code are released as Free Software under GNU General Public License Version 2 or later. See the accompanying [LICENSE file](https://github.com/espressif/esptool/blob/master/LICENSE) for a copy.\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": [
+      "License-File"
+    ],
+    "home_page": null,
+    "keywords": null,
+    "license": "GPLv2+",
+    "license_expression": null,
+    "license_files": null,
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "esptool",
+    "package_url": "https://pypi.org/project/esptool/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/esptool/",
+    "project_urls": {
+      "Changelog": "https://github.com/espressif/esptool/blob/master/CHANGELOG.md",
+      "Documentation": "https://docs.espressif.com/projects/esptool/",
+      "Homepage": "https://github.com/espressif/esptool/",
+      "Source": "https://github.com/espressif/esptool/",
+      "Tracker": "https://github.com/espressif/esptool/issues/"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/esptool/4.10.0/",
+    "requires_dist": [
+      "bitstring!=4.2.0,>=3.1.6",
+      "cryptography>=2.1.4",
+      "ecdsa>=0.16.0",
+      "pyserial>=3.3",
+      "reedsolo<1.8,>=1.5.3",
+      "PyYAML>=5.1",
+      "intelhex",
+      "argcomplete>=3; sys_platform != \"win32\"",
+      "pyelftools; extra == \"dev\"",
+      "coverage~=6.0; extra == \"dev\"",
+      "pre-commit; extra == \"dev\"",
+      "pytest; extra == \"dev\"",
+      "pytest-rerunfailures; extra == \"dev\"",
+      "requests; extra == \"dev\"",
+      "commitizen; extra == \"dev\"",
+      "python-pkcs11; extra == \"hsm\""
+    ],
+    "requires_python": ">=3.7",
+    "summary": "A serial utility to communicate & flash code to Espressif chips.",
+    "version": "4.10.0",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 44099405,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "espressif"
+      },
+      {
+        "role": "Maintainer",
+        "user": "radim"
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": "",
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "11b89368f73ec9ec3d9e668c6cf297c7c2dd4bcaeec689677f71e883e573d098",
+        "md5": "37af93765b0531b40fadb6f76ad086ba",
+        "sha256": "e2e8f4faa4016198f573ce346ee2a8bb817f71f15065d1b7b860f3f4899e3c1e"
+      },
+      "downloads": -1,
+      "filename": "esptool-4.10.0.tar.gz",
+      "has_sig": false,
+      "md5_digest": "37af93765b0531b40fadb6f76ad086ba",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.7",
+      "size": 473078,
+      "upload_time": "2025-09-16T11:20:01",
+      "upload_time_iso_8601": "2025-09-16T11:20:01.150620Z",
+      "url": "https://files.pythonhosted.org/packages/11/b8/9368f73ec9ec3d9e668c6cf297c7c2dd4bcaeec689677f71e883e573d098/esptool-4.10.0.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

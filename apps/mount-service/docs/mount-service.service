@@ -1,0 +1,17 @@
+# User unit template only: not installed or enabled by this project task.
+# Hardware use requires operator return, manager GO, and an explicitly prepared config.
+[Unit]
+Description=EQ3 Mount Service (private Unix gRPC)
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/mount-service --config %h/.config/mount-service/config.json
+RuntimeDirectory=mount-service
+RuntimeDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+Restart=on-failure
+TimeoutStopSec=5
+
+[Install]
+WantedBy=default.target

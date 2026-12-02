@@ -1,0 +1,122 @@
+{
+  "binary": {
+    "path": "/home/codex/telescope/apps/mount-service/bin/mount-service",
+    "version": "1.2.1",
+    "version_stdout": "mount-service 1.2.1",
+    "sha256": "5f5e0ec820b91eff028f6d1cbf6ae6dafca6f78b01f488fdb5b6ddd28514687e",
+    "bytes": 15978598,
+    "started_utc": "2026-12-02T18:55:43.380734+00:00",
+    "finished_utc": "2026-12-02T18:55:44.155386+00:00",
+    "build_command": [
+      "go",
+      "build",
+      "-trimpath",
+      "-mod=readonly",
+      "-ldflags",
+      "-X main.version=1.2.1",
+      "-o",
+      "bin/mount-service",
+      "./cmd/mount-service"
+    ],
+    "environment": {
+      "CGO_ENABLED": "0",
+      "GOOS": "linux",
+      "GOARCH": "amd64",
+      "GOAMD64": "v1",
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOWORK": "off"
+    },
+    "build_exit": 0,
+    "elf_profile": "static CGO0/noGLIBC",
+    "safe_cli": [
+      {
+        "argv": [
+          "/home/codex/telescope/apps/mount-service/bin/mount-service",
+          "--help"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "Usage of /home/codex/telescope/apps/mount-service/bin/mount-service:\n  -config string\n    \tJSON configuration file\n  -confirmed-firmware\n    \toperator confirms this explicit device was flashed and verified with compatible EQ3Controller firmware\n  -port string\n    \texplicit verified Uno by-id path\n  -simulate\n    \tuse only the in-process synthetic controller; never open a hardware port\n  -socket string\n    \tprivate Unix socket override\n  -trace-serial\n    \tbounded nonblocking debug serial trace\n  -version\n    \tprint version and exit without opening any port\n"
+      },
+      {
+        "argv": [
+          "/home/codex/telescope/apps/mount-service/bin/mount-service",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": "mount-service 1.2.1\n",
+        "stderr": ""
+      }
+    ],
+    "safe_cli_created_files": false,
+    "source_unchanged_after_audit": true,
+    "raw_prefix": "build-mount-service-5f5e0ec820b9"
+  },
+  "read_checks": {
+    "file": {
+      "argv": [
+        "file",
+        "/home/codex/telescope/apps/mount-service/bin/mount-service"
+      ],
+      "exit": 0,
+      "stdout": "/home/codex/telescope/apps/mount-service/bin/mount-service: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=c723d1755cbb5bd23c231c6e8909d33ac2025f10, with debug_info, not stripped\n",
+      "stderr": ""
+    },
+    "header": {
+      "argv": [
+        "readelf",
+        "-W",
+        "-h",
+        "/home/codex/telescope/apps/mount-service/bin/mount-service"
+      ],
+      "exit": 0,
+      "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              EXEC (Executable file)\n  Machine:                           Advanced Micro Devices X86-64\n  Version:                           0x1\n  Entry point address:               0x47c7c0\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          400 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         6\n  Size of section headers:           64 (bytes)\n  Number of section headers:         25\n  Section header string table index: 22\n",
+      "stderr": ""
+    },
+    "program": {
+      "argv": [
+        "readelf",
+        "-W",
+        "-l",
+        "/home/codex/telescope/apps/mount-service/bin/mount-service"
+      ],
+      "exit": 0,
+      "stdout": "\nElf file type is EXEC (Executable file)\nEntry point 0x47c7c0\nThere are 6 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  PHDR           0x000040 0x0000000000400040 0x0000000000400040 0x000150 0x000150 R   0x1000\n  NOTE           0x000f78 0x0000000000400f78 0x0000000000400f78 0x000064 0x000064 R   0x4\n  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x4b26d1 0x4b26d1 R E 0x1000\n  LOAD           0x4b3000 0x00000000008b3000 0x00000000008b3000 0x5335e0 0x5335e0 R   0x1000\n  LOAD           0x9e7000 0x0000000000de7000 0x0000000000de7000 0x069960 0x09aff0 RW  0x1000\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x8\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .note.go.buildid \n   02     .text .note.gnu.build-id .note.go.buildid \n   03     .rodata .typelink .itablink .gosymtab .gopclntab \n   04     .go.buildinfo .go.fipsinfo .noptrdata .data .bss .noptrbss \n   05     \n",
+      "stderr": ""
+    },
+    "dynamic": {
+      "argv": [
+        "readelf",
+        "-W",
+        "-d",
+        "/home/codex/telescope/apps/mount-service/bin/mount-service"
+      ],
+      "exit": 0,
+      "stdout": "\nThere is no dynamic section in this file.\n",
+      "stderr": ""
+    },
+    "versions": {
+      "argv": [
+        "readelf",
+        "-W",
+        "-V",
+        "/home/codex/telescope/apps/mount-service/bin/mount-service"
+      ],
+      "exit": 0,
+      "stdout": "\nNo version information found in this file.\n",
+      "stderr": ""
+    },
+    "buildinfo": {
+      "argv": [
+        "go",
+        "version",
+        "-m",
+        "/home/codex/telescope/apps/mount-service/bin/mount-service"
+      ],
+      "exit": 0,
+      "stdout": "/home/codex/telescope/apps/mount-service/bin/mount-service: go1.24.4\n\tpath\tmount-service/cmd/mount-service\n\tmod\tmount-service\tv0.0.0-20261201214926-d8e7b8e2105b+dirty\t\n\tdep\tgolang.org/x/net\tv0.42.0\th1:jzkYrhi3YQWD6MLBJcsklgQsoAcw89EcZbJw8Z614hs=\n\tdep\tgolang.org/x/sys\tv0.34.0\th1:H5Y5sJ2L2JRdyv7ROF1he/lPdvFsd0mJHFw2ThKHxLA=\n\tdep\tgolang.org/x/text\tv0.27.0\th1:4fGWRpyh641NLlecmyl4LOe6yDdfaYNrGb2zdfo4JV4=\n\tdep\tgoogle.golang.org/genproto/googleapis/rpc\tv0.0.0-20250804133106-a7a43d27e69b\th1:zPKJod4w6F1+nRGDI9ubnXYhU9NSWoFAijkHkUXeTK8=\n\tdep\tgoogle.golang.org/grpc\tv1.76.0\th1:UnVkv1+uMLYXoIz6o7chp59WfQUYA2ex/BXQ9rHZu7A=\n\tdep\tgoogle.golang.org/protobuf\tv1.36.10\th1:AYd7cD/uASjIL6Q9LiTjz8JLcrh/88q5UObnmY3aOOE=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n\tbuild\tvcs=git\n\tbuild\tvcs.revision=d8e7b8e2105bd0b3ecf0f8eb72606496ae48cb3e\n\tbuild\tvcs.time=2026-12-01T21:49:26Z\n\tbuild\tvcs.modified=true\n",
+      "stderr": ""
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "renderer": "PyMuPDF1.26.7",
+  "python": "/home/codex/telescope/.local-tools/pinout-docs-venv/bin/python",
+  "wheel_bytes": 24115727,
+  "wheel_requires_dist": [],
+  "pdf_url": "https://files.waveshare.com/wiki/ESP32-C6-Pico/ESP32-C6-Pico-Sch.pdf",
+  "pdf_sha256": "a9ebd83d8aed37772a2c62bb6527f7eb8f55bcd98220a441f22005595bc80068",
+  "pages": 1,
+  "page1_dimensions_points": [
+    0.0,
+    0.0,
+    842.0,
+    595.0
+  ],
+  "png_dpi": 240,
+  "png_path": "artifacts/2026-12-02-esp32-c6-design/raw/schematic-page1-240dpi.png",
+  "svg_path": "artifacts/2026-12-02-esp32-c6-design/raw/schematic-page1.svg",
+  "wheel_sha256": "69dfc78f206a96e5b3ac22741263ebab945fdf51f0dbe7c5757c3511b23d9d72"
+}

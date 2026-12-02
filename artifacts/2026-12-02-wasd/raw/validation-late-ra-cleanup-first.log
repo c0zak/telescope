@@ -1,0 +1,8 @@
+COMMAND: ['go', 'test', '-mod=readonly', './internal/acceptance', '-run', 'TestLateRaAcquireCleanup', '-count=1', '-v', '-timeout=20s']
+=== RUN   TestLateRaAcquireCleanupAfterTrackingOffPreservesDecLease
+--- PASS: TestLateRaAcquireCleanupAfterTrackingOffPreservesDecLease (0.22s)
+PASS
+ok  	wasd/internal/acceptance	0.223s
+
+EXIT: 0
+WALL_SECONDS: 0.765

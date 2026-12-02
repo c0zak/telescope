@@ -1,0 +1,8 @@
+d02f8f3aedaabce98cf4342c58ec5951f31eee1fd733a93ac2c4127a41e00a2a  artifacts/2026-12-02-focus/toolkit-probe
+7b8867b79142ac92e4fb6bbc7ae3c598392a4b0ec1eb60e018f2645ce36af84e  artifacts/2026-12-02-focus/toolkit-source/focus.go
+0e826b00f6bf1103716c021a768675c5316ce3a6742b8d28556ba73fd1818b49  artifacts/2026-12-02-focus/toolkit-source/focus_probe.go
+b0f6f844867d0dda3885dc7509b7188abd5eb24aea8e66dc73ffc5a9d7a6c169  artifacts/2026-12-02-focus/toolkit-source/focus_test.go
+347eaffe96a961d40e44de1f818d330fc768afa8fefd1d0ed35396c79099e2f9  artifacts/2026-12-02-focus/toolkit-source/input.go
+4e4a708ad3bff816bb22f0087cc1dec48fface89a80e888ff79a4e2c7af17eb7  artifacts/2026-12-02-focus/toolkit-source/probe-main.go
+3f5ee34ca9a281a6bfc3fd9dbb7838c6eb70e7cae56904f31a6b44789e089ab4  artifacts/2026-12-02-focus/toolkit-source/window.go
+49a447f715b02338ba6f8973322fc7835e33e8288d856c6fadcdfb54314a34cb  artifacts/2026-12-02-focus/toolkit-source/window_test.go

@@ -11,3 +11,17 @@
 *.test
 coverage.out
 coverage.html
+
+# Firmware compilation outputs (historically tracked files need a separate cleanup).
+/firmware/.build/
+
+# Generated artifact executables/images; retain human evidence and source archives.
+/artifacts/**/toolkit-probe
+/artifacts/**/firmware-probe
+/artifacts/**/*.elf
+/artifacts/**/*.hex
+/artifacts/**/*.eep
+
+# Explicit small WIP snapshots preserved before the reviewed Mega cleanup.
+!/artifacts/2026-12-03-mega-cleanup/candidate/*.elf
+!/artifacts/2026-12-03-mega-cleanup/candidate/*.hex

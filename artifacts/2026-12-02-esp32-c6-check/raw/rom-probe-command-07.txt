@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/home/vmotchenko/.local/venvs/esptool/bin/esptool",
+    "--chip",
+    "esp32c6",
+    "--port",
+    "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_54:32:04:29:55:94-if00",
+    "--baud",
+    "115200",
+    "--connect-attempts",
+    "1",
+    "--no-stub",
+    "--before",
+    "no-reset",
+    "--after",
+    "no-reset",
+    "flash-id"
+  ],
+  "started": "2026-12-02T22:26:11.095613+03:00",
+  "finished": "2026-12-02T22:26:11.220627+03:00",
+  "exit": 0,
+  "stdout": "esptool v5.7.0\nSerial port /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_54:32:04:29:55:94-if00:\nNOTE: Pre-connection option \"no-reset\" was selected. Connection may fail if the chip is not in bootloader or flasher stub mode.\nConnecting...\nConnected to ESP32-C6 on /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_54:32:04:29:55:94-if00:\nChip type:          ESP32-C6FH4 (QFN32) (revision v0.1)\nFeatures:           Wi-Fi 6, BT 5 (LE), IEEE802.15.4, Single Core + LP Core, 160MHz, Embedded Flash 4MB\nCrystal frequency:  40MHz\nUSB mode:           USB-Serial/JTAG\nMAC:                54:32:04:ff:fe:29:55:94\nBASE MAC:           54:32:04:29:55:94\nMAC_EXT:            ff:fe\n\n\nEnabling default SPI flash mode...\nFlash Memory Information:\n=========================\nManufacturer: 20\nDevice: 4016\nDetected flash size: 4MB\n\nStaying in bootloader.\n",
+  "stderr": ""
+}

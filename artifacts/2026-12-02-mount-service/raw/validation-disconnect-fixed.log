@@ -1,0 +1,24 @@
+COMMAND: ['go', 'test', '-mod=readonly', '-count=1', '-timeout=20s', '-v', './internal/acceptance', '-run', '^TestAllStopSafetyAndLinkEventsClearTrackingIntent$']
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_TRACKING
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_MOUNT
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_ALL
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/EMERGENCY_STOP
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/DISARM
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/disconnect_immediately_after_start
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/MCU_BOOT
+=== RUN   TestAllStopSafetyAndLinkEventsClearTrackingIntent/UNCERTAIN
+--- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent (0.05s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_TRACKING (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_MOUNT (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/STOP_ALL (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/EMERGENCY_STOP (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/DISARM (0.01s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/disconnect_immediately_after_start (0.00s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/MCU_BOOT (0.00s)
+    --- PASS: TestAllStopSafetyAndLinkEventsClearTrackingIntent/UNCERTAIN (0.00s)
+PASS
+ok  	mount-service/internal/acceptance	0.057s
+
+EXIT: 0
+WALL_SECONDS: 0.475

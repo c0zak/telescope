@@ -1,0 +1,83 @@
+{
+  "at_utc": "2026-12-02T18:55:22.450936+00:00",
+  "scope": "local read-only; cached AVRcore1.8.8 exact FQBN arduino:avr:mega:cpu=atmega2560; no package installation/discovery/firmwarebuild",
+  "pinmap": {
+    "22": {
+      "port": "PA",
+      "bit": 0
+    },
+    "23": {
+      "port": "PA",
+      "bit": 1
+    },
+    "24": {
+      "port": "PA",
+      "bit": 2
+    },
+    "25": {
+      "port": "PA",
+      "bit": 3
+    },
+    "26": {
+      "port": "PA",
+      "bit": 4
+    },
+    "27": {
+      "port": "PA",
+      "bit": 5
+    },
+    "37": {
+      "port": "PC",
+      "bit": 0
+    },
+    "36": {
+      "port": "PC",
+      "bit": 1
+    },
+    "35": {
+      "port": "PC",
+      "bit": 2
+    },
+    "34": {
+      "port": "PC",
+      "bit": 3
+    },
+    "42": {
+      "port": "PL",
+      "bit": 7
+    }
+  },
+  "pinmap_source": "/home/codex/telescope/.local-tools/arduino/data/packages/arduino/hardware/avr/1.8.8/variants/mega/pins_arduino.h",
+  "source_sha256": "d563f983b968f8859b667bf586a6bea48de49c1a80621d40f1c60181b28cc8a3",
+  "commands": [
+    {
+      "argv": [
+        "go",
+        "version"
+      ],
+      "exit": 0,
+      "stdout": "go version go1.24.4 linux/amd64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "gcc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "pkg-config",
+        "--modversion",
+        "gl",
+        "x11"
+      ],
+      "exit": 0,
+      "stdout": "1.2\n1.8.12\n",
+      "stderr": ""
+    }
+  ]
+}
