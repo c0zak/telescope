@@ -1,0 +1,1 @@
+{"kind":"info","data":{"service_instance_id":"a7f07e05-ba04-4572-bc97-1debde9ee527","firmware":"1.3.0","protocol":1,"board":"MEGA2560","axes":["RA","DEC","FOCUS"],"capabilities":{"eeprom":false,"estop":true,"focus":true,"heaters":false,"hw_wdt":false,"move":true,"move_to":true,"pulse":true,"ramp":true,"rate":true,"stop":true},"simulated":true}}

@@ -172,7 +172,7 @@ func newFocusRuntime(t *testing.T, bin string, wrap func(*client.Client) client.
 	t.Cleanup(func() { r.observer.Close() })
 	// Mega port acceptance: exact current identity must be read before any mutation.
 	info := r.read().Info
-	if info == nil || !info.Simulated || info.Board != "MEGA2560" || info.Firmware != "1.2.1" || info.Protocol != 1 {
+	if info == nil || !info.Simulated || info.Board != "MEGA2560" || info.Firmware != "1.3.0" || info.Protocol != 1 {
 		t.Fatalf("current synthetic service identity is not the approved Mega profile: %v", info)
 	}
 	return r

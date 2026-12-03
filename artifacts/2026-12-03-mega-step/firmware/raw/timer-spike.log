@@ -1,0 +1,117 @@
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+PASS PWM OC/top-update/stop; edges=26 TOV=25
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+PASS normal compare SET/CLEAR STOP 50 phase offsets
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+PASS masked ISR has no repeated rising
+Loaded 1082 .text at address 0x0
+Loaded 2 .data
+EDGE 23260 1 pc 3fe
+EDGE 544340 0 pc 3fe
+EDGE 547548 1 pc 404
+EDGE 1068628 0 pc 404
+EDGE 1071836 1 pc 402
+EDGE 1592916 0 pc 402
+EDGE 1596125 1 pc 3fe
+FAIL masked compare coalescing extra rising

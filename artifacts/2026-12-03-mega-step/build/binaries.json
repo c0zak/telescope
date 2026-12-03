@@ -1,0 +1,101 @@
+{
+  "status": "LOCAL HOST BUILD/ELF/SAFE-CLI AUDIT PASS; WIP NOT HARDWARE/RELEASE VALIDATION",
+  "built_at": "2026-12-02T21:56:15.481342+00:00",
+  "source_inputs": 45,
+  "source_unchanged": true,
+  "binaries": [
+    {
+      "name": "mount-service",
+      "version": "1.3.0",
+      "path": "apps/mount-service/bin/mount-service",
+      "argv": [
+        "go",
+        "build",
+        "-mod=readonly",
+        "-buildvcs=false",
+        "-trimpath",
+        "-ldflags",
+        "-X main.version=1.3.0",
+        "-o",
+        "/home/codex/telescope/apps/mount-service/bin/mount-service",
+        "./cmd/mount-service"
+      ],
+      "env": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "CGO_ENABLED": "0",
+        "GOOS": "linux",
+        "GOARCH": "amd64",
+        "GOAMD64": "v1"
+      },
+      "rc": 0,
+      "seconds": 0.47,
+      "size_bytes": 15978598,
+      "sha256": "625bb8afa5fb34a7849684abf7df3ddef66edd952544d811523f94ca89a410b3"
+    },
+    {
+      "name": "mountctl",
+      "version": "1.3.0",
+      "path": "apps/mount-service/bin/mountctl",
+      "argv": [
+        "go",
+        "build",
+        "-mod=readonly",
+        "-buildvcs=false",
+        "-trimpath",
+        "-ldflags",
+        "-X main.version=1.3.0",
+        "-o",
+        "/home/codex/telescope/apps/mount-service/bin/mountctl",
+        "./cmd/mountctl"
+      ],
+      "env": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "CGO_ENABLED": "0",
+        "GOOS": "linux",
+        "GOARCH": "amd64",
+        "GOAMD64": "v1"
+      },
+      "rc": 0,
+      "seconds": 0.531,
+      "size_bytes": 15514188,
+      "sha256": "45aea41942492ce780ac5ef1859905421a2cce3d6bc852f3929951d971d473ea"
+    },
+    {
+      "name": "wasd",
+      "version": "0.2.3",
+      "path": "apps/wasd/bin/wasd",
+      "argv": [
+        "go",
+        "build",
+        "-mod=readonly",
+        "-buildvcs=false",
+        "-trimpath",
+        "-tags",
+        "x11",
+        "-ldflags",
+        "-X main.version=0.2.3",
+        "-o",
+        "/home/codex/telescope/apps/wasd/bin/wasd",
+        "./cmd/wasd"
+      ],
+      "env": {
+        "GOTOOLCHAIN": "local",
+        "GOPROXY": "off",
+        "GOSUMDB": "off",
+        "CGO_ENABLED": "1",
+        "GOOS": "linux",
+        "GOARCH": "amd64",
+        "GOAMD64": "v1"
+      },
+      "rc": 0,
+      "seconds": 1.639,
+      "size_bytes": 38201576,
+      "sha256": "10020ca97e0264f93a9c7d9b27c3d0aa9eb709866d30874ebe925aa2d8764fe0"
+    }
+  ],
+  "audit": "abi.json"
+}

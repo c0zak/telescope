@@ -1,0 +1,13 @@
+{
+  "firmware/EQ3Controller/BoardConfig.h": "d9e000e89d13c94bd941c88fb21802ddb1f783238668caebd075bfb1ba821719",
+  "firmware/EQ3Controller/BoardIO.h": "15e31bcfa5bfdaf39ede7c750acec170c83c327ee4504d09c5500dc67ace0e7e",
+  "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c",
+  "firmware/EQ3Controller/EQ3Controller.ino": "501a2fef0f48ff752c4f873df7e249c4477d78846ff21154f7a793fc75e8c392",
+  "firmware/EQ3Controller/Focus.cpp": "24f29ec80e4e16a02cf3d4633588ac4cb02b2d8b100f3435786751efe518dae1",
+  "firmware/EQ3Controller/Motion.cpp": "20d3dd0d3bd341d70218d27686496ea29d9164450935c5070f42e9136c8d96ab",
+  "firmware/EQ3Controller/Motion.h": "3a0241657568f6b89d663a38e4adb854a4cd7f0a73d10e55a36a9ac11a681d89",
+  "firmware/EQ3Controller/SerialProtocol.cpp": "0a287f093e2f965c4ff481f0ed3f75994d9af101c783500d549c827494fefa35",
+  "firmware/EQ3Controller/SerialProtocol.h": "50da20bb1634f89ae3b886ebb44153b35fa538d7385dbd1948b0b21139895fde",
+  "firmware/EQ3Controller/StepHardware.cpp": "f7bd678434e4d03a5353b5d0d16e4d451039e55ef6a2f206c516f656dc778575",
+  "firmware/EQ3Controller/StepHardware.h": "0df1c5e7d47a43f178db9ee072a3bedb3f04fb0c710b0f0ec5b8e9c7cd4c7606"
+}

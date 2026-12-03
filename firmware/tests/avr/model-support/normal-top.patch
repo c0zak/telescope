@@ -1,0 +1,16 @@
+--- avr_timer_v1.6.original.c
++++ avr_timer_calibrated.c
+@@ -115,6 +115,13 @@
+ 		uint8_t comp)
+ {
+ 	avr_t * avr = p->io.avr;
++
++	// Local simulator calibration: Normal/CTC do not change OC at TOP.
++	// Datasheet 17.9.1/17.11 COM non-PWM table; only PWM has TOP actions.
++	if (p->wgm_op_mode_kind != avr_timer_wgm_pwm &&
++		p->wgm_op_mode_kind != avr_timer_wgm_fc_pwm &&
++		p->wgm_op_mode_kind != avr_timer_wgm_fast_pwm)
++		return;
+ 
+ 	// check output compare mode and set/clear pins
+ 	uint8_t mode = avr_regbit_get(avr, p->comp[comp].com);

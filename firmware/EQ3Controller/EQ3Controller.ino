@@ -4,24 +4,6 @@
 #include "BoardIO.h"
 #include "SerialProtocol.h"
 
-#if defined(__AVR_ATmega2560__)
-// AVR crt falls through .init3 after stack/zero-register setup and before
-// data/bss/constructors. No RAM/global access, calls, RET, or I-bit change.
-// r24 is startup scratch; r1 and SREG I are preserved. Other PL bits survive.
-void eq3EarlyLogicalHigh() __attribute__((naked,used,section(".init3")));
-void eq3EarlyLogicalHigh() {
-  asm volatile(
-    "lds r24, %[port]\n\t"
-    "ori r24, 0x80\n\t"
-    "sts %[port], r24\n\t"
-    "lds r24, %[ddr]\n\t"
-    "ori r24, 0x80\n\t"
-    "sts %[ddr], r24\n\t"
-    : : [port] "n" (_SFR_MEM_ADDR(PORTL)), [ddr] "n" (_SFR_MEM_ADDR(DDRL))
-    : "r24", "memory");
-}
-#endif
-
 eq3::Motion motion;
 eq3::SerialProtocol protocol(motion);
 
@@ -42,6 +24,11 @@ ISR(TIMER1_COMPA_vect) {
   }
 }
 
+#ifdef EQ3_HARDWARE_STEP
+ISR(TIMER5_COMPB_vect) { eq3::stepInterrupt(0); }
+ISR(TIMER3_COMPB_vect) { eq3::stepInterrupt(1); }
+#endif
+
 ISR(EQ3_UART_RX_VECTOR) {
   const uint8_t status = UCSR0A;
   const uint8_t byte = UDR0; // read after status to capture UART error flags
@@ -56,6 +43,9 @@ ISR(EQ3_UART_RX_VECTOR) {
 void setup() {
   eq3::boardBegin();
   motion.begin();
+#ifdef EQ3_HARDWARE_STEP
+  eq3::stepBegin(motion);
+#endif
   const uint8_t saved = SREG;
   cli();
   UCSR0A |= _BV(U2X0);

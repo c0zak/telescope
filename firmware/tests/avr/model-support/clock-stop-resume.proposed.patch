@@ -1,0 +1,53 @@
+--- avr_timer_calibrated.c
++++ avr_timer_calibrated.c
+@@ -332,6 +332,9 @@
+ 		avr_timer_t * p)
+ {
+ 	avr_t * avr = p->io.avr;
++	// CS=0 stops, rather than resets, the CPU-visible timer counter.
++	if (!p->cs_div_value)
++		return _timer_get_tcnt(p);
+ 	if (!(p->ext_clock_flags & (AVR_TIMER_EXTCLK_FLAG_TN | AVR_TIMER_EXTCLK_FLAG_AS2)) ||
+ 			(p->ext_clock_flags & AVR_TIMER_EXTCLK_FLAG_VIRT)
+ 			) {
+@@ -399,7 +402,7 @@
+ 	if (!p->tov_top)
+ 		return;
+ 
+-	if (tcnt >= p->tov_top)
++	if (tcnt > p->tov_top)
+ 		tcnt = 0;
+ 
+ 	if (!(p->ext_clock_flags & (AVR_TIMER_EXTCLK_FLAG_TN | AVR_TIMER_EXTCLK_FLAG_AS2)) ||
+@@ -661,6 +664,9 @@
+ 	uint8_t cs = avr_regbit_get_array(avr, p->cs, ARRAY_SIZE(p->cs));
+ 	uint8_t mode = avr_regbit_get_array(avr, p->wgm, ARRAY_SIZE(p->wgm));
+ 
++	// Capture with the old CS setting before the control register changes.
++	uint16_t preserved_tcnt = _avr_timer_get_current_tcnt(p);
++
+ 	avr_core_watch_write(avr, addr, v);
+ 
+ 	uint8_t new_as2 = avr_regbit_get(avr, p->as2);
+@@ -673,6 +679,8 @@
+ 	if (new_cs != cs || new_mode != mode || new_as2 != as2) {
+ 	/* cs */
+ 		if (new_cs == 0) {
++			avr->data[p->r_tcnt] = preserved_tcnt;
++			if (p->r_tcnth) avr->data[p->r_tcnth] = preserved_tcnt >> 8;
+ 			p->cs_div_value = 0;		// reset prescaler
+ 			// cancel everything
+ 			avr_timer_cancel_all_cycle_timers(avr, p, 1);
+@@ -703,6 +711,12 @@
+ 		p->wgm_op_mode_size = (1 << p->mode.size) - 1;
+ 
+ 		avr_timer_reconfigure(p, 1);
++		if (cs == 0 && new_mode == mode && new_as2 == as2) {
++			// Resume the programmed/stopped count; do not zero it on CS change.
++			avr->data[p->r_tcnt] = preserved_tcnt;
++			if (p->r_tcnth) avr->data[p->r_tcnth] = preserved_tcnt >> 8;
++			avr_timer_tcnt_write(avr, p->r_tcnt, preserved_tcnt & 0xff, p);
++		}
+ 	}
+ }
+ 

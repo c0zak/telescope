@@ -19,7 +19,7 @@ import (
 	"mount-service/internal/service"
 )
 
-var version = "1.2.1"
+var version = "1.3.0"
 
 func main() {
 	if err := run(); err != nil {

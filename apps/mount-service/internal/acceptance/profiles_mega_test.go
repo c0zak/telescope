@@ -17,8 +17,8 @@ func TestMegaAndBothUnoProfilesRemainExactAndStartupPassive(t *testing.T) {
 		focus           bool
 		make            func() device.Adapter
 	}{
-		{"default-mega", "1.2.1", "MEGA2560", true, serialadapter.NewSimulator},
-		{"explicit-mega", "1.2.1", "MEGA2560", true, serialadapter.NewMegaSimulator},
+		{"default-mega", "1.3.0", "MEGA2560", true, serialadapter.NewSimulator},
+		{"explicit-mega", "1.3.0", "MEGA2560", true, serialadapter.NewMegaSimulator},
 		{"uno-focus", "1.1.0", "UNO", true, serialadapter.NewUnoFocusSimulator},
 		{"uno-legacy", "1.0.0", "UNO", false, serialadapter.NewLegacySimulator},
 	}

@@ -1,0 +1,102 @@
+=== RUN   TestSimulatorStartupMotionAndNoAutoArm
+--- PASS: TestSimulatorStartupMotionAndNoAutoArm (0.09s)
+=== RUN   TestFocusProfilesAndConditionalReference
+--- PASS: TestFocusProfilesAndConditionalReference (0.00s)
+=== RUN   TestFocusFiniteLifecycleAutoOffAndIndependentStop
+--- PASS: TestFocusFiniteLifecycleAutoOffAndIndependentStop (0.99s)
+=== RUN   TestFocusStrictProfileAndStatusBound
+--- PASS: TestFocusStrictProfileAndStatusBound (0.00s)
+=== RUN   TestLegacyRejectsUnadvertisedFocusTelemetry
+--- PASS: TestLegacyRejectsUnadvertisedFocusTelemetry (0.00s)
+=== RUN   TestMegaAndRetainedUnoProfiles
+=== RUN   TestMegaAndRetainedUnoProfiles/default-mega
+=== RUN   TestMegaAndRetainedUnoProfiles/explicit-mega
+=== RUN   TestMegaAndRetainedUnoProfiles/uno-focus
+=== RUN   TestMegaAndRetainedUnoProfiles/uno-legacy
+--- PASS: TestMegaAndRetainedUnoProfiles (0.01s)
+    --- PASS: TestMegaAndRetainedUnoProfiles/default-mega (0.00s)
+    --- PASS: TestMegaAndRetainedUnoProfiles/explicit-mega (0.00s)
+    --- PASS: TestMegaAndRetainedUnoProfiles/uno-focus (0.00s)
+    --- PASS: TestMegaAndRetainedUnoProfiles/uno-legacy (0.00s)
+=== RUN   TestMegaBoardMismatchNeverSendsHeartbeatOrArm
+=== RUN   TestMegaBoardMismatchNeverSendsHeartbeatOrArm/1.3.0-UNO
+=== RUN   TestMegaBoardMismatchNeverSendsHeartbeatOrArm/1.3.0-MEGA1280
+=== RUN   TestMegaBoardMismatchNeverSendsHeartbeatOrArm/1.3.0-NANO
+=== RUN   TestMegaBoardMismatchNeverSendsHeartbeatOrArm/1.1.0-MEGA2560
+--- PASS: TestMegaBoardMismatchNeverSendsHeartbeatOrArm (0.13s)
+    --- PASS: TestMegaBoardMismatchNeverSendsHeartbeatOrArm/1.3.0-UNO (0.03s)
+    --- PASS: TestMegaBoardMismatchNeverSendsHeartbeatOrArm/1.3.0-MEGA1280 (0.03s)
+    --- PASS: TestMegaBoardMismatchNeverSendsHeartbeatOrArm/1.3.0-NANO (0.03s)
+    --- PASS: TestMegaBoardMismatchNeverSendsHeartbeatOrArm/1.1.0-MEGA2560 (0.03s)
+=== RUN   TestMegaClosedBootProfiles
+--- PASS: TestMegaClosedBootProfiles (0.00s)
+PASS
+ok  	mount-service/internal/serial	2.243s
+=== RUN   TestFocusExtensionPreservesReleasedProtobufNumbers
+--- PASS: TestFocusExtensionPreservesReleasedProtobufNumbers (0.00s)
+=== RUN   TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration
+=== RUN   TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration/config.simulated.json
+=== RUN   TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration/config.hardware.example.json
+--- PASS: TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration (0.00s)
+    --- PASS: TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration/config.simulated.json (0.00s)
+    --- PASS: TestFocusDocumentedMountExamplesLoadWithoutInventedCalibration/config.hardware.example.json (0.00s)
+=== RUN   TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady
+=== RUN   TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/mega-on-uno-board
+=== RUN   TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/mega1280-not-approved
+=== RUN   TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/unknown-board
+=== RUN   TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/case-mismatched-board
+=== RUN   TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/uno-fw-on-mega-board
+=== RUN   TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/boot-hello-mixed
+=== RUN   TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/hello-info-mixed
+--- PASS: TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady (0.51s)
+    --- PASS: TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/mega-on-uno-board (0.07s)
+    --- PASS: TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/mega1280-not-approved (0.07s)
+    --- PASS: TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/unknown-board (0.07s)
+    --- PASS: TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/case-mismatched-board (0.07s)
+    --- PASS: TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/uno-fw-on-mega-board (0.07s)
+    --- PASS: TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/boot-hello-mixed (0.07s)
+    --- PASS: TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady/hello-info-mixed (0.07s)
+=== RUN   TestHeartbeatWaitsUntilCompleteVerifiedInfo
+--- PASS: TestHeartbeatWaitsUntilCompleteVerifiedInfo (0.08s)
+=== RUN   TestRetiredKeysAndBoundedClientLedgerNeverReexecute
+--- PASS: TestRetiredKeysAndBoundedClientLedgerNeverReexecute (0.02s)
+=== RUN   TestLegacyFirmwareFocusUnavailableKeepsMountWorking
+--- PASS: TestLegacyFirmwareFocusUnavailableKeepsMountWorking (0.01s)
+=== RUN   TestFocusFiniteReplyLossDedupAndAutoOffDoNotReenergize
+--- PASS: TestFocusFiniteReplyLossDedupAndAutoOffDoNotReenergize (0.91s)
+=== RUN   TestFocusReferenceBoundAndAuthorizedConfiguration
+--- PASS: TestFocusReferenceBoundAndAuthorizedConfiguration (2.39s)
+=== RUN   TestFocusLeaseOwnershipExpiryDoesNotCancelTrackingOrGuide
+--- PASS: TestFocusLeaseOwnershipExpiryDoesNotCancelTrackingOrGuide (0.57s)
+=== RUN   TestFocusAndMountStopDomainsStayIndependent
+--- PASS: TestFocusAndMountStopDomainsStayIndependent (0.02s)
+=== RUN   TestPendingFocusFiniteRejectsSecondFiniteAndRateWithoutQueue
+--- PASS: TestPendingFocusFiniteRejectsSecondFiniteAndRateWithoutQueue (0.06s)
+=== RUN   TestStopMountDoesNotCancelUnsentFocusAdmission
+=== RUN   TestStopMountDoesNotCancelUnsentFocusAdmission/RATE
+=== RUN   TestStopMountDoesNotCancelUnsentFocusAdmission/MOVE
+--- PASS: TestStopMountDoesNotCancelUnsentFocusAdmission (0.10s)
+    --- PASS: TestStopMountDoesNotCancelUnsentFocusAdmission/RATE (0.05s)
+    --- PASS: TestStopMountDoesNotCancelUnsentFocusAdmission/MOVE (0.05s)
+=== RUN   TestMegaAndBothUnoProfilesRemainExactAndStartupPassive
+=== RUN   TestMegaAndBothUnoProfilesRemainExactAndStartupPassive/default-mega
+=== RUN   TestMegaAndBothUnoProfilesRemainExactAndStartupPassive/explicit-mega
+=== RUN   TestMegaAndBothUnoProfilesRemainExactAndStartupPassive/uno-focus
+=== RUN   TestMegaAndBothUnoProfilesRemainExactAndStartupPassive/uno-legacy
+--- PASS: TestMegaAndBothUnoProfilesRemainExactAndStartupPassive (0.43s)
+    --- PASS: TestMegaAndBothUnoProfilesRemainExactAndStartupPassive/default-mega (0.14s)
+    --- PASS: TestMegaAndBothUnoProfilesRemainExactAndStartupPassive/explicit-mega (0.14s)
+    --- PASS: TestMegaAndBothUnoProfilesRemainExactAndStartupPassive/uno-focus (0.14s)
+    --- PASS: TestMegaAndBothUnoProfilesRemainExactAndStartupPassive/uno-legacy (0.01s)
+=== RUN   TestRetiredMegaPinmapLiteralBootIsRejectedBeforeAnyTransmit
+=== RUN   TestRetiredMegaPinmapLiteralBootIsRejectedBeforeAnyTransmit/EVENT_0_0_BOOT_EQ3Controller_proto=1_fw=1.2.0_
+    retired_pinmap_test.go:72: Consumed exact retired BOOT "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.0\n"; zero outgoing commands, including no HELLO or PING
+=== RUN   TestRetiredMegaPinmapLiteralBootIsRejectedBeforeAnyTransmit/EVENT_0_0_BOOT_EQ3Controller_proto=1_fw=1.2.1_
+    retired_pinmap_test.go:72: Consumed exact retired BOOT "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.1\n"; zero outgoing commands, including no HELLO or PING
+--- PASS: TestRetiredMegaPinmapLiteralBootIsRejectedBeforeAnyTransmit (0.37s)
+    --- PASS: TestRetiredMegaPinmapLiteralBootIsRejectedBeforeAnyTransmit/EVENT_0_0_BOOT_EQ3Controller_proto=1_fw=1.2.0_ (0.18s)
+    --- PASS: TestRetiredMegaPinmapLiteralBootIsRejectedBeforeAnyTransmit/EVENT_0_0_BOOT_EQ3Controller_proto=1_fw=1.2.1_ (0.18s)
+=== RUN   TestUncertainFocusAdmissionRetainsIdentityAndInvalidatesAllIntent
+--- PASS: TestUncertainFocusAdmissionRetainsIdentityAndInvalidatesAllIntent (0.01s)
+PASS
+ok  	mount-service/internal/acceptance	6.500s

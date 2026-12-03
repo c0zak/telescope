@@ -1,0 +1,15 @@
+Usage of /home/codex/telescope/apps/mount-service/bin/mount-service:
+  -config string
+    	JSON configuration file
+  -confirmed-firmware
+    	operator confirms this explicit device was flashed and verified with compatible EQ3Controller firmware
+  -port string
+    	explicit verified Uno by-id path
+  -simulate
+    	use only the in-process synthetic controller; never open a hardware port
+  -socket string
+    	private Unix socket override
+  -trace-serial
+    	bounded nonblocking debug serial trace
+  -version
+    	print version and exit without opening any port

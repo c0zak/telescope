@@ -1,0 +1,70 @@
+{
+  "status": "LOCAL_SYNTHETIC_SCOPED_7_PASS_NOT_UPLOADED",
+  "version": "1.3.0",
+  "protocol": 1,
+  "board": "MEGA2560",
+  "hardware_tested": false,
+  "uploaded": false,
+  "project_release_status": "NOT_CLAIMED",
+  "change": "Remove D42 source HIGH/init3/reservation; nFAULT pull-ups are separately wired through4.7k to5V. STEP/API semantics unchanged.",
+  "compile": {
+    "flash_bytes": 32994,
+    "static_sram_bytes": 1286,
+    "command": ".local-tools/arduino/bin/arduino-cli --config-file .local-tools/arduino/arduino-cli.yaml compile --fqbn arduino:avr:mega:cpu=atmega2560 --warnings all --build-path /home/codex/telescope/firmware/.build/mega-no-d42-1.3.0 firmware/EQ3Controller"
+  },
+  "binaries": {
+    "elf": {
+      "path": "artifacts/2026-12-03-mega-no-d42/firmware/candidate/EQ3Controller-1.3.0-MEGA2560.elf",
+      "original_build_path": "firmware/.build/mega-no-d42-1.3.0/EQ3Controller.ino.elf",
+      "size": 164720,
+      "sha256": "74d53f51829f6d868b8a3570977512cfbd1576425a13ab8082b04dfbfcf12344"
+    },
+    "hex": {
+      "path": "artifacts/2026-12-03-mega-no-d42/firmware/candidate/EQ3Controller-1.3.0-MEGA2560.hex",
+      "original_build_path": "firmware/.build/mega-no-d42-1.3.0/EQ3Controller.ino.hex",
+      "size": 92820,
+      "sha256": "f2f940a971402d9df4b49c655b958fe2f5e49db3c9a688a0a1f45607fa555e5c"
+    }
+  },
+  "sources": {
+    "firmware/EQ3Controller/BoardConfig.h": "53aa6907592ddaa6f1c74c4130de0d0e2584b911866ed6d111b9e0c6920dc172",
+    "firmware/EQ3Controller/BoardIO.h": "24c1340a7b2850061b2e81d5b87a25f792af5dc047a83565855416ff0d21eac1",
+    "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c",
+    "firmware/EQ3Controller/EQ3Controller.ino": "bb860fa4c385c55eae8c86bf736566da0066445b60549d052aba3d00921a0eef",
+    "firmware/EQ3Controller/Focus.cpp": "24f29ec80e4e16a02cf3d4633588ac4cb02b2d8b100f3435786751efe518dae1",
+    "firmware/EQ3Controller/Motion.cpp": "20d3dd0d3bd341d70218d27686496ea29d9164450935c5070f42e9136c8d96ab",
+    "firmware/EQ3Controller/Motion.h": "3a0241657568f6b89d663a38e4adb854a4cd7f0a73d10e55a36a9ac11a681d89",
+    "firmware/EQ3Controller/SerialProtocol.cpp": "0a287f093e2f965c4ff481f0ed3f75994d9af101c783500d549c827494fefa35",
+    "firmware/EQ3Controller/SerialProtocol.h": "50da20bb1634f89ae3b886ebb44153b35fa538d7385dbd1948b0b21139895fde",
+    "firmware/EQ3Controller/StepHardware.cpp": "f7bd678434e4d03a5353b5d0d16e4d451039e55ef6a2f206c516f656dc778575",
+    "firmware/EQ3Controller/StepHardware.h": "0df1c5e7d47a43f178db9ee072a3bedb3f04fb0c710b0f0ec5b8e9c7cd4c7606",
+    "firmware/tests/mega_board.cpp": "f85e03ae79b2210d01de759174c93d2dac97167cb953e8848b90d0d79052ce08"
+  },
+  "native_evidence": "raw/native-board.log",
+  "startup_evidence": "raw/startup-symbols.log",
+  "scoped_avr_logs": [
+    "../testing/d42-unused-attempt2.log",
+    "../testing/smoke-bootstrap.log",
+    "../testing/finite.log",
+    "../testing/hardware-ceiling.log",
+    "../testing/stop.log",
+    "../testing/focus-triple.log",
+    "../testing/d42-foreign-sentinel.log"
+  ],
+  "preserved_historical_fixture_failure": "../testing/d42-unused.log",
+  "limits": [
+    "Local bounded calibrated simavr model only, no physical voltage/floating-pad assertion",
+    "PORTL7/DDRL7 seeded independently across all four latch/direction states and preserved; no physical floating-pad voltage is asserted",
+    "Only scoped6 checks repeated; old0843 full27 results remain historical, not relabeled current",
+    "Old cached project/WASD FAIL not reclassified"
+  ],
+  "model_sources": {
+    "firmware/tests/avr/model-support/avr_timer_calibrated.c": "20de9d666b4c234207773e5680503bdb99e2013b628051c48c0994b00b6ee592",
+    "firmware/tests/avr/model-support/avr_ioport_calibrated.c": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a"
+  },
+  "validation_report": "../testing/final-acceptance.json",
+  "independent_harness": {
+    "path": "artifacts/2026-12-03-mega-no-d42/testing/final-harness-source.cpp.txt",
+    "sha256": "a21b1fc4c9dfefb78d347189499ea64a053d75afed81008c3a40079b2e550ca7"
+  }
+}

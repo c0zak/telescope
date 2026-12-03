@@ -60,7 +60,7 @@ func TestSimulatorStartupMotionAndNoAutoArm(t *testing.T) {
 	}
 	defer a.Close()
 	s := a.Snapshot()
-	if !s.Identity.Simulated || s.State != device.Ready || s.System.Armed || s.System.Outputs != 36 || s.Identity.Firmware != "1.2.1" || s.Identity.Board != "MEGA2560" {
+	if !s.Identity.Simulated || s.State != device.Ready || s.System.Armed || s.System.Outputs != 36 || s.Identity.Firmware != "1.3.0" || s.Identity.Board != "MEGA2560" {
 		t.Fatalf("startup %+v", s)
 	}
 	sendOK(t, a, device.Command{Kind: device.Arm})

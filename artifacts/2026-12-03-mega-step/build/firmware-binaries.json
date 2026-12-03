@@ -1,0 +1,37 @@
+{
+  "status": "CANONICAL COMPILE/STATIC AND V3 DEFAULT CPU COMPARISON PASS; no upload/hardware/global-release claim",
+  "argv": [
+    "/home/codex/telescope/.local-tools/arduino/bin/arduino-cli",
+    "--config-file",
+    "/home/codex/telescope/.local-tools/arduino/arduino-cli.yaml",
+    "compile",
+    "--fqbn",
+    "arduino:avr:mega:cpu=atmega2560",
+    "--build-path",
+    "/home/codex/telescope/firmware/.build/mega-step-canonical-1.3.0-0843ef2d",
+    "--jobs",
+    "2",
+    "--warnings",
+    "all",
+    "/home/codex/telescope/firmware/EQ3Controller"
+  ],
+  "rc": 0,
+  "seconds": 1.066,
+  "source_inputs": 11,
+  "source_unchanged": true,
+  "firmware": "1.3.0 WIP",
+  "build_path": "firmware/.build/mega-step-canonical-1.3.0-0843ef2d",
+  "elf": {
+    "path": "firmware/.build/mega-step-canonical-1.3.0-0843ef2d/EQ3Controller.ino.elf",
+    "size_bytes": 164956,
+    "sha256": "0843ef2dc3a31c17cf8766f4722a54d8235c7ee96da1e78814ecac52b625b980"
+  },
+  "hex": {
+    "path": "firmware/.build/mega-step-canonical-1.3.0-0843ef2d/EQ3Controller.ino.hex",
+    "size_bytes": 92873,
+    "sha256": "f3a0ac42a8f9fadb5b43fb6973ebe0f178b3abc2bbaf89762c17f2eae0dffdc6"
+  },
+  "resources": "firmware-resources.json",
+  "default_cpu_manifest": "cpu-v3-run-manifest.json",
+  "preserved_candidate_directory": "artifacts/2026-12-03-mega-step/firmware/candidate/"
+}

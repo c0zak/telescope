@@ -1,6 +1,6 @@
 # Будущий stationary этап Mount Service
 
-**Технический план; на этапе очистки не выполнялся.** [STATE](../../../artifacts/2026-12-03-mega-cleanup/STATE.md): Mega через FTDI имеет signature 1e9801, application неизвестно, нашей firmware нет; current 1.2.1 candidate не завершён. Прежние smoke/flash результаты — [FIRST history](../../../artifacts/2026-12-03-mega-cleanup/history.md).
+**Технический план; на этапе очистки не выполнялся.** [STATE](../../../artifacts/2026-12-03-mega-no-d42/STATE.md): Mega через FTDI имеет signature 1e9801, application неизвестно, нашей firmware нет; current 1.2.1 candidate не завершён. Прежние smoke/flash результаты — [FIRST history](../../../artifacts/2026-12-03-mega-cleanup/history.md).
 
 Для stationary проверки назначенный исполнитель сверяет фактические adapter/board identity, порт/права/владельцев; чужие процессы не завершает. Runtime рассчитывает на known verified firmware и source-consistent release. Никаких угадываний baud/PIO, blind --confirmed-firmware или переноса Uno by-id на Mega.
 

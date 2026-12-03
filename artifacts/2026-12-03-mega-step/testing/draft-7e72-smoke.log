@@ -1,0 +1,4 @@
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp: In member function ‘avr_timer_t* Sim::timer(char)’:
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp:53:87: error: comparison of integer expressions of different signedness: ‘uint32_t’ {aka ‘unsigned int’} and ‘int’ [-Werror=sign-compare]
+   53 |  avr_timer_t* timer(char name){for(auto*p=avr->io_port;p;p=p->next)if(p->irq_ioctl_get==AVR_IOCTL_TIMER_GETIRQ(name))return reinterpret_cast<avr_timer_t*>(p);throw std::runtime_error("timer model not found");}
+cc1plus: all warnings being treated as errors

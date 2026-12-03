@@ -1,0 +1,517 @@
+{
+  "result": "PASS for accepted operations and software counter readback; physical observation pending operator",
+  "mutations": [
+    {
+      "utc": "2026-12-03T17:05:32.811282+00:00",
+      "args": [
+        "arm"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "6cb431a7-f8ee-46ea-b0a9-fa25f3405934",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "1",
+        "action": "ARM",
+        "axis": "AXIS_UNSPECIFIED",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3000,
+        "created_at_unix_nano": "1796317532742287004",
+        "updated_at_unix_nano": "1796317532810344236",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:33.799202+00:00",
+      "args": [
+        "enable",
+        "ra"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "d6cb7043-1d10-4229-aa50-94fac9fa7bbe",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "2",
+        "action": "ENABLE_AXIS",
+        "axis": "RA",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3013,
+        "created_at_unix_nano": "1796317533745032506",
+        "updated_at_unix_nano": "1796317533798195667",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:34.848975+00:00",
+      "args": [
+        "move",
+        "ra",
+        "--steps",
+        "10",
+        "--mhz",
+        "10000"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "8d67dd74-549e-460a-978b-685059bf5879",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "3",
+        "action": "MOVE_RELATIVE",
+        "axis": "RA",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3016,
+        "created_at_unix_nano": "1796317533806908186",
+        "updated_at_unix_nano": "1796317534847963879",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:36.826515+00:00",
+      "args": [
+        "move",
+        "ra",
+        "--steps",
+        "-10",
+        "--mhz",
+        "10000"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "cdb90d76-c0e3-40da-85c4-37cd73fa0a2e",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "4",
+        "action": "MOVE_RELATIVE",
+        "axis": "RA",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3038,
+        "created_at_unix_nano": "1796317535785106742",
+        "updated_at_unix_nano": "1796317536825568593",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:37.990330+00:00",
+      "args": [
+        "enable",
+        "dec"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "9c61b122-4b86-4b61-96a1-d55dd8b4808c",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "5",
+        "action": "ENABLE_AXIS",
+        "axis": "DEC",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3061,
+        "created_at_unix_nano": "1796317537919170481",
+        "updated_at_unix_nano": "1796317537989410158",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:39.062100+00:00",
+      "args": [
+        "move",
+        "dec",
+        "--steps",
+        "10",
+        "--mhz",
+        "10000"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "70ab5614-ab06-4d63-8e89-88ce71d0a064",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "6",
+        "action": "MOVE_RELATIVE",
+        "axis": "DEC",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3065,
+        "created_at_unix_nano": "1796317537997461663",
+        "updated_at_unix_nano": "1796317539061227530",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:41.195028+00:00",
+      "args": [
+        "move",
+        "dec",
+        "--steps",
+        "-10",
+        "--mhz",
+        "10000"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "d515946c-ee99-4c9b-8f02-b2182f50cd2e",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "7",
+        "action": "MOVE_RELATIVE",
+        "axis": "DEC",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3088,
+        "created_at_unix_nano": "1796317540151256594",
+        "updated_at_unix_nano": "1796317541193779416",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:42.390871+00:00",
+      "args": [
+        "enable",
+        "focus"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "1c267f59-1444-4886-8989-86396dad32ef",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "8",
+        "action": "ENABLE_AXIS",
+        "axis": "FOCUS",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3113,
+        "created_at_unix_nano": "1796317542288127708",
+        "updated_at_unix_nano": "1796317542389638175",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:42.422406+00:00",
+      "args": [
+        "lease",
+        "acquire",
+        "focus",
+        "--ttl-ms",
+        "10000"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "69b9cb01-1edf-4efc-b818-11dd8df0e310",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "9",
+        "action": "ACQUIRE_LEASE",
+        "axis": "FOCUS",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3115,
+        "created_at_unix_nano": "1796317542398734486",
+        "updated_at_unix_nano": "1796317542421608809",
+        "lease": {
+          "axis": "FOCUS",
+          "owner_client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+          "token": "ad3b86c7-c89d-40de-90d5-6e0f87ee9611",
+          "generation": "3",
+          "expires_at_unix_nano": "1796317552421557876"
+        }
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:43.492324+00:00",
+      "args": [
+        "move",
+        "focus",
+        "--steps",
+        "10",
+        "--mhz",
+        "10000"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "dbf877bd-1de2-4707-afc5-ab48a1bdc369",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "10",
+        "action": "MOVE_RELATIVE",
+        "axis": "FOCUS",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3116,
+        "created_at_unix_nano": "1796317542426346186",
+        "updated_at_unix_nano": "1796317543491397170",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:44.742728+00:00",
+      "args": [
+        "move",
+        "focus",
+        "--steps",
+        "-10",
+        "--mhz",
+        "10000"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "ee38cd26-65a2-4834-a3a3-42f1f5cf13cd",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "11",
+        "action": "MOVE_RELATIVE",
+        "axis": "FOCUS",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3131,
+        "created_at_unix_nano": "1796317543654985313",
+        "updated_at_unix_nano": "1796317544741214884",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:45.698853+00:00",
+      "args": [
+        "lease",
+        "release",
+        "focus"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "856594d5-c9bf-4106-9d37-ede78b85be06",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "12",
+        "action": "RELEASE_LEASE",
+        "axis": "FOCUS",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3153,
+        "created_at_unix_nano": "1796317545676992414",
+        "updated_at_unix_nano": "1796317545698012484",
+        "lease": null
+      },
+      "rc": 0
+    },
+    {
+      "utc": "2026-12-03T17:05:45.730876+00:00",
+      "args": [
+        "disarm"
+      ],
+      "operation": {
+        "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+        "id": "c2a4cadf-6253-4c55-adb2-b006c7498572",
+        "client_instance_id": "d5c3f63b-f029-4397-8a63-87040b37c655",
+        "client_request_id": "13",
+        "action": "DISARM",
+        "axis": "AXIS_UNSPECIFIED",
+        "state": "COMPLETED",
+        "error_code": "",
+        "message": "",
+        "wire_session": 3022741600,
+        "wire_request": 3154,
+        "created_at_unix_nano": "1796317545707354340",
+        "updated_at_unix_nano": "1796317545730045953",
+        "lease": null
+      },
+      "rc": 0
+    }
+  ],
+  "bounded_moves": [
+    {
+      "axis": "RA",
+      "delta": 10,
+      "rate_mhz": 10000,
+      "operation_id": "8d67dd74-549e-460a-978b-685059bf5879",
+      "wire_session": 3022741600,
+      "wire_request": 3016,
+      "reported_counter": "10",
+      "terminal": "COMPLETED"
+    },
+    {
+      "axis": "RA",
+      "delta": -10,
+      "rate_mhz": 10000,
+      "operation_id": "cdb90d76-c0e3-40da-85c4-37cd73fa0a2e",
+      "wire_session": 3022741600,
+      "wire_request": 3038,
+      "reported_counter": "0",
+      "terminal": "COMPLETED"
+    },
+    {
+      "axis": "DEC",
+      "delta": 10,
+      "rate_mhz": 10000,
+      "operation_id": "70ab5614-ab06-4d63-8e89-88ce71d0a064",
+      "wire_session": 3022741600,
+      "wire_request": 3065,
+      "reported_counter": "10",
+      "terminal": "COMPLETED"
+    },
+    {
+      "axis": "DEC",
+      "delta": -10,
+      "rate_mhz": 10000,
+      "operation_id": "d515946c-ee99-4c9b-8f02-b2182f50cd2e",
+      "wire_session": 3022741600,
+      "wire_request": 3088,
+      "reported_counter": "0",
+      "terminal": "COMPLETED"
+    },
+    {
+      "axis": "FOCUS",
+      "delta": 10,
+      "rate_mhz": 10000,
+      "operation_id": "dbf877bd-1de2-4707-afc5-ab48a1bdc369",
+      "wire_session": 3022741600,
+      "wire_request": 3116,
+      "reported_counter": "10",
+      "terminal": "COMPLETED"
+    },
+    {
+      "axis": "FOCUS",
+      "delta": -10,
+      "rate_mhz": 10000,
+      "operation_id": "ee38cd26-65a2-4834-a3a3-42f1f5cf13cd",
+      "wire_session": 3022741600,
+      "wire_request": 3131,
+      "reported_counter": "0",
+      "terminal": "COMPLETED"
+    }
+  ],
+  "final_status": {
+    "service_instance_id": "41a52cbf-91b2-4485-8138-8ad8db9d12ab",
+    "link_state": "READY",
+    "session": 3022741600,
+    "armed": false,
+    "linked": true,
+    "fault": "NONE",
+    "outputs": 36,
+    "last_heartbeat_unix_nano": "1796317546464825940",
+    "received_at_unix_nano": "1796317545938951140",
+    "stale": false,
+    "axes": [
+      {
+        "axis": "RA",
+        "enabled": false,
+        "mode": "IDLE",
+        "position_steps": "0",
+        "base_mhz": "0",
+        "correction_mhz": "0",
+        "rate_mhz": "0",
+        "target_steps": "0",
+        "remaining_steps": "0",
+        "pulse_remaining_ms": 0,
+        "max_rate_mhz": 625000,
+        "acceleration_mhz_per_s": 250000,
+        "limits_enabled": false,
+        "received_at_unix_nano": "1796317546105950765",
+        "stale": false,
+        "active_operation_id": "",
+        "energized": false,
+        "phase": 0,
+        "position_referenced": false,
+        "ready": false,
+        "hold_mode": "",
+        "auto_off_delay_ms": 0,
+        "settle_ms": 0,
+        "max_finite_steps": 0
+      },
+      {
+        "axis": "DEC",
+        "enabled": false,
+        "mode": "IDLE",
+        "position_steps": "0",
+        "base_mhz": "0",
+        "correction_mhz": "0",
+        "rate_mhz": "0",
+        "target_steps": "0",
+        "remaining_steps": "0",
+        "pulse_remaining_ms": 0,
+        "max_rate_mhz": 312500,
+        "acceleration_mhz_per_s": 250000,
+        "limits_enabled": false,
+        "received_at_unix_nano": "1796317546288822853",
+        "stale": false,
+        "active_operation_id": "",
+        "energized": false,
+        "phase": 0,
+        "position_referenced": false,
+        "ready": false,
+        "hold_mode": "",
+        "auto_off_delay_ms": 0,
+        "settle_ms": 0,
+        "max_finite_steps": 0
+      },
+      {
+        "axis": "FOCUS",
+        "enabled": false,
+        "mode": "IDLE",
+        "position_steps": "0",
+        "base_mhz": "0",
+        "correction_mhz": "0",
+        "rate_mhz": "0",
+        "target_steps": "0",
+        "remaining_steps": "0",
+        "pulse_remaining_ms": 0,
+        "max_rate_mhz": 200000,
+        "acceleration_mhz_per_s": 200000,
+        "limits_enabled": false,
+        "received_at_unix_nano": "1796317546628916070",
+        "stale": false,
+        "active_operation_id": "",
+        "energized": false,
+        "phase": 0,
+        "position_referenced": false,
+        "ready": false,
+        "hold_mode": "AUTO_OFF",
+        "auto_off_delay_ms": 500,
+        "settle_ms": 20,
+        "max_finite_steps": 20
+      }
+    ],
+    "tracking": {
+      "intent": false,
+      "paused_by_manual": false,
+      "target_rate_accepted": false,
+      "target_rate_reached": false,
+      "configured_rate_mhz": "139046"
+    },
+    "leases": [],
+    "last_error": "IOFailure (session=0 request=0 bytes=0 boundary=false): fresh BOOT marker missing after explicit DTR reset; no wire commands sent",
+    "event_sequence": "7181",
+    "simulated": false
+  },
+  "daemon_pid": 70647,
+  "daemon_left_running": true,
+  "raw": "motions-live.jsonl"
+}

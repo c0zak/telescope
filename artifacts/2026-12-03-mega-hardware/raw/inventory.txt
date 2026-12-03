@@ -1,0 +1,116 @@
+2026-12-03T19:49:32,356218929+03:00
+motchenko-nix
+uid=1000(vmotchenko) gid=1000(vmotchenko) groups=1000(vmotchenko),4(adm),20(dialout),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),984(docker)
+
+USB
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 002: ID 1a86:8091 QinHeng Electronics USB HUB
+Bus 003 Device 004: ID 0bda:8152 Realtek Semiconductor Corp. RTL8152 Fast Ethernet Adapter
+Bus 003 Device 006: ID 067b:2586 Prolific Technology, Inc. USB 2.0 Hub            
+Bus 003 Device 007: ID 06cb:00f9 Synaptics, Inc. 
+Bus 003 Device 009: ID 30c9:00cd Luxvisions Innotech Limited Integrated Camera
+Bus 003 Device 010: ID 046d:0825 Logitech, Inc. Webcam C270
+Bus 003 Device 011: ID 8087:0033 Intel Corp. AX211 Bluetooth
+Bus 003 Device 049: ID 09da:0025 A4Tech Co., Ltd. A4tech 2.4G Wireless Device
+Bus 003 Device 050: ID 1a2c:4094 China Resource Semico Co., Ltd USB Keyboard
+Bus 003 Device 078: ID 0d8c:0012 C-Media Electronics, Inc. USB Audio Device
+Bus 003 Device 111: ID 2109:2813 VIA Labs, Inc. VL813 Hub
+Bus 003 Device 112: ID 2109:2813 VIA Labs, Inc. VL813 Hub
+Bus 003 Device 113: ID 2109:8888 VIA Labs, Inc. 
+Bus 003 Device 114: ID 2109:2817 VIA Labs, Inc. USB2.0 Hub             
+Bus 003 Device 115: ID 2109:8888 VIA Labs, Inc. 
+Bus 003 Device 116: ID 0403:6001 Future Technology Devices International, Ltd FT232 Serial (UART) IC
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 004 Device 023: ID 2109:0813 VIA Labs, Inc. VL813 Hub
+Bus 004 Device 024: ID 2109:0813 VIA Labs, Inc. VL813 Hub
+Bus 004 Device 025: ID 2109:0817 VIA Labs, Inc. USB3.0 Hub             
+
+SERIAL ALIASES
+/dev/serial/by-id:
+total 0
+lrwxrwxrwx 1 root root 13 Dec  3 19:46 usb-FTDI_USB__-__Serial-if00-port0 -> ../../ttyUSB0
+
+/dev/serial/by-path:
+total 0
+lrwxrwxrwx 1 root root 13 Dec  3 19:46 pci-0000:00:14.0-usb-0:5.1.1.3:1.0-port0 -> ../../ttyUSB0
+lrwxrwxrwx 1 root root 13 Dec  3 19:46 pci-0000:00:14.0-usbv2-0:5.1.1.3:1.0-port0 -> ../../ttyUSB0
+
+SERIAL /dev/ttyUSB0
+/dev/ttyUSB0 character special file 660 root:dialout
+DEVPATH=/devices/pci0000:00/0000:00:14.0/usb3/3-5/3-5.1/3-5.1.1/3-5.1.1.3/3-5.1.1.3:1.0/ttyUSB0/tty/ttyUSB0
+DEVNAME=/dev/ttyUSB0
+ID_MODEL=USB__-__Serial
+ID_MODEL_ENC=USB\x20\x3c-\x3e\x20Serial
+ID_MODEL_ID=6001
+ID_SERIAL=FTDI_USB__-__Serial
+ID_VENDOR=FTDI
+ID_VENDOR_ENC=FTDI
+ID_VENDOR_ID=0403
+ID_USB_DRIVER=ftdi_sio
+ID_VENDOR_FROM_DATABASE=Future Technology Devices International, Ltd
+ID_MODEL_FROM_DATABASE=FT232 Serial (UART) IC
+ID_PATH=pci-0000:00:14.0-usb-0:5.1.1.3:1.0
+USER_ACCESS read=yes write=yes
+HOLDERS
+
+VIDEO SYSFS AND HOLDERS (no device open)
+/sys/class/video4linux/video0 Integrated Camera: Integrated C
+/sys/class/video4linux/video1 Integrated Camera: Integrated C
+/sys/class/video4linux/video2 Integrated Camera: Integrated I
+/sys/class/video4linux/video3 Integrated Camera: Integrated I
+/sys/class/video4linux/video4 UVC Camera (046d:0825)
+/sys/class/video4linux/video40 camera-split-1
+/sys/class/video4linux/video41 camera-split-2
+/sys/class/video4linux/video42 camera-split-3
+/sys/class/video4linux/video43 camera-split-4
+/sys/class/video4linux/video44 camera-split-5
+/sys/class/video4linux/video45 camera-split-6
+/sys/class/video4linux/video46 camera-split-7
+/sys/class/video4linux/video47 camera-split-8
+/sys/class/video4linux/video48 camera-split-9
+/sys/class/video4linux/video49 camera-split-10
+/sys/class/video4linux/video5 UVC Camera (046d:0825)
+
+PROJECT AND DESKTOP PROCESSES
+    0    2348    2307 1893391 Xorg            /usr/lib/xorg/Xorg -nolisten tcp -background none -seat seat0 vt2 -auth /run/sddm/xauth_CzOHnZ -noreset -displayfd 16
+ 1000    5045    4594 1893381 kwin_x11        /usr/bin/kwin_x11 --replace
+ 1000 3047698 2284608  375168 plasmashell     plasmashell
+
+PROJECT UNIX SOCKETS
+
+USER UNIT STATUS
+
+EXISTING TOOLS
+/usr/bin/python3
+/usr/bin/timeout
+/usr/bin/fuser
+/usr/bin/lsof
+/usr/bin/v4l2-ctl
+/usr/bin/ffmpeg
+  -E <exitsp>[,<exitsp>] List programmer exit specifications
+  -x <extended_param>    Pass <extended_param> to programmer, see -x help
+  -v                     Verbose output; -v -v for more
+  -q                     Quell progress output; -q -q for less
+  -l logfile             Use logfile rather than stderr for diagnostics
+  -?                     Display this usage
+
+avrdude version 8.0-arduino.1, https://github.com/avrdudes/avrdude
+
+SESSION
+ 103 1000 vmotchenko -     -    active no -
+ 104 1000 vmotchenko -     -    active no -
+ 107 1000 vmotchenko -     -    active no -
+2228 1000 vmotchenko -     -    active no -
+2421 1000 vmotchenko -     -    active no -
+2422 1000 vmotchenko -     -    active no -
+2591 1000 vmotchenko -     -    active no -
+2606 1000 vmotchenko -     -    active no -
+2609 1000 vmotchenko -     -    active no -
+2610 1000 vmotchenko -     -    active no -
+2627 1000 vmotchenko -     -    active no -
+2818 1000 vmotchenko -     -    active no -
+   3 1000 vmotchenko seat0 tty2 active no -
+3600 1000 vmotchenko -     -    active no -
+4323 1000 vmotchenko -     -    active no -

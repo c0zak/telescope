@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include "Config.h"
 #include "BoardConfig.h"
+#include "StepHardware.h"
 
 namespace eq3 {
 enum class Error : uint8_t {
@@ -53,7 +54,11 @@ class Motion {
   bool armed() const { return armed_; }
   bool linked() const { return linked_; }
   Error fault() const { return fault_; }
-  uint8_t outputs() const { return outputs_; }
+  uint8_t outputs() const;
+#ifdef EQ3_HARDWARE_STEP
+  void stepRisen(uint8_t axis); // actual hardware OC rising, exactly once
+  void stepFallen(uint8_t axis); // actual hardware OC falling, then DONE
+#endif
   struct FocusConfig { uint32_t maxMove; uint16_t offMs, settleMs; bool hold; };
   FocusConfig focusConfig() const;
   Error setFocusConfig(uint8_t kind, uint32_t value); // hold/off/settle/maxMove

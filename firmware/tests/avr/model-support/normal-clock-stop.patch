@@ -1,0 +1,77 @@
+--- avr_timer_after_normal_top.c
++++ avr_timer_calibrated.c
+@@ -327,11 +327,22 @@
+ 	return next + p->tov_cycles;
+ }
+ 
++// Local Normal/internal-clock calibration only. Timer0 PWM and Timer1 CTC
++// retain upstream clock configuration behavior.
++static uint8_t
++avr_timer_clock_hold_mode(avr_timer_t *p)
++{
++	return p->wgm_op_mode_kind == avr_timer_wgm_normal &&
++		!(p->ext_clock_flags & (AVR_TIMER_EXTCLK_FLAG_TN | AVR_TIMER_EXTCLK_FLAG_AS2));
++}
++
+ static uint16_t
+ _avr_timer_get_current_tcnt(
+ 		avr_timer_t * p)
+ {
+ 	avr_t * avr = p->io.avr;
++	if (avr_timer_clock_hold_mode(p) && !p->cs_div_value)
++		return _timer_get_tcnt(p);
+ 	if (!(p->ext_clock_flags & (AVR_TIMER_EXTCLK_FLAG_TN | AVR_TIMER_EXTCLK_FLAG_AS2)) ||
+ 			(p->ext_clock_flags & AVR_TIMER_EXTCLK_FLAG_VIRT)
+ 			) {
+@@ -399,7 +410,7 @@
+ 	if (!p->tov_top)
+ 		return;
+ 
+-	if (tcnt >= p->tov_top)
++	if (tcnt > p->tov_top || (tcnt == p->tov_top && !avr_timer_clock_hold_mode(p)))
+ 		tcnt = 0;
+ 
+ 	if (!(p->ext_clock_flags & (AVR_TIMER_EXTCLK_FLAG_TN | AVR_TIMER_EXTCLK_FLAG_AS2)) ||
+@@ -413,7 +424,8 @@
+ 
+ 		avr_timer_cancel_all_cycle_timers(avr, p, 0);
+ 
+-		uint64_t cycles = (tcnt * p->tov_cycles) / p->tov_top;
++		uint64_t cycles = (tcnt * p->tov_cycles) /
++			(p->tov_top + (avr_timer_clock_hold_mode(p) ? 1UL : 0UL));
+ 
+ 		//	printf("%s-%c %d/%d -- cycles %d/%d\n", __FUNCTION__, p->name, tcnt, p->tov_top, (uint32_t)cycles, (uint32_t)p->tov_cycles);
+ 
+@@ -661,6 +673,9 @@
+ 	uint8_t cs = avr_regbit_get_array(avr, p->cs, ARRAY_SIZE(p->cs));
+ 	uint8_t mode = avr_regbit_get_array(avr, p->wgm, ARRAY_SIZE(p->wgm));
+ 
++	// Sample using the old CS setting before the CPU writes the new one.
++	uint16_t preserved_tcnt = _avr_timer_get_current_tcnt(p);
++
+ 	avr_core_watch_write(avr, addr, v);
+ 
+ 	uint8_t new_as2 = avr_regbit_get(avr, p->as2);
+@@ -673,6 +688,10 @@
+ 	if (new_cs != cs || new_mode != mode || new_as2 != as2) {
+ 	/* cs */
+ 		if (new_cs == 0) {
++			if (avr_timer_clock_hold_mode(p) && new_mode == mode && new_as2 == as2) {
++				avr->data[p->r_tcnt] = preserved_tcnt;
++				if (p->r_tcnth) avr->data[p->r_tcnth] = preserved_tcnt >> 8;
++			}
+ 			p->cs_div_value = 0;		// reset prescaler
+ 			// cancel everything
+ 			avr_timer_cancel_all_cycle_timers(avr, p, 1);
+@@ -703,6 +722,11 @@
+ 		p->wgm_op_mode_size = (1 << p->mode.size) - 1;
+ 
+ 		avr_timer_reconfigure(p, 1);
++		if (cs == 0 && new_mode == mode && new_as2 == as2 && avr_timer_clock_hold_mode(p)) {
++			avr->data[p->r_tcnt] = preserved_tcnt;
++			if (p->r_tcnth) avr->data[p->r_tcnth] = preserved_tcnt >> 8;
++			avr_timer_tcnt_write(avr, p->r_tcnt, preserved_tcnt & 0xff, p);
++		}
+ 	}
+ }
+ 

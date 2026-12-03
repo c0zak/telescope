@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "metrics": "scoped-finite-metrics.txt",
+      "Timer1_max_cycles": 1396,
+      "observed_stack_bytes": 426,
+      "observed_stack_to_static_margin": 6479
+    },
+    {
+      "metrics": "scoped-no-d42-attempt2-d42-unused-metrics.txt",
+      "Timer1_max_cycles": 1332,
+      "observed_stack_bytes": 443,
+      "observed_stack_to_static_margin": 6462
+    },
+    {
+      "metrics": "scoped-focus-triple-metrics.txt",
+      "Timer1_max_cycles": 1498,
+      "observed_stack_bytes": 426,
+      "observed_stack_to_static_margin": 6479
+    },
+    {
+      "metrics": "scoped-stop-metrics.txt",
+      "Timer1_max_cycles": 1259,
+      "observed_stack_bytes": 443,
+      "observed_stack_to_static_margin": 6462
+    },
+    {
+      "metrics": "scoped-hardware-ceiling-metrics.txt",
+      "Timer1_max_cycles": 1655,
+      "observed_stack_bytes": 440,
+      "observed_stack_to_static_margin": 6465
+    },
+    {
+      "metrics": "scoped-smoke-bootstrap-metrics.txt",
+      "Timer1_max_cycles": 450,
+      "observed_stack_bytes": 426,
+      "observed_stack_to_static_margin": 6479
+    },
+    {
+      "metrics": "foreign-4states-d42-foreign-sentinel-metrics.txt",
+      "Timer1_max_cycles": 1386,
+      "observed_stack_bytes": 443,
+      "observed_stack_to_static_margin": 6462
+    }
+  ],
+  "max_Timer1_cycles": 1655,
+  "max_observed_stack_bytes": 443,
+  "min_observed_stack_to_static_margin": 6462
+}

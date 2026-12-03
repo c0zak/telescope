@@ -136,10 +136,17 @@ void Motion::controlFocus(uint32_t elapsed) {
   int32_t next = current;
   if (current < goal) next = int64_t(current) + delta > goal ? goal : current + int32_t(delta);
   else if (current > goal) next = int64_t(current) - delta < goal ? goal : current - int32_t(delta);
+  uint32_t nextIncrement=magnitude(next)*TickUs;
+#ifdef __AVR__
+  // CLI's memory barrier alone does not force pure register arithmetic to
+  // finish first. AVR GCC/LTO deferred __umoddi3 into the publish block.
+  // Operand dependencies materialize both values while IRQs remain enabled.
+  asm volatile("" : "+r"(remainder), "+r"(nextIncrement) : : "memory");
+#endif
   F_ATOMIC {
     Focus &a = focus_;
     if (a.revision != revision || !armed_ || !a.enabled || !a.energized) return;
-    a.rate = next; a.increment = magnitude(next) * TickUs; a.remainder = remainder;
+    a.rate = next; a.increment = nextIncrement; a.remainder = remainder;
     if (!next && !a.base && a.mode != Mode::Idle) idleFocus();
   }
 }

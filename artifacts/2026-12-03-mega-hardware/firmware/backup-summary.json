@@ -1,0 +1,8 @@
+{
+  "signature": "1e9801",
+  "flash_bytes": 262144,
+  "flash_sha256": "0ca71993b4a7317975883f35bd9c5f5d3f70cf7a3511bf850d21fde864df0a9d",
+  "matching_flash_backups": true,
+  "application_before_upload": "UNKNOWN",
+  "bootloader_contents_not_independently_identified": true
+}

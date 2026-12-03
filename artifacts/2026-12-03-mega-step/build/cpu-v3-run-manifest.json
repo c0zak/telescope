@@ -1,0 +1,160 @@
+{
+  "status": "FINAL V3 BOTH-ELF DEFAULT WORKLOAD PASS; local synthetic resource comparison only",
+  "models": {
+    "timer": {
+      "sha256": "20de9d666b4c234207773e5680503bdb99e2013b628051c48c0994b00b6ee592",
+      "source": "firmware/tests/avr/model-support/avr_timer_calibrated.c"
+    },
+    "ioport": {
+      "sha256": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a",
+      "source": "firmware/tests/avr/model-support/avr_ioport_calibrated.c"
+    }
+  },
+  "frozen_sources": {
+    "firmware/tests/avr/step_cpu_comparison.cpp": {
+      "source_snapshot": "artifacts/2026-12-03-mega-step/build/cpu-historical-two-patch/cpu-driver-source.cpp.txt",
+      "sha256": "aa6c1a9d47c2adc294e9b55ab2a76f7365f07cc14e35e381e6feadf2d7ea090d"
+    },
+    "firmware/tests/avr/mega_pinmap_acceptance.cpp": {
+      "source_snapshot": "artifacts/2026-12-03-mega-step/build/cpu-historical-two-patch/cpu-helper-source.cpp.txt",
+      "sha256": "45753d3b6121749318daf625b951d04f7fb4f4e8e60dc10d51067903384e6c88"
+    },
+    "firmware/EQ3Controller/Config.h": {
+      "source_snapshot": "artifacts/2026-12-03-mega-step/build/cpu-historical-two-patch/cpu-config.h.txt",
+      "sha256": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c"
+    }
+  },
+  "runner_sha256": "0b377d856865e8f92e9014a2dac0033960e504e7c5a7db6770de362741273dec",
+  "cases": [
+    {
+      "mode": "baseline",
+      "input": "artifacts/2026-12-03-mega-cleanup/candidate/EQ3Controller-1.2.1-MEGA2560-wip.elf",
+      "elf_sha256": "b7001c36782e7294c42d9146e67229086a69636948ee9e41b20a396244dba3c5",
+      "argv": [
+        "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/step-cpu-comparison",
+        "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/baseline.elf",
+        "/home/codex/telescope/artifacts/2026-12-03-mega-step/build/cpu-v3-default-baseline",
+        "baseline"
+      ],
+      "rc": 0,
+      "wall_seconds": 1.171,
+      "metrics": {
+        "status": "DEFAULT_WORKLOAD_PASS",
+        "baseline": true,
+        "window_start_cycle": 13343174,
+        "window_end_cycle": 26143174,
+        "window_cycles": 12800000,
+        "paced_requests": 8,
+        "request_period_us": 100000,
+        "max_request_schedule_lateness_us": 0.0625,
+        "irq_union_cycles": 5024488,
+        "irq_sum_cycles": 5024488,
+        "irq_share_percent": 39.2538125,
+        "timer1_entries": 6250,
+        "timer1_total_cycles_clipped": 4940423,
+        "timer1_mean_cycles": 790.46768,
+        "timer1_max_cycles": 1041,
+        "timer1_max_pending_to_entry_cycles": 840,
+        "all_observed_irq_max_cycles": 1041,
+        "ra_observed_hz": 625.050104217,
+        "dec_observed_hz": 312.499975488,
+        "focus_observed_halfsteps_per_s": 199.997971719,
+        "focus_transitions_at_window_end": 261,
+        "static_sram_bytes": 1260,
+        "minimum_observed_sp_in_window": 8285,
+        "observed_stack_bytes_in_window": 418,
+        "observed_stack_to_static_margin_in_window": 6513,
+        "max_STATUS_terminal_from_LF_us": 62970.875,
+        "fault": "NONE",
+        "observed_irq_vectors": {
+          "17": {
+            "entries": 6250,
+            "cycles": 4940423,
+            "max_cycles": 1041
+          },
+          "23": {
+            "entries": 781,
+            "cycles": 70385,
+            "max_cycles": 95
+          },
+          "25": {
+            "entries": 144,
+            "cycles": 13680,
+            "max_cycles": 95
+          }
+        },
+        "interpretation": "IRQ occupancy only; foreground busy-loop is not idle CPU; simulation observation, not physical WCET"
+      }
+    },
+    {
+      "mode": "current",
+      "input": "firmware/.build/mega-step-canonical-1.3.0-0843ef2d/EQ3Controller.ino.elf",
+      "elf_sha256": "0843ef2dc3a31c17cf8766f4722a54d8235c7ee96da1e78814ecac52b625b980",
+      "argv": [
+        "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/step-cpu-comparison",
+        "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/current.elf",
+        "/home/codex/telescope/artifacts/2026-12-03-mega-step/build/cpu-v3-default-current",
+        "current"
+      ],
+      "rc": 0,
+      "wall_seconds": 2.059,
+      "metrics": {
+        "status": "DEFAULT_WORKLOAD_PASS",
+        "baseline": false,
+        "window_start_cycle": 13754152,
+        "window_end_cycle": 26554152,
+        "window_cycles": 12800000,
+        "paced_requests": 8,
+        "request_period_us": 100000,
+        "max_request_schedule_lateness_us": 0,
+        "irq_union_cycles": 5654397,
+        "irq_sum_cycles": 5654397,
+        "irq_share_percent": 44.1749765625,
+        "timer1_entries": 6250,
+        "timer1_total_cycles_clipped": 5221248,
+        "timer1_mean_cycles": 835.39968,
+        "timer1_max_cycles": 1303,
+        "timer1_max_pending_to_entry_cycles": 440,
+        "all_observed_irq_max_cycles": 1303,
+        "ra_observed_hz": 624.999804296,
+        "dec_observed_hz": 312.5,
+        "focus_observed_halfsteps_per_s": 199.992295894,
+        "focus_transitions_at_window_end": 266,
+        "static_sram_bytes": 1286,
+        "minimum_observed_sp_in_window": 8277,
+        "observed_stack_bytes_in_window": 426,
+        "observed_stack_to_static_margin_in_window": 6479,
+        "max_STATUS_terminal_from_LF_us": 91299.8125,
+        "fault": "NONE",
+        "observed_irq_vectors": {
+          "17": {
+            "entries": 6250,
+            "cycles": 5221248,
+            "max_cycles": 1303
+          },
+          "23": {
+            "entries": 781,
+            "cycles": 70380,
+            "max_cycles": 95
+          },
+          "25": {
+            "entries": 144,
+            "cycles": 13680,
+            "max_cycles": 95
+          },
+          "33": {
+            "entries": 499,
+            "cycles": 120483,
+            "max_cycles": 267
+          },
+          "48": {
+            "entries": 974,
+            "cycles": 228606,
+            "max_cycles": 278
+          }
+        },
+        "interpretation": "IRQ occupancy only; foreground busy-loop is not idle CPU; simulation observation, not physical WCET"
+      }
+    }
+  ]
+}

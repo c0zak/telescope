@@ -25,3 +25,14 @@ coverage.html
 # Explicit small WIP snapshots preserved before the reviewed Mega cleanup.
 !/artifacts/2026-12-03-mega-cleanup/candidate/*.elf
 !/artifacts/2026-12-03-mega-cleanup/candidate/*.hex
+
+# Generated Mega STEP simulation runner objects; reports/scripts remain visible.
+/artifacts/2026-12-03-mega-step/testing/build/
+
+# Explicit final Mega STEP firmware snapshots.
+!/artifacts/2026-12-03-mega-step/firmware/candidate/*.elf
+!/artifacts/2026-12-03-mega-step/firmware/candidate/*.hex
+
+# Explicit final Mega snapshots with D42 unused.
+!/artifacts/2026-12-03-mega-no-d42/firmware/candidate/EQ3Controller-1.3.0-MEGA2560.elf
+!/artifacts/2026-12-03-mega-no-d42/firmware/candidate/EQ3Controller-1.3.0-MEGA2560.hex

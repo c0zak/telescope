@@ -1,0 +1,30 @@
+{
+  "path": "/tmp/eq3-mega-host-1.3.0-cb6rggws/wasd",
+  "bytes": 38201576,
+  "sha256": "10020ca97e0264f93a9c7d9b27c3d0aa9eb709866d30874ebe925aa2d8764fe0",
+  "mode": "0o700",
+  "checks": [
+    {
+      "argv": [
+        "/tmp/eq3-mega-host-1.3.0-cb6rggws/wasd",
+        "--version"
+      ],
+      "rc": 0,
+      "stdout": "eq3-wasd 0.2.3\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/eq3-mega-host-1.3.0-cb6rggws/wasd",
+        "--help"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "Usage of /tmp/eq3-mega-host-1.3.0-cb6rggws/wasd:\n  -config string\n    \tlocal preferences JSON (default: user config/eq3-wasd/preferences.json)\n  -socket string\n    \tprivate Mount Service Unix socket override\n  -version\n    \tprint version and exit\n"
+    }
+  ],
+  "gui_launched": false,
+  "service_modified": false,
+  "tty_or_rpc_opened": false,
+  "completed_at_utc": "2026-12-03T19:12:02.667936+00:00"
+}

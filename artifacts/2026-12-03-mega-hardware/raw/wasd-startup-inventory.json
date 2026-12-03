@@ -1,0 +1,35 @@
+{
+  "previous_mount_pid": {
+    "exists": true,
+    "exe": "/tmp/eq3-mega-host-1.3.0-cb6rggws/mount-service",
+    "argv": [
+      "/tmp/eq3-mega-host-1.3.0-cb6rggws/mount-service",
+      "--config",
+      "/run/user/1000/eq3-mega-1.3.0/config.json",
+      "--trace-serial"
+    ]
+  },
+  "socket_exists": true,
+  "socket_status": [
+    "u_str LISTEN 0      4096                                             /run/user/1000/eq3-mega-1.3.0/mount.sock 42556751            * 0    users:((\"mount-service\",pid=70647,fd=6))                             "
+  ],
+  "wasd_binaries": [
+    {
+      "path": "/tmp/eq3-wasd-cli-stage-0ay1ut4i/wasd",
+      "bytes": 38019280,
+      "sha256": "98938b116f8fa618cd9a8b4f2dc6e4b4a9c864f20c99972b2aeaf8abe0eca863",
+      "version_rc": 0,
+      "version_stdout": "eq3-wasd 0.1.0-dev\n",
+      "version_stderr": ""
+    },
+    {
+      "path": "/tmp/eq3-wasd-focus-fix-6m_kos4i/wasd",
+      "bytes": 38024040,
+      "sha256": "978e4e43c76e6a5bac04dccacfe793d8dda989c910420d4e08fa7a8d6ddd54a2",
+      "version_rc": 0,
+      "version_stdout": "eq3-wasd 0.1.1-dev\n",
+      "version_stderr": ""
+    }
+  ],
+  "launchers": []
+}

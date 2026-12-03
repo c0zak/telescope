@@ -1,5 +1,9 @@
 # EQ3 Serial protocol 1 — implementation contract
 
+Current no-D42 patch сохраняет fw1.3.0/proto1/API/STEP pins, но меняет firmware hash. Старые 27-case 0843 timings относятся к historical HIGH variant, новый 7 scoped AVR gate PASS; [STATE](../../artifacts/2026-12-03-mega-no-d42/STATE.md).
+
+**Current Mega profile: fw1.3.0/proto1/INFO board MEGA2560.** BOOT/HELLO по-прежнему proto/fw без board. Host принимает только Uno 1.0.0/UNO/focus0, Uno 1.1.0/UNO/focus1, Mega 1.3.0/MEGA2560/focus1. Mega 1.2.0/1.2.1 retired и отвергаются BOOT guard до protocol TX. [Current STATE](../../artifacts/2026-12-03-mega-no-d42/STATE.md). Previous version sections ниже — history, не accepted Mega electrical profile.
+
 Transport: 115200 baud, 8N1, ASCII, LF; CRLF is accepted. Commands are case-sensitive. Maximum input is 95 bytes before LF (including optional CR), plus terminating NUL in a 96-byte buffer. Numbers are strict decimal; signed values may have one leading minus, unsigned values cannot. No floats, exponent notation, trailing junk, or implicit unit conversion.
 
 Every command is `<session> <request> <verb> [arguments]`. Session and request are nonzero uint32 decimal. The host chooses a fresh session nonce and strictly increasing request IDs. Request 0 is reserved for unsolicited messages. Do not reuse a session nonce after reset or loss of the link. All speeds/corrections are signed STEP **mHz**, acceleration is positive mHz/second, positions/deltas are signed 64-bit STEP. Positive physical direction means DIR HIGH.
@@ -163,85 +167,29 @@ timer. DISABLE/DISARM/ESTOP/all faults/link loss force all four FOCUS outputs LO
 independently of hold policy. Safety applies despite busy TX using the same
 bounded pending transport line; no future motion queue is introduced.
 
-Hardware: IN1=D2, IN2=D3, IN3=D4, IN4=D7, output mask0x9c. Every PORTD write must
+Legacy Uno1.1 hardware: IN1=D2, IN2=D3, IN3=D4, IN4=D7, output mask0x9c. Current Mega wiring is listed below. Every PORTD write must
 preserve D0/D1/D5/D6; A0–A5 remain untouched. Timer1 remains128us; coil outputs
 use the specified eight-phase sequence in WASD_FOCUS.md. Resource/timing bounds
 for this new release require new local native/AVR validation, not reuse of old
 RA/DEC numbers. All work in this phase is SYNTHETIC; no physical upload/test GO.
 
-## Mega2560 board profile — firmware 1.2.0, protocol 1
+## Retired Mega electrical profiles
 
-Primary target: Arduino Mega2560 Rev3, ATmega2560,16MHz. New exact identities:
+Mega1.2.0/1.2.1 pin tables и implementation history находятся в [FIRST snapshot](../../artifacts/2026-12-03-mega-cleanup/history.md). Они не accepted current profile и не wiring instruction1.3.0. Общие wire/session/safety/FOCUS contracts и legacy Uno1.0/1.1 остаются в разделах выше.
 
-```text
-EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.0
-DONE 12345 1 HELLO proto=1 fw=1.2.0
-DONE 12345 2 INFO proto=1 fw=1.2.0 board=MEGA2560
-```
+## Mega STEP 1.3.0 current backend contract (historical with-D42 SIM 27 PASS; no-D42 scoped 7 PASS)
 
-ACK rules and CAPS match1.1.0, including FOCUS. Updated host separately accepts
-pinned Uno1.0.0/UNO, Uno1.1.0/UNO and Mega1.2.0/MEGA2560 profiles. This is not a
-loose arbitrary-board/version accept. HELLO+INFO remain mandatory before PING.
-`SYSTEM outputs` retains its six **logical** STEP/DIR/EN bits (36disabled), not a
-raw Mega PORTB register. FOCUS phase encoding likewise remains logical.
-
-External Arduino labels are unchanged:
-
-| Signal | Arduino label | ATmega2560 bit |
+| Current Mega signal | Arduino label | Function/MCU bit |
 |---|---|---|
-| RA STEP/DIR/EN |D8/D9/D10 |PH5/PH6/PB4 |
-| DEC STEP/DIR/EN |D11/D12/D13 |PB5/PB6/PB7 |
-| FOCUS IN1/IN2/IN3/IN4 |D2/D3/D4/D7 |PE4/PE5/PG5/PH4 |
+|RA STEP / DIR / EN|D45 / D23 / D24|OC5B / PA1 / PA2|
+|DEC STEP / DIR / EN|D2 / D26 / D27|OC3B / PA4 / PA5|
+|FOCUS IN1/2/3/4|D37/36/35/34|PC0/1/2/3|
+|Unused GPIO|D42|PL7, no startup HIGH|
 
-BoardIO uses masked PORTB/PORTH/PORTE/PORTG writes, setting safe latches before
-DDR. It writes the driver-enable port first; emergency paths set both EN HIGH
-and clear all four coil bits, preserving unrelated GPIO and UART0 pins. The
-four coils occupy three physical ports, so writes are sequential instructions,
-not one atomic whole-coil port write; simulated phase accounting samples stable
-GPIO after the ISR's complete update and retains raw port-write traces.
+Прежнее требование D42 HIGH отменено пользователем: startup hook/constant удалены, D42/PL7 unused. STEP PL4 masked RMW сохраняет unrelated PL7, но не поднимает его. nFAULT каждого DRV8825 имеет отдельный4.7кОм pull-up к штатному 5V, не ENABLE или новый API readback. Никакой startup GPIO42 guarantee теперь не заявляется.
 
-UART0 uses `USART0_RX_vect`; Timer1 CTC stays128us, Timer0 untouched. Only reviewed
-ATmega2560/16MHz and preserved ATmega328P/16MHz mappings compile; other AVR MCUs
-are explicitly rejected. The preserved Uno branch advertises its1.1.0 identity,
-not the Mega1.2.0 identity. No Mega1280 profile is implemented.
+Wire grammar/protobuf fields/units/CAPS не меняются: RA/DEC STEP, FOCUS electrical halfsteps, heater/NTC capability flags 0. New current pins: RA STEP D45/OC5B Timer5, DIR D23, EN D24; DEC STEP D2/OC3B Timer3, DIR D26, EN D27. FOCUS D37/36/35/34, D42/PL7 unused; D6/D7 safe-LOW reservation, A0–A5 reserved без ADC/thermal control.
 
-FOCUS/RA/DEC movement, counters, limits, reference, holding, dedup/session and
-safety semantics do not change with this board port. Buffer sizes/wire bounds
-are retained. More SRAM/Flash does not raise CPU clock or prove timing: new
-actual-Mega ELF/ISR/stack/UART/phase validation is required. This migration stage
-is LOCAL/SYNTHETIC only; no physical upload/reset/Serial/SSH test authorization.
+Mega timers работают в Normal mode: hardware SET→rise ISR/accounting/arm CLEAR→hardware fall→fall ISR/DONE/rearm, prescaler 8(0.5us),2 IRQ/step. Это не Fast PWM. Timer1 DDS/ramp/PULSE 128us и interpolation сохраняются, nominal schedule crossing+fixed 256us lookahead. Programmed HIGH 257us, LOW≥256us, DIR 256us/EN 2048us — design values, currentELF 0843 прошёл27 functional SIM cases; измерения имеют scope/limits, не silicon/WCET guarantee. ACK не означает waveform completion; no extra STEP after terminal DONE проверено в current actualAVR matrix.
 
-## Mega2560 remapped pins — firmware 1.2.1, protocol 1 (current)
-
-The operator replaced the unuploaded1.2.0 electrical pin layout. Current exact
-BOOT/HELLO firmware identity is1.2.1, INFO is `fw=1.2.1 board=MEGA2560`. Protocol1,
-CAPS, logical outputs and motion/reference/holding semantics do not change.
-Supported current host matrix: Uno1.0.0/UNO, Uno1.1.0/UNO, Mega1.2.1/MEGA2560.
-**Mega1.2.0 is rejected**, because accepting that unuploaded old-wiring profile
-would hide an electrical pin mismatch. Historical1.2.0 artifacts remain intact.
-
-| Signal | Current Mega Arduino label | MCU bit |
-|---|---|---|
-| RA STEP/DIR/EN |D22/D23/D24 |PA0/PA1/PA2 |
-| DEC STEP/DIR/EN |D25/D26/D27 |PA3/PA4/PA5 |
-| FOCUS IN1/IN2/IN3/IN4 |D37/D36/D35/D34 |PC0/PC1/PC2/PC3 |
-
-Only PORTA low6bits and PORTC low4bits are configured/written. Preserve PA6/7,
-PC4..7, all former B/H/E/G GPIO, UART0 D0/D1, D13 LED and analog A0..A5/PF.
-The six mount signals now change in one PORTA update; all four coils change in
-one PORTC update. Safe latches precede DDRA/DDRC. Emergency paths set both EN
-HIGH and all four coil bits LOW on these new ports. The preserved Uno1.1 branch
-is unchanged. Timer1/USART0/clock and all buffer bounds remain the same.
-
-The preceding1.2.0 pin table is historical, not a wiring instruction for1.2.1.
-Current build/regression/resource results belong to a new exact ELF/HEX. No
-physical upload/reset/Serial/SSH or wiring test is authorized by this change.
-
-Mega1.2.1 also permanently reserves **D42=PL7** as an independent constant logic
-HIGH. A Mega-only six-instruction `.init3` application hook sets its PORTL latch HIGH **before** enabling
-DDRL output, after CRT stack setup and before data/bss initialization or C++ constructors. Board setup does not rewrite it. ARM/DISARM/STOP/ESTOP/faults and all actuator writes leave PORTL/DDRL
-untouched thereafter; other PL bits are preserved. No command toggles this pin,
-and it is not motor power or a motor ENABLE. D28/PA6 remains unused/preserved.
-This HIGH is guaranteed by firmware only after its initialization; reset and
-bootloader intervals are outside that software guarantee (an external pull-up
-would be required if the signal must also be HIGH then).
+FOCUS lease/ref/bound20/holding и STOP domains сохраняются. Historical with-D42 ELF 0843 pin-aware STOP/rise/fall прошли scoped acceptance на independently reviewed calibrated v3-model (Normal/BOTTOM, PIN/pad, clock stop/resume), не stock simavr. Healthy STOP сохраняет existing CLEAR deadline; 20 cycles beforefall/25 afterfall проверены, near-rise subcycle coverage частична. Representative 1mHz actual AVR 1.261s и separate long-period arithmetic не 1000s waveform. Host SIM не OC waveform proof. [Final firmware/bindings/limits](../../artifacts/2026-12-03-mega-no-d42/STATE.md); hardware/flash не выполнялись.

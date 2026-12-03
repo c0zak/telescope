@@ -1,0 +1,76 @@
+{
+  "status": "SCOPED_7_CASES_PASS",
+  "firmware_version": "1.3.0",
+  "application_ELF_sha256": "74d53f51829f6d868b8a3570977512cfbd1576425a13ab8082b04dfbfcf12344",
+  "hardware_performed": false,
+  "cases": [
+    {
+      "case": "d42-unused",
+      "result": "PASS",
+      "log": "d42-unused-attempt2.log"
+    },
+    {
+      "case": "smoke-bootstrap",
+      "result": "PASS",
+      "log": "smoke-bootstrap.log"
+    },
+    {
+      "case": "finite",
+      "result": "PASS",
+      "log": "finite.log"
+    },
+    {
+      "case": "hardware-ceiling",
+      "result": "PASS",
+      "log": "hardware-ceiling.log"
+    },
+    {
+      "case": "stop",
+      "result": "PASS",
+      "log": "stop.log"
+    },
+    {
+      "case": "focus-triple",
+      "result": "PASS",
+      "log": "focus-triple.log"
+    },
+    {
+      "case": "d42-foreign-sentinel",
+      "result": "PASS",
+      "log": "d42-foreign-sentinel.log"
+    }
+  ],
+  "hashes": {
+    "artifacts/2026-12-03-mega-no-d42/testing/final-harness-source.cpp.txt": "a21b1fc4c9dfefb78d347189499ea64a053d75afed81008c3a40079b2e550ca7",
+    "artifacts/2026-12-03-mega-no-d42/testing/six-case-harness-source-reconstructed.cpp.txt": "279bc18c5ec8a6440b0303b227ee4139e125387129af244ddc784a61597b0baa",
+    "artifacts/2026-12-03-mega-no-d42/testing/runner-source.sh.txt": "38160b66a6082f0612a488c4a536693d254511a720491633114ceb4e770d3b90",
+    "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c",
+    "firmware/.build/mega-step-avr/scoped-no-d42-attempt2/avr-acceptance": "5269beda5d230340572a6882afe5d7145a36864cb3952eddde1ec8271f96ed25",
+    "firmware/.build/mega-step-avr/scoped-no-d42-attempt2/input.elf": "74d53f51829f6d868b8a3570977512cfbd1576425a13ab8082b04dfbfcf12344",
+    "firmware/.build/mega-step-avr/scoped-no-d42-attempt2/timer-model.c": "20de9d666b4c234207773e5680503bdb99e2013b628051c48c0994b00b6ee592",
+    "firmware/.build/mega-step-avr/scoped-no-d42-attempt2/ioport-model.c": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a",
+    "firmware/.build/mega-step-avr/foreign-4states/avr-acceptance": "819696db9b6a0c00820aaed3eb87d4346d3f2b68731ef34488079f706fc35515",
+    "firmware/.build/mega-step-avr/foreign-4states/input.elf": "74d53f51829f6d868b8a3570977512cfbd1576425a13ab8082b04dfbfcf12344",
+    "firmware/.build/mega-step-avr/foreign-4states/timer-model.c": "20de9d666b4c234207773e5680503bdb99e2013b628051c48c0994b00b6ee592",
+    "firmware/.build/mega-step-avr/foreign-4states/ioport-model.c": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a",
+    "artifacts/2026-12-03-mega-no-d42/testing/d42-unused-attempt2.log": "640603d159e4f037fa96f5571b26c80bc52e9d23c84c8bf1efb603148a5baf90",
+    "artifacts/2026-12-03-mega-no-d42/testing/smoke-bootstrap.log": "71a19029729f5634ae5a50b35ed26eccc6fe466f5d44622b5634904d4eabf1b1",
+    "artifacts/2026-12-03-mega-no-d42/testing/finite.log": "468ee95339d0e2873de319276bcd034f8f8f89a9b6bfcf7d53da6337e7692b4d",
+    "artifacts/2026-12-03-mega-no-d42/testing/hardware-ceiling.log": "85fa230a127932ca5cc9ecb62ce8c1b9429b31147f42c78790fd0421f368595d",
+    "artifacts/2026-12-03-mega-no-d42/testing/stop.log": "9506844afed8f39eacbf0dd7a84428418db6b51b3f4e586a93387d95d36422eb",
+    "artifacts/2026-12-03-mega-no-d42/testing/focus-triple.log": "9d4b4d7fe21bec66ef4860f44963450ae16e38f37b214d5b9a0fef28836e3baf",
+    "artifacts/2026-12-03-mega-no-d42/testing/d42-foreign-sentinel.log": "1d186b1a451e3bf0475c71468ce8bb3a8e872595b147e052f427f8eeda158788",
+    "artifacts/2026-12-03-mega-no-d42/testing/validation.md": "f19b123f963faa4314b1644e7d202ea232df9575e9a82478d0b2fb2be653cbb9",
+    "artifacts/2026-12-03-mega-no-d42/testing/resource-observations.json": "81204da166a8a397bd65f10998c0a908f429f79f1b8f8963d3b7b86868be69d7",
+    "firmware/tests/avr/README.md": "082003d59246ede30f1505b8523877f34f201497d2f7d034fa36bbba2a64ea7b"
+  },
+  "source_provenance_note": "The six-case source snapshot is reconstructed by reversing only the later foreign-DDR sentinel addition and extending the DDR expectation field. Exact six-case executed binary retained separately. The foreign-case snapshot is the exact current compiled source. No firmware or model changes between these bounded groups.",
+  "history": "First d42-unused attempt failed LINK_LOST because the fixture omitted PING across two subcases; immutable log d42-unused.log retained. Added heartbeat; corrected attempt2 passed.",
+  "coverage": [
+    "No former init3 hook; startup/ordinary DDRL7 input and latch0, instruction-level invariant",
+    "Both host-seeded latch0/1 preserved with DDRinput",
+    "Separate host-synthetic DDR0/1 x latch0/1 preserved during STEP/STOP/ESTOP; no physical floating-pin voltage claim",
+    "Existing finite/reverse/ceiling/STOP/tripleFocus/basicboot checked; former27case gate belongs to0843 and was not rerun",
+    "Previous hardwareSTEP model,1mHz,subcycleSTOP,ultra-rapidUART andcachedTelemetry limitations remain"
+  ]
+}

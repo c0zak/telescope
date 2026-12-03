@@ -1,0 +1,13 @@
+--- avr_ioport_v1.6.original.c
++++ avr_ioport_calibrated.c
+@@ -31,8 +31,8 @@
+ 		void * param)
+ {
+ 	avr_ioport_t * p = (avr_ioport_t *)param;
+-	uint8_t ddr = avr->data[p->r_ddr];
+-	uint8_t v = (avr->data[p->r_pin] & ~ddr) | (avr->data[p->r_port] & ddr);
++	// Calibrated PIN reads the synchronized pad, including peripheral OC outputs.
++	uint8_t v = avr->data[p->r_pin];
+ 	avr->data[addr] = v;
+ 	// made to trigger potential watchpoints
+ 	v = avr_core_watch_read(avr, addr);

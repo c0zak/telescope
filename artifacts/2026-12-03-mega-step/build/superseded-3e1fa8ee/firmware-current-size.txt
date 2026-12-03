@@ -1,0 +1,11 @@
+AVR Memory Usage
+----------------
+Device: atmega2560
+
+Program:   32906 bytes (12.6% Full)
+(.text + .data + .bootloader)
+
+Data:       1286 bytes (15.7% Full)
+(.data + .bss + .noinit)
+
+

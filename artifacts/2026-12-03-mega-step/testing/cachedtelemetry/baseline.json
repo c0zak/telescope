@@ -1,0 +1,10 @@
+[
+  {
+    "path": "apps/wasd/internal/acceptance/fixture_test.go",
+    "sha256": "e56ac905ebb921c13b65dcecaf979fc3cee6e98926fe869df0acf1a4474839c7"
+  },
+  {
+    "path": "apps/wasd/internal/acceptance/freshness_admission_test.go",
+    "sha256": "ef1970055b2f2e2096a265ab0f5ecdff892b21a65406dd5b7cf1b6cbca9a6d50"
+  }
+]

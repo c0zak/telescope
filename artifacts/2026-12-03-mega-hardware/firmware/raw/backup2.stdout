@@ -1,0 +1,11 @@
+
+Processing -U signature:r:/tmp/eq3-mega-no-d42.Adb1SW/backup2-signature.bin:r
+Reading signature memory ...
+Writing 3 bytes to output file backup2-signature.bin
+
+Processing -U flash:r:/tmp/eq3-mega-no-d42.Adb1SW/backup2-flash.bin:r
+Reading flash memory ...
+Reading | ################################################## | 100% 56.31s
+Writing 262144 bytes to output file backup2-flash.bin
+
+Avrdude done.  Thank you.

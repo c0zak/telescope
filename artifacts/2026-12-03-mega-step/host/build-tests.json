@@ -1,0 +1,29 @@
+{
+  "scope": "offline build tests; not target deployment or OC waveform validation",
+  "binaries": [
+    {
+      "path": "apps/mount-service/bin/mount-service",
+      "bytes": 15978598,
+      "sha256": "7c7d206c7a9179d4874d831bc2044337d8749f16d11e44dbc487382b396d10e0",
+      "version_exit": 0,
+      "version_stdout": "mount-service 1.3.0",
+      "version_stderr": ""
+    },
+    {
+      "path": "apps/mount-service/bin/mountctl-build-test",
+      "bytes": 15514164,
+      "sha256": "cc76a1a65059b20244a9bac84b02803ad6bdc113b44b4c69a22a078516e6e62a",
+      "version_exit": 0,
+      "version_stdout": "mountctl 1.3.0",
+      "version_stderr": ""
+    },
+    {
+      "path": "apps/wasd/bin/wasd-build-test",
+      "bytes": 38201752,
+      "sha256": "8adf741d3fb19549096949056ba6ee25a4aa5d2ae5d5d5fda97cfb1a50825160",
+      "version_exit": 0,
+      "version_stdout": "eq3-wasd 0.2.3",
+      "version_stderr": ""
+    }
+  ]
+}

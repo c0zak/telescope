@@ -17,7 +17,7 @@ const (
 	maxResponse     = 255
 	bootMarker      = "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.0.0"
 	bootMarkerFocus = "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.1.0"
-	bootMarkerMega  = "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.1"
+	bootMarkerMega  = "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.3.0"
 )
 
 type frame struct {

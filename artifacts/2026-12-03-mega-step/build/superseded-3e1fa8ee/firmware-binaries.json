@@ -1,0 +1,35 @@
+{
+  "status": "CANONICAL COMPILE AND STATIC RESOURCE INSPECTION PASS; WIP runtime/review gates pending",
+  "argv": [
+    "/home/codex/telescope/.local-tools/arduino/bin/arduino-cli",
+    "--config-file",
+    "/home/codex/telescope/.local-tools/arduino/arduino-cli.yaml",
+    "compile",
+    "--fqbn",
+    "arduino:avr:mega:cpu=atmega2560",
+    "--build-path",
+    "/home/codex/telescope/firmware/.build/mega-step-canonical-1.3.0-3e1fa8ee",
+    "--jobs",
+    "2",
+    "--warnings",
+    "all",
+    "/home/codex/telescope/firmware/EQ3Controller"
+  ],
+  "rc": 0,
+  "seconds": 0.966,
+  "source_inputs": 11,
+  "source_unchanged": true,
+  "firmware": "1.3.0 WIP",
+  "build_path": "firmware/.build/mega-step-canonical-1.3.0-3e1fa8ee",
+  "elf": {
+    "path": "firmware/.build/mega-step-canonical-1.3.0-3e1fa8ee/EQ3Controller.ino.elf",
+    "size_bytes": 164824,
+    "sha256": "3e1fa8ee92c6fdcbd1d24446f1ba0722a6e319b89ea517a87f276a388dcaa575"
+  },
+  "hex": {
+    "path": "firmware/.build/mega-step-canonical-1.3.0-3e1fa8ee/EQ3Controller.ino.hex",
+    "size_bytes": 92566,
+    "sha256": "3685cd5f012e26b9a551237f332bd7abf0b01dfb69c278f9ac2747b7400a5ba0"
+  },
+  "resources": "firmware-resources.json"
+}

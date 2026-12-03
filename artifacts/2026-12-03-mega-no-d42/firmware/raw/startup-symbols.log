@@ -1,0 +1,7 @@
+eq3EarlyLogicalHigh symbol absent
+000005b4 T __do_copy_data
+000005ce T __do_clear_bss
+000005de T __do_global_ctors
+00005470 T __vector_33
+000054fa T __vector_48
+00005586 T __vector_17

@@ -1,0 +1,35 @@
+[
+  {
+    "path": "artifacts/2026-12-03-mega-step/testing/build/base21-3e1f/avr-acceptance",
+    "sha256": "d4f0b74a28ef21dfe2e3dd3e7e990f18a3a24205f8bcb481c9bcb8e8d6ded99e"
+  },
+  {
+    "path": "artifacts/2026-12-03-mega-step/testing/build/base21-3e1f/input.elf",
+    "sha256": "3e1fa8ee92c6fdcbd1d24446f1ba0722a6e319b89ea517a87f276a388dcaa575"
+  },
+  {
+    "source": "firmware/tests/avr/mega_pinmap_acceptance.cpp",
+    "snapshot": "artifacts/2026-12-03-mega-step/testing/base21-source-mega_pinmap_acceptance.cpp.txt",
+    "sha256": "368f8e7e8d17a2786db9aff07a1c2e7fede59b3723f304802bbc969785e74e68"
+  },
+  {
+    "source": "firmware/tests/avr/run-mega.sh",
+    "snapshot": "artifacts/2026-12-03-mega-step/testing/base21-source-run-mega.sh.txt",
+    "sha256": "38160b66a6082f0612a488c4a536693d254511a720491633114ceb4e770d3b90"
+  },
+  {
+    "source": "firmware/EQ3Controller/Config.h",
+    "snapshot": "artifacts/2026-12-03-mega-step/testing/base21-source-Config.h.txt",
+    "sha256": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c"
+  },
+  {
+    "source": "firmware/tests/avr/model-support/avr_timer_calibrated.c",
+    "snapshot": "artifacts/2026-12-03-mega-step/testing/base21-source-avr_timer_calibrated.c.txt",
+    "sha256": "46495bc8e056e3a588c476e1d30325174bf5e42c940ede87c131f843a548b1f9"
+  },
+  {
+    "source": "firmware/tests/avr/model-support/avr_ioport_calibrated.c",
+    "snapshot": "artifacts/2026-12-03-mega-step/testing/base21-source-avr_ioport_calibrated.c.txt",
+    "sha256": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a"
+  }
+]

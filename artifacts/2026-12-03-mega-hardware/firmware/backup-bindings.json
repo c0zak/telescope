@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-03T16:58:29.213144+00:00",
+  "status": "TWO_IDENTICAL_FLASH_READS_SAVED_READONLY",
+  "files": {
+    "backup1-flash.bin": {
+      "bytes": 262144,
+      "sha256": "0ca71993b4a7317975883f35bd9c5f5d3f70cf7a3511bf850d21fde864df0a9d"
+    },
+    "backup2-flash.bin": {
+      "bytes": 262144,
+      "sha256": "0ca71993b4a7317975883f35bd9c5f5d3f70cf7a3511bf850d21fde864df0a9d"
+    },
+    "backup1-signature.bin": {
+      "bytes": 3,
+      "sha256": "33884081f6c584d70fed63d916d6e8458b67eed7eb8822066169efed0ca5d53b"
+    },
+    "backup2-signature.bin": {
+      "bytes": 3,
+      "sha256": "33884081f6c584d70fed63d916d6e8458b67eed7eb8822066169efed0ca5d53b"
+    }
+  }
+}

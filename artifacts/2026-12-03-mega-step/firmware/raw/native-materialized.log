@@ -1,0 +1,11 @@
+Native Motion is the preserved DDS reference; physical OC backend is exercised by actual AVR ELF acceptance
+session generation aliases and preserved conditional positions PASS
+1000 one-ms pulses: 102 emitted edges with retained phase; readiness/HB limits PASS
+randomized 200000 FSM/tick steps: no idle/disarmed/fault rising edge PASS
+historical loaded counters: RA=2995200 DEC=1497600 ticks=37458944 PASS
+historical loaded reverse: 8985600 real emitted edges, return to zero PASS
+historical independent fractional RA+four DEC segments/reversals PASS
+native: motion, timing, phase, ramp, faults, wrap, protocol, dedup, overflow, history PASS
+FOCUS native: adjacent applied phases/exact finite/readiness/auto-off/hold/ref/maxfinite/wrap/mount-guide concurrency/dedup/fault/random100k PASS
+Mega1.3.0 D45/D2=OC5B/OC3B,D23/24/26/27=PA1/2/4/5,D37/36/35/34=PC0..3,64mount/9phase/256unrelated patterns PASS
+STEP production crossing helper: 1million exact fractions, ceiling spacing, full1mHz mathematical period PASS (not AVR wall-time proof)

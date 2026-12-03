@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_NOT_EXECUTED_ON_FINAL_MODEL",
+  "current_elf_sha256": "3e1fa8ee92c6fdcbd1d24446f1ba0722a6e319b89ea517a87f276a388dcaa575",
+  "files": {
+    "firmware/tests/avr/mega_pinmap_acceptance.cpp": "ec99faa3981015b17adc8730eb4a3dc2c78615013cb6a3345ed3f2dbc4422c6b",
+    "firmware/tests/avr/run-mega.sh": "38160b66a6082f0612a488c4a536693d254511a720491633114ceb4e770d3b90",
+    "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c"
+  },
+  "unexecuted_cases": [
+    "hardware-stop-boundary",
+    "hardware-fall-boundary"
+  ],
+  "historical_two_patch_cases": [
+    "hardware-ceiling:TIMING_HOLD_MODEL",
+    "hardware-stall:PASS_PROVISIONAL",
+    "hardware-lowrate:PASS_PROVISIONAL",
+    "hardware-rearm:PASS_PROVISIONAL"
+  ]
+}

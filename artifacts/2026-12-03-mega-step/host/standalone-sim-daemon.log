@@ -1,0 +1,4 @@
+{"time":"2026-12-03T00:53:18.000948122+03:00","level":"INFO","msg":"mount_service_started","instance":"a7f07e05-ba04-4572-bc97-1debde9ee527","socket":"/tmp/eq3-step-host-sim-d05ryqdx/mount.sock","simulated":true}
+{"time":"2026-12-03T00:53:18.028924449+03:00","level":"INFO","msg":"controller_event","operation":null,"request":null,"message":"SERVICE_SHUTDOWN","session":73261594,"link_state":"READY"}
+{"time":"2026-12-03T00:53:18.029134411+03:00","level":"INFO","msg":"mount_service_stopped","instance":"a7f07e05-ba04-4572-bc97-1debde9ee527","disarm_error":null,"audit_dropped":0}
+{"time":"2026-12-03T00:53:18.032603315+03:00","level":"INFO","msg":"controller_event","operation":null,"request":null,"message":"SERVICE_SHUTDOWN","session":73261594,"link_state":"DISCONNECTED"}

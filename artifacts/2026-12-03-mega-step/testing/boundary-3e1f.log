@@ -1,0 +1,8 @@
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp: In function ‘void hardwareStopBoundary(Sim&)’:
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp:500:3: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+  500 |   if(inject>s.now())s.cycles(inject-s.now());uint64_t sent=s.now();size_t freezes=s.stopFreezes.size();s.send("\n");
+      |   ^~
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp:500:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  500 |   if(inject>s.now())s.cycles(inject-s.now());uint64_t sent=s.now();size_t freezes=s.stopFreezes.size();s.send("\n");
+      |                                              ^~~~~~~~
+cc1plus: all warnings being treated as errors

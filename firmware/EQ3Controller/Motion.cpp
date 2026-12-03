@@ -3,6 +3,7 @@
 #include <string.h>
 #ifdef __AVR__
 #include <util/atomic.h>
+#include "BoardIO.h"
 #define EQ3_ATOMIC ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
 #else
 #define EQ3_ATOMIC for (bool once_ = true; once_; once_ = false)
@@ -67,19 +68,26 @@ Error Motion::arm() {
 }
 void Motion::halt(uint8_t i, bool disable) {
   Axis &a = axes_[i];
+#ifdef EQ3_HARDWARE_STEP
+  stepStop(i);
+#endif
   a.base = a.correction = a.rate = 0;
   a.increment = a.phase = 0;
   a.mode = Mode::Idle;
   if (a.moveResult == Result::Running) a.moveResult = Result::Cancelled;
   if (a.pulseResult == Result::Running) a.pulseResult = Result::Cancelled;
-  if (disable) a.enabled = false;
+  if (disable) { a.enabled = false; a.actualEnabled=false; a.settle=0; }
   a.rampRemainder = 0;
   ++a.revision;
 }
 void Motion::stop(uint8_t i) { EQ3_ATOMIC { if (i == 2) haltFocus(false); else halt(i, false); } }
 void Motion::stopAll() { EQ3_ATOMIC { halt(0, false); halt(1, false); haltFocus(false); } }
 void Motion::disarm() {
-  EQ3_ATOMIC { armed_ = false; halt(0, true); halt(1, true); haltFocus(true); }
+  EQ3_ATOMIC { armed_ = false; halt(0, true); halt(1, true); haltFocus(true);
+#ifdef EQ3_HARDWARE_STEP
+    outputs_ |= DisabledOutputs; boardEmergency();
+#endif
+  }
 }
 void Motion::fail(Error e) {
   EQ3_ATOMIC {
@@ -262,6 +270,9 @@ AxisView Motion::view(uint8_t i) const {
   const Axis &a = axes_[i];
   uint32_t pulseEnd, time;
   EQ3_ATOMIC {
+#ifdef EQ3_HARDWARE_STEP
+    stepReconcile(i);
+#endif
     v.position = a.position; v.target = a.target;
     v.low = a.low; v.high = a.high;
     v.base = a.base; v.correction = a.correction; v.rate = a.rate;
@@ -302,6 +313,9 @@ void Motion::control() {
     Mode mode;
     EQ3_ATOMIC {
       const Axis &a = axes_[i];
+#ifdef EQ3_HARDWARE_STEP
+      stepReconcile(i);
+#endif
       pos = a.position; target = a.target;
       current = a.rate; base = a.base; correction = a.correction;
       accel = a.acceleration; revision = a.revision; mode = a.mode;
@@ -359,6 +373,32 @@ void Motion::control() {
   }
   controlFocus(elapsed);
 }
+uint8_t Motion::outputs() const {
+  uint8_t value;
+  EQ3_ATOMIC {
+#ifdef EQ3_HARDWARE_STEP
+    stepReconcile(0); stepReconcile(1);
+#endif
+    value=outputs_;
+  }
+  return value;
+}
+#ifdef EQ3_HARDWARE_STEP
+void Motion::stepRisen(uint8_t i) {
+  Axis& a=axes_[i];
+  // Overflow/limits were checked before the one and only SET was armed.
+  a.position=a.direction ? a.position+1 : a.position-1;
+  outputs_ |= uint8_t(1U<<(i ? DecStep : RaStep));
+}
+void Motion::stepFallen(uint8_t i) {
+  Axis& a=axes_[i]; a.highLeft=0;
+  outputs_ &= uint8_t(~(1U<<(i ? DecStep : RaStep)));
+  if(a.mode==Mode::Move && a.position==a.target) {
+    a.base=a.rate=0; a.increment=a.phase=0; a.mode=Mode::Idle;
+    a.moveResult=Result::Done; ++a.revision;
+  }
+}
+#endif
 void Motion::timerLate(uint16_t halfUs) {
   if (halfUs > maxTimerLate_) maxTimerLate_ = halfUs;
 }
@@ -370,11 +410,14 @@ uint16_t Motion::maxTimerLate() const {
 template<uint8_t I>
 void Motion::tickAxis(uint8_t &out, uint32_t time) {
     Axis &a = axes_[I];
+#ifndef EQ3_HARDWARE_STEP
     const uint8_t stepMask = uint8_t(1U << (I ? DecStep : RaStep));
+#endif
     const uint8_t dirMask = uint8_t(1U << (I ? DecDir : RaDir));
     const uint8_t enMask = uint8_t(1U << (I ? DecEnable : RaEnable));
     const uint32_t intervalIncrement = a.increment;
     const int32_t intervalRate = a.rate;
+#ifndef EQ3_HARDWARE_STEP
     if (a.lowLeft) --a.lowLeft;
     if (a.highLeft && !--a.highLeft) {
       out &= uint8_t(~stepMask);
@@ -387,6 +430,7 @@ void Motion::tickAxis(uint8_t &out, uint32_t time) {
         ++a.revision;
       }
     }
+#endif
     if (a.pulseResult == Result::Running && int32_t(time - a.pulseEnd) >= 0) {
       a.correction = 0;
       a.pulseResult = Result::Done;
@@ -432,21 +476,35 @@ void Motion::tickAxis(uint8_t &out, uint32_t time) {
                        (!direction && position <= a.low))) {
         fail(Error::Limit); out |= DisabledOutputs; return;
       }
-      a.position = direction ? position + 1 : position - 1;
       a.phase = phase - PhaseOne;
+#ifdef EQ3_HARDWARE_STEP
+      // DDS integration is unchanged. Interpolate the crossing inside the
+      // elapsed sample, shifted by a fixed256us lookahead. No division in ISR.
+      const uint16_t offset=uint16_t(256+stepCrossing(PhaseOne-(phase-intervalIncrement),intervalIncrement));
+      a.highLeft=1; // in-flight OC pulse, cleared only by physical falling
+      if(!stepArm(I,offset)){a.highLeft=0;fail(Error::Timing);out|=DisabledOutputs;return;}
+#else
+      a.position = direction ? position + 1 : position - 1;
       a.highLeft = HighTicks;
       out |= stepMask;
+#endif
     } else a.phase = phase;
 }
 uint8_t Motion::tick(uint32_t time) {
   now_ = time;
   if (armed_ && int32_t(time - foregroundEnd_) >= 0) fail(Error::Foreground);
   if (linked_ && int32_t(time - heartbeatEnd_) >= 0) fail(Error::LinkLost);
+#ifdef EQ3_HARDWARE_STEP
+  stepReconcile(0); stepReconcile(1);
+#endif
   uint8_t out = outputs_;
   tickAxis<0>(out, time);
   tickAxis<1>(out, time);
   tickFocus(time);
   if (fault_ != Error::None || !armed_) out |= DisabledOutputs;
+#ifdef EQ3_HARDWARE_STEP
+  out=uint8_t((out&~0x09)|(outputs_&0x09));
+#endif
   outputs_ = out;
   return out;
 }

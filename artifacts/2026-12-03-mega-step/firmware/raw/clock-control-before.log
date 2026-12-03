@@ -1,0 +1,4 @@
+Loaded 1470 .text at address 0x0
+Loaded 2 .data
+CLOCK before=436 after=0 again=0 written=0 resumed=0
+FAIL CS0 froze actual counter

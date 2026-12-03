@@ -17,7 +17,7 @@ import (
 	"wasd/internal/ui"
 )
 
-var version = "0.2.2"
+var version = "0.2.3"
 
 func main() {
 	path := flag.String("config", "", "local preferences JSON (default: user config/eq3-wasd/preferences.json)")

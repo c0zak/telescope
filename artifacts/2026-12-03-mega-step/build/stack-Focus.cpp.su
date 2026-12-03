@@ -1,0 +1,11 @@
+Focus.cpp:10:9:static uint8_t eq3::Motion::phasePins(uint8_t)	3	static
+Focus.cpp:18:6:bool eq3::Motion::focusReady() const	5	static
+Focus.cpp:23:7:eq3::Error eq3::Motion::clearFocusReference()	3	static
+Focus.cpp:31:21:eq3::Motion::FocusConfig eq3::Motion::focusConfig() const	7	static
+Focus.cpp:36:7:eq3::Error eq3::Motion::setFocusConfig(uint8_t, uint32_t)	7	static
+Focus.cpp:49:6:void eq3::Motion::idleFocus()	7	static
+Focus.cpp:57:6:void eq3::Motion::haltFocus(bool)	6	static
+Focus.cpp:65:7:eq3::Error eq3::Motion::rateFocus(int32_t)	18	static
+Focus.cpp:82:7:eq3::Error eq3::Motion::moveFocus(int64_t, uint32_t, bool, uint32_t)	37	static
+Focus.cpp:111:6:void eq3::Motion::controlFocus(uint32_t)	68	static
+Focus.cpp:153:6:void eq3::Motion::tickFocus(uint32_t)	33	static

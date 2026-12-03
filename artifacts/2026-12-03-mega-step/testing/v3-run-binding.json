@@ -1,0 +1,15 @@
+{
+  "simulation_only": true,
+  "hashes": {
+    "firmware/.build/mega-step-avr/v3-3e1f-ceiling/avr-acceptance": "0e6d02312bdcacc3ad6beb9de326221b5fa96c96c8a3835b0934cfbb9a262637",
+    "firmware/.build/mega-step-avr/v3-3e1f-base21/avr-acceptance": "2288ec5375251a5fcf218e66afe059439caf5b48e6ac3001f8c22f0962423de0",
+    "firmware/.build/mega-step-avr/v3-3e1f-base21/input.elf": "3e1fa8ee92c6fdcbd1d24446f1ba0722a6e319b89ea517a87f276a388dcaa575",
+    "firmware/.build/mega-step-avr/v3-3e1f-base21/timer-model.c": "20de9d666b4c234207773e5680503bdb99e2013b628051c48c0994b00b6ee592",
+    "firmware/.build/mega-step-avr/v3-3e1f-base21/ioport-model.c": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a",
+    "firmware/tests/avr/run-mega.sh": "38160b66a6082f0612a488c4a536693d254511a720491633114ceb4e770d3b90",
+    "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c",
+    "artifacts/2026-12-03-mega-step/testing/v3-base21-harness-source.cpp.txt": "c6011b893b4006e05658954ecf6fcb6538c3e613a9d19d9c84abda544347506e",
+    "artifacts/2026-12-03-mega-step/testing/v3-ceiling-harness-source.cpp.txt": "77489c42c0c5cac8ae670ed369d03302267ea48650a41b486ade97980bb29c2e"
+  },
+  "source_note": "Ceiling/STOP source snapshot reconstructed by reversing only the subsequent base21 selector addition; functional case/helper bodies unchanged. Exact executed binary hashes are independently retained. Base21/fall/other source is current byte snapshot."
+}

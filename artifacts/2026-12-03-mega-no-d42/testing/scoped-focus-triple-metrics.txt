@@ -1,0 +1,50 @@
+SIM MCU=atmega2560 frequency=16000000 app_reset_vector=0 bootloader=not_included
+cycles=14544324 timer1_isr_count=7093 min_cycles=423 max_cycles=1498 mean_cycles=659.914 tick_budget_cycles=2048
+ra_rising_edges=120 dec_rising_edges=80 final_logical_outputs=38
+D42_final_DDR_output=0
+D42_final_latch=0
+D42_unused_input_checked_instructions=9.73108e+06
+DEC_max_HIGH_us=266.875
+DEC_min_DIR_setup_us=264573
+DEC_min_ENABLE_setup_us=61313.3
+DEC_min_HIGH_us=256.75
+DEC_min_LOW_us=3733
+FOCUS_final_output_mask=0
+FOCUS_halfstep_transitions=20
+FOCUS_invalid_phase=0
+FOCUS_min_restore_to_transition_us=123149
+FOCUS_signed_phase_position=20
+IRQ23_count=886
+IRQ23_max_cycles=95
+IRQ23_total_cycles=79845
+IRQ25_count=448
+IRQ25_max_cycles=95
+IRQ25_total_cycles=42560
+IRQ33_count=129
+IRQ33_max_cycles=391
+IRQ33_total_cycles=36489
+IRQ48_count=222
+IRQ48_max_cycles=402
+IRQ48_total_cycles=61235
+MCU_FLASHEND=262143
+MCU_RAMEND=8703
+MCU_SRAM_START=512
+MCU_address_bytes=3
+RA_max_HIGH_us=266.25
+RA_min_DIR_setup_us=29280.1
+RA_min_ENABLE_setup_us=59364.9
+RA_min_HIGH_us=256.875
+RA_min_LOW_us=2233.75
+Timer1_vector=17
+UART0_RX_vector=25
+clear_bss_PC=1486
+copy_data_PC=1460
+custom_D42_init3_hook_present=0
+global_ctors_PC=1502
+hardware_step_profile=1
+max_STATUS_terminal_from_LF_injection_us=410516
+max_command_terminal_from_LF_injection_us=410516
+max_pending_to_Timer1_entry_cycles=738
+min_observed_SP=8277 observed_stack_bytes=426 static_SRAM=1286 observed_stack_to_static_margin=6479
+bootstrap_count=1 udr_accesses=1965 natural_UDRE_observed_set=1492 natural_UDRE_observed_clear=1492
+UCSR0A=98 UCSR0B=152 UBRR0L=16 PC=22068

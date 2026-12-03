@@ -1,0 +1,23 @@
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount
+    crosslayer_focus_test.go:246: test-only current-source CGO0 Mount SHA256=6f4547ead584d2945c81d2d08621818c724fed027e83d5780a11adfd1b2ce1e8; every launch explicitly --simulate
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/SpaceStopsOnlyMountWhileFocusHeld
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/StopFocusPreservesHeldMountAndTracking
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/FiniteDoneReleasesLeaseAndQEPreemptsOwnedFinite
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/KeyUpBeforeStopReplyNeverQueuesRate
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_focus-loss
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_close
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/FocusLossAndCloseDoNotCancelAnotherOwner
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/PriorityStopFocusBeforeOrdinaryMoveReply
+=== RUN   TestFocusWASDAgainstCurrentSyntheticMount/PriorityOwnedReleaseBeforeOrdinaryReplyPreservesNewOwner
+--- PASS: TestFocusWASDAgainstCurrentSyntheticMount (12.71s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/SpaceStopsOnlyMountWhileFocusHeld (1.30s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/StopFocusPreservesHeldMountAndTracking (1.26s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/FiniteDoneReleasesLeaseAndQEPreemptsOwnedFinite (2.09s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/KeyUpBeforeStopReplyNeverQueuesRate (1.27s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_focus-loss (1.13s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/OwnedFiniteCancelledOn_close (1.18s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/FocusLossAndCloseDoNotCancelAnotherOwner (1.10s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/PriorityStopFocusBeforeOrdinaryMoveReply (1.62s)
+    --- PASS: TestFocusWASDAgainstCurrentSyntheticMount/PriorityOwnedReleaseBeforeOrdinaryReplyPreservesNewOwner (1.24s)
+PASS
+ok  	wasd/internal/acceptance	13.732s

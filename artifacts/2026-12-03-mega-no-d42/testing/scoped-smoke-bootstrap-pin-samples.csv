@@ -1,0 +1,3 @@
+cycle,axis,irq,pad,latch,TCCRA,TCCRB,TIFR
+14116,0,0,0,0,1,3,0
+14118,1,0,0,0,1,3,15

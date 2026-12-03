@@ -1,0 +1,10 @@
+{
+  "status": "READONLY INVENTORY COMPLETE; serial ownership handed to Kepler",
+  "tty_opened": false,
+  "reset_performed": false,
+  "ssh_route": "gate -> jumper",
+  "raw_sha256": {
+    "inventory.txt": "3f2619aa18efd13f89c9dd626fc296f9be83af721a74708f1de703e96fc326fc",
+    "runtime-paths.txt": "e89c4a906001e7f8a3776c8bf7a17447d6e322b202e16603f7ce46f86e1f85f4"
+  }
+}

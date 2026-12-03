@@ -1,0 +1,21 @@
+Loaded 1528 .text at address 0x0
+Loaded 4 .data
+CLOCK count=0 before=436 after=437 again=437 written=0 resumed=0
+RESUMED_COMPARE cycles=3209 expected=3208
+Loaded 1528 .text at address 0x0
+Loaded 4 .data
+CLOCK count=1 before=436 after=437 again=437 written=1 resumed=1
+RESUMED_COMPARE cycles=3209 expected=3208
+Loaded 1528 .text at address 0x0
+Loaded 4 .data
+CLOCK count=1000 before=436 after=437 again=437 written=1000 resumed=1000
+RESUMED_COMPARE cycles=3209 expected=3208
+Loaded 1528 .text at address 0x0
+Loaded 4 .data
+CLOCK count=65534 before=436 after=437 again=437 written=65534 resumed=65534
+RESUMED_COMPARE cycles=3209 expected=3208
+Loaded 1528 .text at address 0x0
+Loaded 4 .data
+CLOCK count=65535 before=436 after=437 again=437 written=65535 resumed=65535
+RESUMED_COMPARE cycles=3209 expected=3208
+SUMMARY CLOCK PASS

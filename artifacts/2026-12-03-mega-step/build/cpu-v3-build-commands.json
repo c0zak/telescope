@@ -1,0 +1,55 @@
+[
+  {
+    "argv": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-I/usr/include/simavr",
+      "-c",
+      "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/timer-model.c",
+      "-o",
+      "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/timer-model.o"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-I/usr/include/simavr",
+      "-c",
+      "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/ioport-model.c",
+      "-o",
+      "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/ioport-model.o"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/usr/include/simavr",
+      "-DEQ3_TIMER_MODEL_SHA=\"20de9d666b4c234207773e5680503bdb99e2013b628051c48c0994b00b6ee592\"",
+      "-DEQ3_IOPORT_MODEL_SHA=\"3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a\"",
+      "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/firmware/tests/avr/step_cpu_comparison.cpp",
+      "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/timer-model.o",
+      "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/ioport-model.o",
+      "-o",
+      "/home/codex/telescope/firmware/.build/mega-step-cpu-v3/step-cpu-comparison",
+      "-lsimavr",
+      "-lelf"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

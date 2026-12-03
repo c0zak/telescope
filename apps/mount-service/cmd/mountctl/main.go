@@ -23,7 +23,7 @@ import (
 	"mount-service/internal/client"
 )
 
-var version = "1.2.1"
+var version = "1.3.0"
 
 const usage = `Usage: mountctl [global flags] COMMAND [arguments]
 Global flags (before COMMAND):

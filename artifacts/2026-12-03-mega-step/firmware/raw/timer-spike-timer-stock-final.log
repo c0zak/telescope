@@ -1,0 +1,117 @@
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+PASS PWM OC/top-update/stop; edges=26 TOV=25
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+PASS normal compare SET/CLEAR STOP 50 phase offsets
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+PASS masked ISR has no repeated rising
+Loaded 1304 .text at address 0x0
+Loaded 2 .data
+EDGE 23261 1 pc 40a
+EDGE 544341 0 pc 40a
+EDGE 547549 1 pc 410
+EDGE 1068629 0 pc 410
+EDGE 1071837 1 pc 40e
+EDGE 1592917 0 pc 40e
+EDGE 1596126 1 pc 40a
+FAIL masked compare coalescing extra rising

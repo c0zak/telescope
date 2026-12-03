@@ -1,0 +1,11 @@
+{
+  "status": "BASELINE IDENTITY VERIFIED; final v3 default comparison completed",
+  "elf": "artifacts/2026-12-03-mega-cleanup/candidate/EQ3Controller-1.2.1-MEGA2560-wip.elf",
+  "sha256": "b7001c36782e7294c42d9146e67229086a69636948ee9e41b20a396244dba3c5",
+  "bytes": 151792,
+  "baseline_version": "1.2.1 WIP, not validated release",
+  "mode_required": "old STEP PA0/PA3; software STEP path; do not assume new PL4/PE4 ISR/vector contract",
+  "runner_owner": "Halley",
+  "current_firmware": "0843ef2d final synthetic image; see cpu-v3-run-manifest.json",
+  "old_source_rebuilt": false
+}

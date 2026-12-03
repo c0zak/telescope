@@ -1,0 +1,4 @@
+Loaded 1470 .text at address 0x0
+Loaded 2 .data
+CLOCK before=436 after=437 again=437 written=1000 resumed=1000
+SUMMARY CLOCK PASS

@@ -1,6 +1,8 @@
 # EQ3 WASD — приложение ручного управления телескопом
 
-Актуальная платформа/проверки: [STATE](artifacts/2026-12-03-mega-cleanup/STATE.md). Требования ниже сохранены; исторические implementation-status/PASS относятся к [FIRST snapshot](artifacts/2026-12-03-mega-cleanup/history.md), не закрывают current1.2.1 и не означают реализации нового STEP/PWM/NTC plan.
+Текущее пользовательское изменение supersedes прежнее требование D42 logical HIGH/permanent reservation: D42/PL7 unused, два отдельных4.7кОм nFAULT pull-ups к штатному5V. [Current STATE](artifacts/2026-12-03-mega-no-d42/STATE.md). Остальные нормативные требования не изменены.
+
+Актуальная платформа/проверки: [STATE](artifacts/2026-12-03-mega-no-d42/STATE.md). Требования ниже сохранены; исторические implementation-status/PASS относятся к [FIRST snapshot](artifacts/2026-12-03-mega-cleanup/history.md), не закрывают current1.2.1 и не означают реализации нового STEP/PWM/NTC plan.
 
 ## 1. Цель
 

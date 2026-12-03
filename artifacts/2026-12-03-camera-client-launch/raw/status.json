@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-03T20:10:29.052958+00:00",
+  "processes": [],
+  "socket_listeners": [],
+  "sockets": {
+    "/run/user/1000/camera-split/worker.sock": {
+      "exists": false
+    },
+    "/run/user/1000/camera-split/demo-worker.sock": {
+      "exists": false
+    },
+    "/home/vmotchenko/.cache/camera-split/runtime/worker.sock": {
+      "exists": false
+    },
+    "/home/vmotchenko/.cache/camera-split/runtime/demo-worker.sock": {
+      "exists": false
+    }
+  },
+  "binary": {
+    "path": "/tmp/camera-split-smoke-s_0wehjr/camera-split",
+    "exists": true,
+    "bytes": 32662632,
+    "sha256": "afe38295a68dc18fe28758a0ad46144d65a14ff2adec97d77b05181b42afbdb5",
+    "executable": true
+  },
+  "launchers": [],
+  "real_worker_running": false
+}

@@ -14,8 +14,8 @@ func TestMegaAndRetainedUnoProfiles(t *testing.T) {
 		focus           bool
 		make            func() device.Adapter
 	}{
-		{"default-mega", "1.2.1", "MEGA2560", true, NewSimulator},
-		{"explicit-mega", "1.2.1", "MEGA2560", true, NewMegaSimulator},
+		{"default-mega", "1.3.0", "MEGA2560", true, NewSimulator},
+		{"explicit-mega", "1.3.0", "MEGA2560", true, NewMegaSimulator},
 		{"uno-focus", "1.1.0", "UNO", true, NewUnoFocusSimulator},
 		{"uno-legacy", "1.0.0", "UNO", false, NewLegacySimulator},
 	} {
@@ -41,7 +41,7 @@ func TestMegaAndRetainedUnoProfiles(t *testing.T) {
 	}
 }
 func TestMegaBoardMismatchNeverSendsHeartbeatOrArm(t *testing.T) {
-	for _, tt := range []struct{ fw, board string }{{"1.2.1", "UNO"}, {"1.2.1", "MEGA1280"}, {"1.2.1", "NANO"}, {"1.1.0", "MEGA2560"}} {
+	for _, tt := range []struct{ fw, board string }{{"1.3.0", "UNO"}, {"1.3.0", "MEGA1280"}, {"1.3.0", "NANO"}, {"1.1.0", "MEGA2560"}} {
 		t.Run(tt.fw+"-"+tt.board, func(t *testing.T) {
 			p := &spyPort{Transport: newSimPortIdentity(true, tt.fw, tt.board)}
 			cfg := testConfig(func(context.Context) (Transport, error) { return p, nil })
@@ -87,7 +87,7 @@ func TestMegaBoardMismatchNeverSendsHeartbeatOrArm(t *testing.T) {
 	}
 }
 func TestMegaClosedBootProfiles(t *testing.T) {
-	for _, line := range []string{"EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.0", "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.3.0", "EVENT 0 0 BOOT EQ3Controller proto=2 fw=1.2.1", "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.1 board=MEGA1280"} {
+	for _, line := range []string{"EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.0", "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.1", "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.4.0", "EVENT 0 0 BOOT EQ3Controller proto=2 fw=1.3.0", "EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.3.0 board=MEGA1280"} {
 		if _, ok := profileForBoot(line); ok {
 			t.Fatalf("accepted unpinned BOOT: %s", line)
 		}

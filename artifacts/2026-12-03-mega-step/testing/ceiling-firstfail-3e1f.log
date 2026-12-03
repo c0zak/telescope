@@ -1,0 +1,11 @@
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp: In member function ‘void Sim::firstFailProbe()’:
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp:46:3: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+   46 |   if(firstFailSeen||avr->pc!=failPC)return;firstFailSeen=true;
+      |   ^~
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp:46:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   46 |   if(firstFailSeen||avr->pc!=failPC)return;firstFailSeen=true;
+      |                                            ^~~~~~~~~~~~~
+/home/codex/telescope/firmware/tests/avr/mega_pinmap_acceptance.cpp:51:100: error: comparison of integer expressions of different signedness: ‘uint32_t’ {aka ‘unsigned int’} and ‘int’ [-Werror=sign-compare]
+   51 |   f<<"pins=";for(bool p:pins)f<<p;f<<"\npulses_address="<<pulsesAddress<<" bytes=";if(pulsesAddress<avr->ramend-28)for(unsigned i=0;i<28;++i)f<<unsigned(avr->data[pulsesAddress+i])<<",";f<<"\nPC_history cycle byte_PC\n";for(auto q:pcHistory)f<<q.first<<" "<<q.second<<"\n";
+      |                                                                                       ~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+cc1plus: all warnings being treated as errors

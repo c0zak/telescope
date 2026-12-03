@@ -1,0 +1,14 @@
+{
+  "artifacts/2026-12-03-mega-no-d42/firmware/candidate/EQ3Controller-1.3.0-MEGA2560.elf": {
+    "ignored": false,
+    "exit_code": 1
+  },
+  "artifacts/2026-12-03-mega-no-d42/firmware/candidate/EQ3Controller-1.3.0-MEGA2560.hex": {
+    "ignored": false,
+    "exit_code": 1
+  },
+  "artifacts/2026-12-03-mega-no-d42/firmware/candidate/not-approved.elf": {
+    "ignored": true,
+    "exit_code": 0
+  }
+}

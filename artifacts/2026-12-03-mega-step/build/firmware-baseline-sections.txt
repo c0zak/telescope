@@ -1,0 +1,18 @@
+/home/codex/telescope/artifacts/2026-12-03-mega-cleanup/candidate/EQ3Controller-1.2.1-MEGA2560-wip.elf  :
+section                      size      addr
+.data                          90   8389120
+.text                       30702         0
+.bss                         1170   8389210
+.comment                       17         0
+.note.gnu.avr.deviceinfo       64         0
+.debug_aranges                728         0
+.debug_info                 38788         0
+.debug_abbrev                5254         0
+.debug_line                 12774         0
+.debug_frame                 1644         0
+.debug_str                   5073         0
+.debug_loc                  36653         0
+.debug_ranges                3848         0
+Total                      136805
+
+

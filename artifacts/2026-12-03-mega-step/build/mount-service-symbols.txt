@@ -1,0 +1,8 @@
+
+/home/codex/telescope/apps/mount-service/bin/mount-service:     file format elf64-x86-64
+
+DYNAMIC SYMBOL TABLE:
+no symbols
+
+
+objdump: /home/codex/telescope/apps/mount-service/bin/mount-service: not a dynamic object

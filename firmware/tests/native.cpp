@@ -71,6 +71,12 @@ std::string send(SerialProtocol &p, const char *s) {
   p.feed('\n'); return drain(p);
 }
 void motionTests() {
+  { Rig r; r.run(100); r.m.disarm();
+    assert(r.m.arm()==Error::None); assert(r.m.enable(0,true)==Error::None);
+    assert(r.m.pulse(0,1000,1,1)==Error::NotReady);
+    for(unsigned n=0;n<EnableTicks;++n) {assert(r.m.pulse(0,1000,1,1)==Error::NotReady);r.step();}
+    assert(r.m.pulse(0,1000,1,1)==Error::None);
+  }
   { Motion m; assert(!m.armed()); assert(m.outputs() == 36);
     assert(m.rate(0, 1000) == Error::NotArmed); }
   { Rig r;
@@ -127,9 +133,9 @@ void motionTests() {
 }
 void protocolTests() {
   Motion m; SerialProtocol p(m); auto banner=drain(p);
-  assert(banner=="EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.2.1\n");
-  assert(send(p,"55 1 HELLO 1")=="ACK 55 1\nDONE 55 1 HELLO proto=1 fw=1.2.1\n");
-  assert(send(p,"55 2 INFO").find("INFO proto=1 fw=1.2.1 board=MEGA2560")!=std::string::npos);
+  assert(banner=="EVENT 0 0 BOOT EQ3Controller proto=1 fw=1.3.0\n");
+  assert(send(p,"55 1 HELLO 1")=="ACK 55 1\nDONE 55 1 HELLO proto=1 fw=1.3.0\n");
+  assert(send(p,"55 2 INFO").find("INFO proto=1 fw=1.3.0 board=MEGA2560")!=std::string::npos);
   assert(send(p,"55 3 STATUS RA").find("pos=0 base=0 corr=0 rate=0")!=std::string::npos);
   assert(send(p,"55 4 ARM").find("DONE")!=std::string::npos);
   send(p,"55 5 ENABLE RA");
@@ -433,6 +439,7 @@ void shortPulseTests() {
   puts("1000 one-ms pulses: 102 emitted edges with retained phase; readiness/HB limits PASS");
 }
 int main(){
+  puts("Native Motion is the preserved DDS reference; physical OC backend is exercised by actual AVR ELF acceptance");
   motionTests();protocolTests();rampAndPhaseTests();protocolBoundaryTests();
   asyncTransportTests();sessionAliasTests();maximumFrameTests();shortPulseTests();randomizedStateTests();regressionTests();
   puts("native: motion, timing, phase, ramp, faults, wrap, protocol, dedup, overflow, history PASS");

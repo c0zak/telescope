@@ -1,0 +1,31 @@
+{
+  "status": "FAILED FIXTURE PREPARATION: FOCUS still ramping during intended plateau; not a classified production defect",
+  "driver_and_helper_sources": {
+    "firmware/tests/avr/mega_pinmap_acceptance.cpp": "368f8e7e8d17a2786db9aff07a1c2e7fede59b3723f304802bbc969785e74e68",
+    "firmware/tests/avr/step_cpu_comparison.cpp": "0724e8dc1644598a5d6ad416dbd5a50588ac51112bd76459697f7b1a737531e0",
+    "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c",
+    "firmware/tests/avr/model-support/avr_timer_calibrated.c": "46495bc8e056e3a588c476e1d30325174bf5e42c940ede87c131f843a548b1f9",
+    "firmware/tests/avr/model-support/avr_ioport_calibrated.c": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a"
+  },
+  "models": {
+    "timer": "46495bc8e056e3a588c476e1d30325174bf5e42c940ede87c131f843a548b1f9",
+    "ioport": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a"
+  },
+  "runner_sha256": "8a9c44b472d4730f4b8815f643e8684a7e2ef01e9668c5e704e5c86917503e86",
+  "cases": [
+    {
+      "mode": "baseline",
+      "input": "artifacts/2026-12-03-mega-cleanup/candidate/EQ3Controller-1.2.1-MEGA2560-wip.elf",
+      "elf_sha256": "b7001c36782e7294c42d9146e67229086a69636948ee9e41b20a396244dba3c5",
+      "argv": [
+        "/home/codex/telescope/firmware/.build/mega-step-cpu-comparison/step-cpu-comparison",
+        "/home/codex/telescope/firmware/.build/mega-step-cpu-comparison/baseline.elf",
+        "/home/codex/telescope/artifacts/2026-12-03-mega-step/build/cpu-default-baseline",
+        "baseline"
+      ],
+      "rc": 1,
+      "wall_seconds": 1.023
+    }
+  ],
+  "diagnosis": "FOCUS default acceleration200000 mHz/s vs500ms warmup; repeat uses explicit2000000 for all axes in both profiles"
+}

@@ -1,0 +1,166 @@
+{
+  "status": "CURRENT_FUNCTIONAL_27_PASS_WITH_EXPLICIT_COVERAGE_LIMITS",
+  "hardware_performed": false,
+  "CPU_comparison_owner": "tycho_brahe",
+  "cases": [
+    {
+      "case": "constant-high42",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "mega-preserve",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "mega-timing-fault",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "focus-numeric",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "focus-concurrent",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "focus-triple",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "focus-faults",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "smoke-bootstrap",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "finite",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "stress",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "stop",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "estop",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "heartbeat",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "negative",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "rx-error",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "reset",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "zero-move",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "finite-stress",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "numeric-status",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "session-dedup",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "short-pulses",
+      "result": "PASS",
+      "log": "v3-0843-base21.log"
+    },
+    {
+      "case": "hardware-ceiling",
+      "result": "PASS",
+      "log": "v3-0843-ceiling.log"
+    },
+    {
+      "case": "hardware-fall-boundary",
+      "result": "PASS",
+      "log": "v3-0843-fall.log"
+    },
+    {
+      "case": "hardware-stop-boundary",
+      "result": "PASS",
+      "log": "v3-0843-stop.log"
+    },
+    {
+      "case": "hardware-stall",
+      "result": "PASS",
+      "log": "v3-0843-hardware-stall.log"
+    },
+    {
+      "case": "hardware-lowrate",
+      "result": "PASS",
+      "log": "v3-0843-hardware-lowrate.log"
+    },
+    {
+      "case": "hardware-rearm",
+      "result": "PASS",
+      "log": "v3-0843-hardware-rearm.log"
+    }
+  ],
+  "hashes": {
+    "artifacts/2026-12-03-mega-step/testing/final-harness-source.cpp.txt": "4e00e30306b3dc3f284435e8f2ba56e9131ddcb062e05c39e4bba1f437e059a2",
+    "artifacts/2026-12-03-mega-step/testing/final-runner-source.sh.txt": "38160b66a6082f0612a488c4a536693d254511a720491633114ceb4e770d3b90",
+    "firmware/EQ3Controller/Config.h": "0ae74bdda7c992e7ce71ac630c51bb52406c8a30d44a7840013f39d1dd1de36c",
+    "firmware/.build/mega-step-avr/v3-0843-ceiling/avr-acceptance": "02afc3fb98b899654b07f14ae5a32c5306b25158df4010a2db9b217c1c67a502",
+    "firmware/.build/mega-step-avr/v3-0843-ceiling/input.elf": "0843ef2dc3a31c17cf8766f4722a54d8235c7ee96da1e78814ecac52b625b980",
+    "firmware/.build/mega-step-avr/v3-0843-ceiling/timer-model.c": "20de9d666b4c234207773e5680503bdb99e2013b628051c48c0994b00b6ee592",
+    "firmware/.build/mega-step-avr/v3-0843-ceiling/ioport-model.c": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a",
+    "artifacts/2026-12-03-mega-step/testing/v3-0843-base21.log": "e1e92bec84e41f2ec78b2794acb28b55495d887dc4ac3973cceba25008484c02",
+    "artifacts/2026-12-03-mega-step/testing/v3-0843-ceiling.log": "7c8a579f95024222f89d3f6070410d569e46844e0ef090a89a6911e5b104df25",
+    "artifacts/2026-12-03-mega-step/testing/v3-0843-fall.log": "098d0ad9f9108ea7f8d1e0d8196630d91852df8e7623db02dbc32289d1e26d09",
+    "artifacts/2026-12-03-mega-step/testing/v3-0843-stop.log": "5d072fa911a60adb8f5a258d764207c8ca0661a28a2e9699982912173a42289c",
+    "artifacts/2026-12-03-mega-step/testing/v3-0843-hardware-stall.log": "5f79449a9aaeb8d214c02df84d06c9e4fd91b6426f671119a134278bea874f5c",
+    "artifacts/2026-12-03-mega-step/testing/v3-0843-hardware-lowrate.log": "b0aefec1c20857da622b4d814dece56eb0eebb115b2eb7b3969d5267038a7b2b",
+    "artifacts/2026-12-03-mega-step/testing/v3-0843-hardware-rearm.log": "fd5e5532ff5d2cf10c9519cb77adb34e2719a3fbf7ab68003e694ff24a82f51a"
+  },
+  "limits": [
+    "STOP measured20cycles before fall and25after; near-rise window notclosed",
+    "simavr compare flag and OC pin change occur within one callback; notsilicon subcycleproof",
+    "one-shot UARTUDRE bootstrap and3local model corrections explicitlyused",
+    "1mHz actual1.261s representative, not1000s waveform",
+    "rapidrearm UART EN setup12.299ms notultrafast<2ms proof",
+    "cachedTelemetry FAILED_UNCLASSIFIED remainsunresolved"
+  ]
+}

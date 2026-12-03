@@ -18,7 +18,7 @@ import (
 func NewSimulator() device.Adapter { return NewMegaSimulator() }
 
 // NewMegaSimulator models the confirmed Mega2560 Rev3 target identity only.
-func NewMegaSimulator() device.Adapter { return newSimulatorIdentity(true, "1.2.1", "MEGA2560") }
+func NewMegaSimulator() device.Adapter { return newSimulatorIdentity(true, "1.3.0", "MEGA2560") }
 
 // NewUnoFocusSimulator retains the baseline Uno firmware1.1.0 profile.
 func NewUnoFocusSimulator() device.Adapter { return newSimulator(true) }

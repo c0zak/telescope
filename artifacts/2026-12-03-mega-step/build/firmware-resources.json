@@ -1,0 +1,124 @@
+{
+  "status": "CANONICAL STATIC INSPECTION AND V3 DEFAULT RESOURCE COMPARISON PASS; no hardware claim",
+  "elf_sha256": "0843ef2dc3a31c17cf8766f4722a54d8235c7ee96da1e78814ecac52b625b980",
+  "hex_sha256": "f3a0ac42a8f9fadb5b43fb6973ebe0f178b3abc2bbaf89762c17f2eae0dffdc6",
+  "elf_byte_identical_to_kepler_draft": true,
+  "models": {
+    "current": {
+      "sha256": "0843ef2dc3a31c17cf8766f4722a54d8235c7ee96da1e78814ecac52b625b980",
+      "sections": {
+        ".data": 90,
+        ".text": 32924,
+        ".bss": 1196,
+        ".comment": 17,
+        ".note.gnu.avr.deviceinfo": 64,
+        ".debug_aranges": 728,
+        ".debug_info": 43307,
+        ".debug_abbrev": 5339,
+        ".debug_line": 14146,
+        ".debug_frame": 2068,
+        ".debug_str": 5619,
+        ".debug_loc": 39683,
+        ".debug_ranges": 4312
+      },
+      "flash_text_plus_data": 33014,
+      "static_sram_data_bss_noinit": 1286
+    },
+    "baseline": {
+      "sha256": "b7001c36782e7294c42d9146e67229086a69636948ee9e41b20a396244dba3c5",
+      "sections": {
+        ".data": 90,
+        ".text": 30702,
+        ".bss": 1170,
+        ".comment": 17,
+        ".note.gnu.avr.deviceinfo": 64,
+        ".debug_aranges": 728,
+        ".debug_info": 38788,
+        ".debug_abbrev": 5254,
+        ".debug_line": 12774,
+        ".debug_frame": 1644,
+        ".debug_str": 5073,
+        ".debug_loc": 36653,
+        ".debug_ranges": 3848
+      },
+      "flash_text_plus_data": 30792,
+      "static_sram_data_bss_noinit": 1260
+    }
+  },
+  "static_stack_diagnostics": {
+    "status": "non-LTO side-object estimates, not final-image runtime stack/WCET",
+    "compiled_units": 5,
+    "reported_frames": 94,
+    "largest_frames": [
+      {
+        "function": "SerialProtocol.cpp:194:7:eq3::Error eq3::SerialProtocol::execute(char**, uint8_t, eq3::SerialProtocol::Record&)",
+        "bytes": 124,
+        "kind": "dynamic,bounded"
+      },
+      {
+        "function": "SerialProtocol.cpp:159:6:void eq3::SerialProtocol::axisStatus(uint32_t, uint8_t)",
+        "bytes": 101,
+        "kind": "static"
+      },
+      {
+        "function": "SerialProtocol.cpp:465:6:void eq3::SerialProtocol::sync()",
+        "bytes": 85,
+        "kind": "static"
+      },
+      {
+        "function": "Motion.cpp:299:6:void eq3::Motion::control()",
+        "bytes": 74,
+        "kind": "static"
+      },
+      {
+        "function": "Focus.cpp:111:6:void eq3::Motion::controlFocus(uint32_t)",
+        "bytes": 68,
+        "kind": "static"
+      },
+      {
+        "function": "SerialProtocol.cpp:309:6:void eq3::SerialProtocol::line()",
+        "bytes": 56,
+        "kind": "static"
+      },
+      {
+        "function": "SerialProtocol.cpp:64:6:void eq3::SerialProtocol::number(uint64_t)",
+        "bytes": 46,
+        "kind": "static"
+      },
+      {
+        "function": "Motion.cpp:133:7:eq3::Error eq3::Motion::move(uint8_t, int64_t, uint32_t, bool, uint32_t)",
+        "bytes": 44,
+        "kind": "dynamic,bounded"
+      },
+      {
+        "function": "Motion.cpp:169:7:eq3::Error eq3::Motion::pulse(uint8_t, int32_t, uint32_t, uint32_t)",
+        "bytes": 41,
+        "kind": "static"
+      },
+      {
+        "function": "Motion.cpp:289:10:static uint32_t eq3::Motion::sqrt64(uint64_t)",
+        "bytes": 41,
+        "kind": "static"
+      },
+      {
+        "function": "Motion.cpp:493:9:uint8_t eq3::Motion::tick(uint32_t)",
+        "bytes": 41,
+        "kind": "static"
+      },
+      {
+        "function": "Focus.cpp:82:7:eq3::Error eq3::Motion::moveFocus(int64_t, uint32_t, bool, uint32_t)",
+        "bytes": 37,
+        "kind": "static"
+      }
+    ]
+  },
+  "default_workload_runtime_evidence": {
+    "manifest": "cpu-v3-run-manifest.json",
+    "summary": "cpu-summary.md",
+    "current_elf_sha256": "0843ef2dc3a31c17cf8766f4722a54d8235c7ee96da1e78814ecac52b625b980",
+    "window_seconds": 0.8,
+    "irq_share_percent": 44.1749765625,
+    "timer1_max_cycles": 1303,
+    "observed_stack_to_static_margin": 6479
+  }
+}

@@ -1,0 +1,27 @@
+TIME
+2026-12-03T19:50:45,205544084+03:00
+
+KNOWN TEMP PROJECT FILES
+/tmp/eq3-mount-smoke.0ylrpKpj/mountctl
+/tmp/eq3-mount-smoke.0ylrpKpj/config.json
+/tmp/eq3-mount-smoke.0ylrpKpj/mount-service
+/tmp/eq3-wasd-cli-stage-0ay1ut4i/docs/config.safe-unreachable.json
+/tmp/eq3-wasd-cli-stage-0ay1ut4i/wasd
+/tmp/eq3-wasd-focus-fix-6m_kos4i/docs/config.safe-unreachable.json
+/tmp/eq3-wasd-focus-fix-6m_kos4i/wasd
+/tmp/camera-split-smoke-s_0wehjr/camera-split
+
+KNOWN AVR TOOL CONFIG
+/home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin/avrdude regular file 5082776 755 vmotchenko:vmotchenko
+/home/vmotchenko/.arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/etc/avrdude.conf regular file 846522 644 vmotchenko:vmotchenko
+
+RECENT TARGET USB KERNEL EVENTS
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: usb 3-5.1.1.3: new full-speed USB device number 116 using xhci_hcd
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: usb 3-5.1.1.3: New USB device found, idVendor=0403, idProduct=6001, bcdDevice= 4.00
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: usb 3-5.1.1.3: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: usb 3-5.1.1.3: Product: USB <-> Serial
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: usb 3-5.1.1.3: Manufacturer: FTDI
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: ftdi_sio 3-5.1.1.3:1.0: FTDI USB Serial Device converter detected
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: usb 3-5.1.1.3: Detected FT232B
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: usb 3-5.1.1.3: FTDI USB Serial Device converter now attached to ttyUSB0
+2026-12-03T19:46:07+03:00 motchenko-nix kernel: usb 3-5.1.1.3: FTDI USB Serial Device converter now attached to ttyUSB0

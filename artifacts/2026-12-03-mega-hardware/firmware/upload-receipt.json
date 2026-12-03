@@ -1,0 +1,10 @@
+{
+  "phase": "APPLICATION_WRITE_AND_READBACK_VERIFY",
+  "end_utc": "2026-12-03T16:56:21.043979+00:00",
+  "status": "AVRDUDE_EXIT0_VERIFY_RECEIPT",
+  "hex_sha256": "f2f940a971402d9df4b49c655b958fe2f5e49db3c9a688a0a1f45607fa555e5c",
+  "hardware_motion_commands_sent": false,
+  "arm_or_enable_sent": false,
+  "fuses_or_eeprom_operations": false,
+  "avrdude_auto_verify_not_disabled": true
+}

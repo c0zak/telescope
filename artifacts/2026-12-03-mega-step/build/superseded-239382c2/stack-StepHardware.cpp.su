@@ -1,0 +1,11 @@
+StepHardware.cpp:35:26:void eq3::{anonymous}::fall() [with unsigned char I = 0]	3	static
+StepHardware.cpp:35:26:void eq3::{anonymous}::fall() [with unsigned char I = 1]	3	static
+StepHardware.cpp:49:26:void eq3::{anonymous}::rise() [with unsigned char I = 1]	3	static
+StepHardware.cpp:49:26:void eq3::{anonymous}::rise() [with unsigned char I = 0]	3	static
+StepHardware.cpp:68:26:void eq3::{anonymous}::reconcile() [with unsigned char I = 1]	4	static
+StepHardware.cpp:68:26:void eq3::{anonymous}::reconcile() [with unsigned char I = 0]	4	static
+StepHardware.cpp:118:6:void eq3::stepBegin(eq3::Motion&)	3	static
+StepHardware.cpp:123:6:bool eq3::stepArm(uint8_t, uint16_t)	7	static
+StepHardware.cpp:124:6:void eq3::stepStop(uint8_t)	3	static
+StepHardware.cpp:125:6:void eq3::stepReconcile(uint8_t)	3	static
+StepHardware.cpp:133:6:void eq3::stepInterrupt(uint8_t)	3	static

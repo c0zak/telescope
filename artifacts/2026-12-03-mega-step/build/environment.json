@@ -1,0 +1,50 @@
+{
+  "status": "LOCAL SYNTHETIC BUILDS/ELF/CLI/STATIC AND V3 DEFAULT CPU COMPARISON PASS; no hardware/global-release claim",
+  "new_packages_installed": false,
+  "downloads_performed": false,
+  "ssh_or_hardware_used": false,
+  "git_operations_performed": false,
+  "tools": {
+    "arduino_cli": {
+      "path": ".local-tools/arduino/bin/arduino-cli",
+      "version": "1.6.0",
+      "config": ".local-tools/arduino/arduino-cli.yaml"
+    },
+    "arduino_avr_core": {
+      "path": ".local-tools/arduino/data/packages/arduino/hardware/avr/1.8.8",
+      "version": "1.8.8"
+    },
+    "avr_tool_directory": ".local-tools/arduino/data/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin",
+    "avr_gcc": "7.3.0",
+    "host_gpp": "14.2.0",
+    "go": "1.24.4 linux/amd64",
+    "simavr": "1.6",
+    "libelf": "0.192",
+    "protoc": "3.21.12",
+    "make": "not installed; existing firmware/test.sh available"
+  },
+  "board": {
+    "fqbn": "arduino:avr:mega:cpu=atmega2560",
+    "mcu": "atmega2560",
+    "clock_hz": 16000000,
+    "sram_bytes": 8192,
+    "application_flash_bytes": 253952
+  },
+  "offline_dependency_probe": {
+    "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go list -mod=readonly -m all",
+    "modules": [
+      "apps/mount-service",
+      "apps/wasd"
+    ],
+    "rc": [
+      1,
+      1
+    ],
+    "result": "Module graph metadata incomplete offline; not a product build failure. No further graph audit or downloads; actual owner builds/tests will identify any needed dependency."
+  },
+  "host_build_manifest": "binaries.json",
+  "host_abi_manifest": "abi.json",
+  "firmware_build_manifest": "firmware-binaries.json",
+  "firmware_resource_manifest": "firmware-resources.json",
+  "default_cpu_manifest": "cpu-v3-run-manifest.json"
+}

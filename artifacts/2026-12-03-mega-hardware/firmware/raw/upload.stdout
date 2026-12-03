@@ -1,0 +1,7 @@
+Reading 32994 bytes for flash from input file application.hex
+Writing 32994 bytes to flash
+Writing | ################################################## | 100% 8.31s
+Reading | ################################################## | 100% 7.09s
+32994 bytes of flash verified
+
+Avrdude done.  Thank you.

@@ -120,13 +120,13 @@ func newIdentityAdapter(t *testing.T, p *megaIdentityPort) *serialadapter.Adapte
 
 func TestMegaUnknownAndMixedIdentityCannotHeartbeatOrBecomeReady(t *testing.T) {
 	cases := []struct{ name, boot, hello, info, board, stage string }{
-		{"mega-on-uno-board", "1.2.1", "1.2.1", "1.2.1", "UNO", "INFO"},
-		{"mega1280-not-approved", "1.2.1", "1.2.1", "1.2.1", "MEGA1280", "INFO"},
-		{"unknown-board", "1.2.1", "1.2.1", "1.2.1", "NANO", "INFO"},
-		{"case-mismatched-board", "1.2.1", "1.2.1", "1.2.1", "mega2560", "INFO"},
+		{"mega-on-uno-board", "1.3.0", "1.3.0", "1.3.0", "UNO", "INFO"},
+		{"mega1280-not-approved", "1.3.0", "1.3.0", "1.3.0", "MEGA1280", "INFO"},
+		{"unknown-board", "1.3.0", "1.3.0", "1.3.0", "NANO", "INFO"},
+		{"case-mismatched-board", "1.3.0", "1.3.0", "1.3.0", "mega2560", "INFO"},
 		{"uno-fw-on-mega-board", "1.1.0", "1.1.0", "1.1.0", "MEGA2560", "INFO"},
-		{"boot-hello-mixed", "1.2.1", "1.1.0", "1.2.1", "MEGA2560", "HELLO"},
-		{"hello-info-mixed", "1.2.1", "1.2.1", "1.1.0", "MEGA2560", "INFO"},
+		{"boot-hello-mixed", "1.3.0", "1.1.0", "1.3.0", "MEGA2560", "HELLO"},
+		{"hello-info-mixed", "1.3.0", "1.3.0", "1.1.0", "MEGA2560", "INFO"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

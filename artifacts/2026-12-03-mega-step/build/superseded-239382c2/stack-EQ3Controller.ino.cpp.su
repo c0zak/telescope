@@ -1,0 +1,10 @@
+BoardIO.h:6:13:void eq3::boardWrite(uint8_t, uint8_t)	3	static
+BoardIO.h:17:13:void eq3::boardEmergency()	3	static
+BoardIO.h:26:13:void eq3::boardBegin()	3	static
+EQ3Controller.ino:34:1:void __vector_17()	19	static
+EQ3Controller.ino:46:1:void __vector_48()	19	static
+EQ3Controller.ino:47:1:void __vector_33()	19	static
+EQ3Controller.ino:50:1:void __vector_25()	19	static
+EQ3Controller.ino:61:6:void setup()	3	static
+EQ3Controller.ino:84:6:void loop()	4	static
+EQ3Controller.ino:98:1:ino)	3	static

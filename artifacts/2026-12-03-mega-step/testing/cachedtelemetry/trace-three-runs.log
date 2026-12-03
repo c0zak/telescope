@@ -1,0 +1,113 @@
+TEMPORARY FIXTURE TRACE ONLY; unchanged production; bounded repeats 3/8
+COMMAND: ['go', 'test', '-mod=readonly', './internal/acceptance', '-run', '^TestCachedTelemetryExpiresWhileNextReadIsBlocked$', '-count=3', '-v', '-timeout=30s']
+=== RUN   TestCachedTelemetryExpiresWhileNextReadIsBlocked
+    freshness_admission_test.go:100: STATE_DIAG label=before-gate-install now_ns=1796248241099232074 receipt_ns=1796248241086811312 receipt_age_ms=12.421 sensor_stamp_ns=1796248241086714794 sensor_age_ms=12.518 manual=true trusted=true release=0
+    freshness_admission_test.go:100: STATE_DIAG label=first-gate-entered now_ns=1796248241100214454 receipt_ns=1796248241099928395 receipt_age_ms=0.286 sensor_stamp_ns=1796248241099650853 sensor_age_ms=0.564 manual=true trusted=true release=0
+    freshness_admission_test.go:100: STATE_DIAG label=after-1200ms now_ns=1796248242301269488 receipt_ns=1796248241099928395 receipt_age_ms=1201.341 sensor_stamp_ns=1796248241099650853 sensor_age_ms=1201.619 manual=false trusted=false release=1
+    freshness_admission_test.go:100: STATE_DIAG label=after-1420ms now_ns=1796248242521913755 receipt_ns=1796248241099928395 receipt_age_ms=1421.986 sensor_stamp_ns=1796248241099650853 sensor_age_ms=1422.263 manual=false trusted=false release=1
+    freshness_admission_test.go:108: READ_DIAG at_us=0 client-begin id=1
+    freshness_admission_test.go:108: READ_DIAG at_us=2581 server-gate id=1 method=/mount.v1.Mount/SubscribeEvents gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=2616 server-capture id=1
+    freshness_admission_test.go:108: READ_DIAG at_us=3108 server-gate id=2 method=/mount.v1.Mount/SubscribeTelemetry gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=3145 server-capture id=2
+    freshness_admission_test.go:108: READ_DIAG at_us=3206 server-gate id=3 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=3206 server-capture id=3
+    freshness_admission_test.go:108: READ_DIAG at_us=3662 client-return id=1 status_stamp_ns=1796248241045878790 receipt_ns=1796248241046329003 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=38136 client-begin id=2
+    freshness_admission_test.go:108: READ_DIAG at_us=38539 server-gate id=4 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=38543 server-capture id=4
+    freshness_admission_test.go:108: READ_DIAG at_us=38841 client-return id=2 status_stamp_ns=1796248241081211779 receipt_ns=1796248241081507867 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=43345 client-begin id=3
+    freshness_admission_test.go:108: READ_DIAG at_us=43428 server-gate id=5 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=43435 server-capture id=5
+    freshness_admission_test.go:108: READ_DIAG at_us=43590 client-return id=3 status_stamp_ns=1796248241086104158 receipt_ns=1796248241086257619 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=43783 client-begin id=4
+    freshness_admission_test.go:108: READ_DIAG at_us=44044 server-gate id=6 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=44046 server-capture id=6
+    freshness_admission_test.go:108: READ_DIAG at_us=44144 client-return id=4 status_stamp_ns=1796248241086714794 receipt_ns=1796248241086811312 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=56428 client-begin id=5
+    freshness_admission_test.go:108: READ_DIAG at_us=56981 server-gate id=7 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=56982 server-capture id=7
+    freshness_admission_test.go:108: READ_DIAG at_us=57261 client-return id=5 status_stamp_ns=1796248241099650853 receipt_ns=1796248241099928395 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=57271 client-begin id=6
+    freshness_admission_test.go:108: READ_DIAG at_us=57502 server-gate id=8 method=/mount.v1.Mount/GetStatus gated=true
+--- PASS: TestCachedTelemetryExpiresWhileNextReadIsBlocked (1.48s)
+=== RUN   TestCachedTelemetryExpiresWhileNextReadIsBlocked
+    freshness_admission_test.go:100: STATE_DIAG label=before-gate-install now_ns=1796248242588497004 receipt_ns=1796248242576900065 receipt_age_ms=11.597 sensor_stamp_ns=1796248242576656343 sensor_age_ms=11.841 manual=true trusted=true release=0
+    freshness_admission_test.go:100: STATE_DIAG label=first-gate-entered now_ns=1796248242625987405 receipt_ns=1796248242576900065 receipt_age_ms=49.088 sensor_stamp_ns=1796248242576656343 sensor_age_ms=49.331 manual=true trusted=true release=0
+    freshness_admission_test.go:100: STATE_DIAG label=after-1200ms now_ns=1796248243826906905 receipt_ns=1796248242576900065 receipt_age_ms=1250.007 sensor_stamp_ns=1796248242576656343 sensor_age_ms=1250.251 manual=false trusted=false release=1
+    freshness_admission_test.go:100: STATE_DIAG label=after-1420ms now_ns=1796248244050596890 receipt_ns=1796248242576900065 receipt_age_ms=1473.697 sensor_stamp_ns=1796248242576656343 sensor_age_ms=1473.941 manual=false trusted=false release=1
+    freshness_admission_test.go:108: READ_DIAG at_us=0 client-begin id=1
+    freshness_admission_test.go:108: READ_DIAG at_us=731 server-gate id=1 method=/mount.v1.Mount/SubscribeTelemetry gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=734 server-capture id=1
+    freshness_admission_test.go:108: READ_DIAG at_us=969 server-gate id=2 method=/mount.v1.Mount/SubscribeEvents gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=973 server-capture id=2
+    freshness_admission_test.go:108: READ_DIAG at_us=1143 server-gate id=3 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=1145 server-capture id=3
+    freshness_admission_test.go:108: READ_DIAG at_us=1386 client-return id=1 status_stamp_ns=1796248242524880621 receipt_ns=1796248242525120681 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=42357 client-begin id=2
+    freshness_admission_test.go:108: READ_DIAG at_us=42779 server-gate id=4 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=42785 server-capture id=4
+    freshness_admission_test.go:108: READ_DIAG at_us=43255 client-return id=2 status_stamp_ns=1796248242566536596 receipt_ns=1796248242566988125 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=48292 client-begin id=3
+    freshness_admission_test.go:108: READ_DIAG at_us=52056 server-gate id=5 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=52068 server-capture id=5
+    freshness_admission_test.go:108: READ_DIAG at_us=52223 client-begin id=4
+    freshness_admission_test.go:108: READ_DIAG at_us=52264 client-return id=3 status_stamp_ns=1796248242575804752 receipt_ns=1796248242575998098 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=52403 server-gate id=6 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=52404 server-capture id=6
+    freshness_admission_test.go:108: READ_DIAG at_us=52709 client-return id=4 status_stamp_ns=1796248242576140042 receipt_ns=1796248242576442978 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=52719 client-begin id=5
+    freshness_admission_test.go:108: READ_DIAG at_us=52721 client-begin id=6
+    freshness_admission_test.go:108: READ_DIAG at_us=52918 server-gate id=7 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=52921 server-capture id=7
+    freshness_admission_test.go:108: READ_DIAG at_us=52948 server-gate id=8 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=52949 server-capture id=8
+    freshness_admission_test.go:108: READ_DIAG at_us=53150 client-return id=6 status_stamp_ns=1796248242576684234 receipt_ns=1796248242576883983 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=53165 client-return id=5 status_stamp_ns=1796248242576656343 receipt_ns=1796248242576900065 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=101415 client-begin id=7
+    freshness_admission_test.go:108: READ_DIAG at_us=102174 server-gate id=9 method=/mount.v1.Mount/GetStatus gated=true
+--- PASS: TestCachedTelemetryExpiresWhileNextReadIsBlocked (1.53s)
+=== RUN   TestCachedTelemetryExpiresWhileNextReadIsBlocked
+    freshness_admission_test.go:100: STATE_DIAG label=before-gate-install now_ns=1796248244109307992 receipt_ns=1796248244105740114 receipt_age_ms=3.568 sensor_stamp_ns=1796248244105633131 sensor_age_ms=3.675 manual=true trusted=true release=0
+    freshness_admission_test.go:100: STATE_DIAG label=first-gate-entered now_ns=1796248244155748052 receipt_ns=1796248244105740114 receipt_age_ms=50.008 sensor_stamp_ns=1796248244105633131 sensor_age_ms=50.115 manual=true trusted=true release=0
+    freshness_admission_test.go:100: STATE_DIAG label=after-1200ms now_ns=1796248245437120168 receipt_ns=1796248244105740114 receipt_age_ms=1331.380 sensor_stamp_ns=1796248244105633131 sensor_age_ms=1331.488 manual=true trusted=true release=0
+    freshness_admission_test.go:138: expired cached state did not release existing lease while Read blocks
+    freshness_admission_test.go:100: STATE_DIAG label=after-1420ms now_ns=1796248245658022322 receipt_ns=1796248244105740114 receipt_age_ms=1552.283 sensor_stamp_ns=1796248244105633131 sensor_age_ms=1552.390 manual=false trusted=false release=1
+    freshness_admission_test.go:108: READ_DIAG at_us=0 client-begin id=1
+    freshness_admission_test.go:108: READ_DIAG at_us=842 server-gate id=1 method=/mount.v1.Mount/SubscribeEvents gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=845 server-capture id=1
+    freshness_admission_test.go:108: READ_DIAG at_us=937 server-gate id=2 method=/mount.v1.Mount/SubscribeTelemetry gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=941 server-capture id=2
+    freshness_admission_test.go:108: READ_DIAG at_us=1045 server-gate id=3 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=1047 server-capture id=3
+    freshness_admission_test.go:108: READ_DIAG at_us=1379 client-return id=1 status_stamp_ns=1796248244053845276 receipt_ns=1796248244054175581 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=36621 client-begin id=2
+    freshness_admission_test.go:108: READ_DIAG at_us=36893 server-gate id=4 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=36896 server-capture id=4
+    freshness_admission_test.go:108: READ_DIAG at_us=37201 client-return id=2 status_stamp_ns=1796248244089694885 receipt_ns=1796248244089996374 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=42888 client-begin id=3
+    freshness_admission_test.go:108: READ_DIAG at_us=43174 server-gate id=5 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=43176 server-capture id=5
+    freshness_admission_test.go:108: READ_DIAG at_us=43307 client-return id=3 status_stamp_ns=1796248244095974291 receipt_ns=1796248244096103851 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=43518 client-begin id=4
+    freshness_admission_test.go:108: READ_DIAG at_us=43621 server-gate id=6 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=43622 server-capture id=6
+    freshness_admission_test.go:108: READ_DIAG at_us=43699 client-return id=4 status_stamp_ns=1796248244096419322 receipt_ns=1796248244096495480 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=52180 client-begin id=5
+    freshness_admission_test.go:108: READ_DIAG at_us=52498 server-gate id=7 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=52502 server-capture id=7
+    freshness_admission_test.go:108: READ_DIAG at_us=52685 client-return id=5 status_stamp_ns=1796248244105299839 receipt_ns=1796248244105481223 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=52698 client-begin id=6
+    freshness_admission_test.go:108: READ_DIAG at_us=52834 server-gate id=8 method=/mount.v1.Mount/GetStatus gated=false
+    freshness_admission_test.go:108: READ_DIAG at_us=52835 server-capture id=8
+    freshness_admission_test.go:108: READ_DIAG at_us=52943 client-return id=6 status_stamp_ns=1796248244105633131 receipt_ns=1796248244105740114 error=<nil>
+    freshness_admission_test.go:108: READ_DIAG at_us=102368 client-begin id=7
+    freshness_admission_test.go:108: READ_DIAG at_us=102912 server-gate id=9 method=/mount.v1.Mount/GetStatus gated=true
+--- FAIL: TestCachedTelemetryExpiresWhileNextReadIsBlocked (1.61s)
+FAIL
+FAIL	wasd/internal/acceptance	4.624s
+FAIL
+
+EXIT: 1
+WALL_SECONDS: 5.195

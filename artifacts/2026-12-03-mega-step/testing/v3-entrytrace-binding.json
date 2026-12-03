@@ -1,0 +1,30 @@
+{
+  "observed_critical_section": {
+    "I_disabled_cycle": 13661488,
+    "CLI_byte_PC": "0x76ca",
+    "I_restored_cycle": 13662161,
+    "restore_byte_PC": "0x77a8",
+    "masked_cycles": 673,
+    "first_pending_observed_cycle": 13661519,
+    "Timer1_entry_cycle": 13662165,
+    "pending_to_entry_observed_cycles": 646,
+    "inside_call_byte_PC": "0x7762",
+    "callee": "__umoddi3",
+    "callee_byte_PC": "0x7e5e",
+    "source_note": "remainder computation is lexically before F_ATOMIC; final LTO machine code schedules it after CLI"
+  },
+  "first_failure": {
+    "cycle": 13663603,
+    "call_byte_PC": "0x6154",
+    "reason": "Timer1 pending flag at ISR end",
+    "elapsed_Timer1_cycles_before_fail": 1438
+  },
+  "hashes": {
+    "firmware/.build/mega-step-avr/v3-ceiling-entrytrace/avr-acceptance": "621c60ad4e1ad10e79daa1cf2d69c81ef767396fa287e99c9c2e8b9417f811a4",
+    "firmware/.build/mega-step-avr/v3-ceiling-entrytrace/input.elf": "3e1fa8ee92c6fdcbd1d24446f1ba0722a6e319b89ea517a87f276a388dcaa575",
+    "firmware/.build/mega-step-avr/v3-ceiling-entrytrace/timer-model.c": "20de9d666b4c234207773e5680503bdb99e2013b628051c48c0994b00b6ee592",
+    "firmware/.build/mega-step-avr/v3-ceiling-entrytrace/ioport-model.c": "3a56b610f5f09f0827770015348c287881056ef9055cfed6c7f11ec2a1e0261a",
+    "artifacts/2026-12-03-mega-step/testing/v3-ceiling-entrytrace-hardware-ceiling-first-fail.txt": "499e388d7ed6707209c09629823552f86ffe69804f4444f0d18138b3c3225208",
+    "artifacts/2026-12-03-mega-step/testing/current-3e1f-disasm.txt": "914854a9d027ba8fa3c6a6ccc0f62ec538675aa567bed0db4ae4c145b1c34e2a"
+  }
+}

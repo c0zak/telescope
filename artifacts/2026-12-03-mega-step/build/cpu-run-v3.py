@@ -1,0 +1,19 @@
+import pathlib,subprocess,hashlib,shutil,json,time
+root=pathlib.Path('/home/codex/telescope');out=root/'artifacts/2026-12-03-mega-step/build';build=root/'firmware/.build/mega-step-cpu-v3';source=build/'firmware/tests/avr';source.mkdir(parents=True,exist_ok=True)
+def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+old=json.loads((out/'cpu-historical-two-patch/cpu-run-manifest.json').read_text());snapshot_sources={}
+for artifact,target,key in [('cpu-driver-source.cpp.txt',source/'step_cpu_comparison.cpp','firmware/tests/avr/step_cpu_comparison.cpp'),('cpu-helper-source.cpp.txt',source/'mega_pinmap_acceptance.cpp','firmware/tests/avr/mega_pinmap_acceptance.cpp'),('cpu-config.h.txt',build/'firmware/EQ3Controller/Config.h','firmware/EQ3Controller/Config.h')]:
+ src=out/'cpu-historical-two-patch'/artifact;assert sha(src)==old['driver_and_helper_sources'][key];target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,target);snapshot_sources[key]={'source_snapshot':str(src.relative_to(root)),'sha256':sha(src)}
+commands=[];objects=[];models={}
+for label,file in [('timer','avr_timer_calibrated.c'),('ioport','avr_ioport_calibrated.c')]:
+ src=root/'firmware/tests/avr/model-support'/file;dst=build/(label+'-model.c');shutil.copy2(src,dst);models[label]={'sha256':sha(dst),'source':str(src.relative_to(root))};shutil.copy2(dst,out/('cpu-v3-'+label+'-model.c.txt'));obj=build/(label+'-model.o');argv=['cc','-std=c99','-O2','-I/usr/include/simavr','-c',str(dst),'-o',str(obj)];r=subprocess.run(argv,capture_output=True,text=True);commands.append({'argv':argv,'rc':r.returncode,'stdout':r.stdout,'stderr':r.stderr});assert r.returncode==0,r.stderr;objects.append(str(obj))
+assert models['timer']['sha256']!='46495bc8e056e3a588c476e1d30325174bf5e42c940ede87c131f843a548b1f9','old two-patch model accidentally reused'
+exe=build/'step-cpu-comparison';argv=['g++','-std=c++17','-O2','-Wall','-Wextra','-Werror','-I/usr/include/simavr','-DEQ3_TIMER_MODEL_SHA="'+models['timer']['sha256']+'"','-DEQ3_IOPORT_MODEL_SHA="'+models['ioport']['sha256']+'"',str(source/'step_cpu_comparison.cpp'),*objects,'-o',str(exe),'-lsimavr','-lelf'];r=subprocess.run(argv,capture_output=True,text=True);commands.append({'argv':argv,'rc':r.returncode,'stdout':r.stdout,'stderr':r.stderr});(out/'cpu-v3-build-commands.json').write_text(json.dumps(commands,indent=2)+'\n');assert r.returncode==0,r.stderr
+result={'status':'RUNNING FINAL V3 DEFAULT COMPARISON','models':models,'frozen_sources':snapshot_sources,'runner_sha256':sha(exe),'cases':[]}
+for mode,path,expected in [('baseline','artifacts/2026-12-03-mega-cleanup/candidate/EQ3Controller-1.2.1-MEGA2560-wip.elf','b7001c36782e7294c42d9146e67229086a69636948ee9e41b20a396244dba3c5'),('current','firmware/.build/mega-step-canonical-1.3.0-0843ef2d/EQ3Controller.ino.elf','0843ef2dc3a31c17cf8766f4722a54d8235c7ee96da1e78814ecac52b625b980')]:
+ snap=build/(mode+'.elf');shutil.copy2(root/path,snap);assert sha(snap)==expected;prefix=out/('cpu-v3-default-'+mode);argv=[str(exe),str(snap),str(prefix),mode];start=time.monotonic()
+ with (out/('cpu-v3-default-'+mode+'.log')).open('w') as log:r=subprocess.run(argv,stdout=log,stderr=subprocess.STDOUT,timeout=120)
+ row={'mode':mode,'input':path,'elf_sha256':expected,'argv':argv,'rc':r.returncode,'wall_seconds':round(time.monotonic()-start,3)};result['cases'].append(row)
+ if r.returncode:result['status']='FINAL V3 COMPARISON FAILED; see exact log';(out/'cpu-v3-run-manifest.json').write_text(json.dumps(result,indent=2)+'\n');raise SystemExit(r.returncode)
+ row['metrics']=json.loads(pathlib.Path(str(prefix)+'-cpu.json').read_text());(out/'cpu-v3-run-manifest.json').write_text(json.dumps(result,indent=2)+'\n');print(mode,'PASS',row['metrics']['irq_share_percent'],flush=True)
+result['status']='FINAL V3 BOTH-ELF DEFAULT WORKLOAD PASS; local synthetic resource comparison only';(out/'cpu-v3-run-manifest.json').write_text(json.dumps(result,indent=2)+'\n')

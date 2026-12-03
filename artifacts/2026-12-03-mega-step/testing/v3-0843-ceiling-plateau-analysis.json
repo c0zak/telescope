@@ -1,0 +1,22 @@
+{
+  "start_cycle": 21676910,
+  "end_cycle": 30702392,
+  "rate_target_Hz": 1597.444,
+  "waveform": "actualGPIOIRQ; selected plateau after ramp; includes paced queries",
+  "D45": {
+    "rises": 901,
+    "mean_Hz": 1597.4446210878,
+    "interval_min_cycles": 10008,
+    "interval_max_cycles": 10024,
+    "interval_mean_cycles": 10015.996666666666,
+    "interval_peak_to_peak_us": 1.0
+  },
+  "D2": {
+    "rises": 901,
+    "mean_Hz": 1597.4424945661995,
+    "interval_min_cycles": 10008,
+    "interval_max_cycles": 10026,
+    "interval_mean_cycles": 10016.01,
+    "interval_peak_to_peak_us": 1.125
+  }
+}

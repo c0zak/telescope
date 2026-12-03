@@ -1,0 +1,16 @@
+/home/codex/telescope/apps/mount-service/bin/mount-service: go1.24.4
+	path	mount-service/cmd/mount-service
+	mod	mount-service	(devel)	
+	dep	golang.org/x/net	v0.42.0	h1:jzkYrhi3YQWD6MLBJcsklgQsoAcw89EcZbJw8Z614hs=
+	dep	golang.org/x/sys	v0.34.0	h1:H5Y5sJ2L2JRdyv7ROF1he/lPdvFsd0mJHFw2ThKHxLA=
+	dep	golang.org/x/text	v0.27.0	h1:4fGWRpyh641NLlecmyl4LOe6yDdfaYNrGb2zdfo4JV4=
+	dep	google.golang.org/genproto/googleapis/rpc	v0.0.0-20250804133106-a7a43d27e69b	h1:zPKJod4w6F1+nRGDI9ubnXYhU9NSWoFAijkHkUXeTK8=
+	dep	google.golang.org/grpc	v1.76.0	h1:UnVkv1+uMLYXoIz6o7chp59WfQUYA2ex/BXQ9rHZu7A=
+	dep	google.golang.org/protobuf	v1.36.10	h1:AYd7cD/uASjIL6Q9LiTjz8JLcrh/88q5UObnmY3aOOE=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
